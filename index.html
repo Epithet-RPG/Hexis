@@ -152,6 +152,13 @@ button.btn.pri{color:#0a0a0c}
 .gfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .gfigs>div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:8px 8px 0;text-align:center}
 .fig.gf{height:210px}
+.tierb{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;margin-left:7px;border-radius:6px;font:700 11px/1 Geist,sans-serif;color:#0a0a0c;background:var(--tc);vertical-align:3px;box-shadow:0 0 12px -3px var(--tc)}
+.tierh{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:22px 0 0;padding-bottom:10px;font:600 19px/1 Geist,sans-serif;letter-spacing:-.01em;border-bottom:1px solid color-mix(in srgb,var(--tc) 35%,transparent)}
+.grid>.tierh:first-child{margin-top:0}
+.tierh .tierb{margin:0;height:28px;min-width:34px;font-size:14px;border-radius:8px;vertical-align:0}
+.tierh small{margin-left:auto;font-weight:400}
+.tsel{width:auto;height:46px;padding:0 12px}.tsel option{background:#111}
+.buff{font-style:normal;color:#7fe0a8}
 .gnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:12.5px;color:var(--mute)}
 .gnums>span{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22);min-width:0}
 .gnums b{display:block;margin-top:4px;font:400 24px/1 VT323,monospace;color:var(--ink);white-space:nowrap}
@@ -564,7 +571,7 @@ svg text{font-family:Geist,sans-serif}
   <h1 class="pt">Personagens</h1>
   <p class="lead">Busque por nome, obra ou Lei. Escolha primeiro o Lado A e depois o Lado B.</p>
   <div class="pickbar" id="pickbar"></div>
-  <div class="filt"><input id="rq" type="search" placeholder="Buscar personagem, obra ou Lei" autocomplete="off"><div class="chips" id="wchips"></div></div>
+  <div class="filt"><input id="rq" type="search" placeholder="Buscar personagem, obra ou Lei" autocomplete="off"><div class="chips" id="wchips"></div><div class="chips" id="tchips"></div></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -573,7 +580,7 @@ svg text{font-family:Geist,sans-serif}
 <main class="wrap page" data-page="torneio">
   <h1 class="pt">Campeonato</h1>
   <p class="lead">Chave eliminatória no estilo copa, com até 32 lutadores, incluindo os criados por você e pela comunidade. Cada confronto é uma melhor de três. Clique numa vaga para escolher o lutador ou para trocá-la de lugar com outra.</p>
-  <div class="bctl"><div class="seg" id="tsize" role="group" aria-label="Tamanho"><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button></div><button type="button" class="btn" id="tdraw">Sortear tudo</button><button type="button" class="btn" id="tfillr">Preencher vagas livres</button><button type="button" class="btn" id="tclear">Limpar</button><button type="button" class="btn pri" id="trun">Começar campeonato</button></div>
+  <div class="bctl"><div class="seg" id="tsize" role="group" aria-label="Tamanho"><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button></div><div class="seg" id="tmode" role="group" aria-label="Modo"><button type="button" data-m="livre">Livre</button><button type="button" data-m="tier">Por tier</button><button type="button" data-m="niv">Nivelador</button></div><select id="ttier" class="gin tsel" aria-label="Tier do campeonato" hidden></select><button type="button" class="btn" id="tdraw">Sortear tudo</button><button type="button" class="btn" id="tfillr">Preencher vagas livres</button><button type="button" class="btn" id="tclear">Limpar</button><button type="button" class="btn pri" id="trun">Começar campeonato</button></div>
   <p class="cap" id="tpart" style="margin-top:12px"></p>
   <div class="tpick" id="tpick" hidden></div>
   <div id="brk"></div>
@@ -1302,6 +1309,13 @@ const hypo=c=>c.h*c.r;
 const sTel=c=>r1(mean(c.t));
 const sAet=c=>r1((mean(c.a)+c.h+Math.min(100,hypo(c)/10))/3);
 const sPot=c=>r1((sTel(c)+sAet(c))/2);
+/* ===== tiers por Hexis ===== */
+const TIERS=[["SS",80,"#ff7ac8"],["S",76,"#c58bff"],["A",72,"#6c8cff"],["B",68,"#7ff3ff"],["C",64,"#7fe0a8"],["D",58,"#f2cf3a"],["E",48,"#ff9f5a"],["F",-1,"#ff4757"]];
+const tierOf=c=>TIERS.find(t=>sPot(c)>=t[1]);
+const tierB=c=>{const t=tierOf(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier ${t[0]}">${t[0]}</span>`};
+const tierRange=T=>{const i=TIERS.indexOf(T);return i===0?`${T[1]} ou mais`:T[1]<0?`abaixo de ${TIERS[i-1][1]}`:`${T[1]} a ${TIERS[i-1][1]}`};
+const tierHead=(T,n)=>`<h2 class="tierh" style="--tc:${T[2]}"><span class="tierb">${T[0]}</span>Tier ${T[0]}<small class="cap">${tierRange(T)} de Hexis · ${n} lutador${n>1?"es":""}</small></h2>`;
+
 const nar=c=>[...c.x].reduce((s,k)=>s+NAR[k].v,0);
 const lvl=c=>Math.round((sPot(c)+nar(c))*100);
 const fmt=v=>String(v).replace(".",",");
@@ -1553,23 +1567,32 @@ addEventListener("hashchange",route);
 const go=p=>{if(location.hash==="#"+p)route();else location.hash=p};
 
 /* confrontos */
-const MU=[["goku","luffy"],["naruto","ichigo"],["saitama","saiki"],["gojo","sukuna"],["tanjiro","deku"],["jotaro","kenshiro"]];
+/* confrontos: clássicos escolhidos + sorteados entre lutadores de nível parecido, tudo misturado */
+const MU0=[["goku","luffy"],["naruto","ichigo"],["saitama","saiki"],["gojo","sukuna"],["tanjiro","deku"],["jotaro","kenshiro"],["vegeta","sasuke"],["freeza","aizen"],["sonic","killua"],["shadow","vegeta"],["simon","natsu"],["kamina","asta"],["denji","yuji"],["makima","aizen"],["mob","saiki"],["rimuru","goku"],["meliodas","ichigo"],["levi","zoro"],["eren","gon"],["inuyasha","tanjiro"],["sesshomaru","sukuna"],["shinra","rengoku"],["benimaru","natsu"],["maka","kurapika"],["kid","yusuke"],["power","sanji"],["dio","sesshomaru"],["edward","maka"],["allmight","kenshiro"],["seiya","knuckles"]];
+const muList=()=>{const ids=ROSTER.map(x=>x[0]).filter(id=>P[id]),key=(a,b)=>[a,b].sort().join("|"),seen=new Set(),out=[];
+ MU0.forEach(([a,b])=>{if(P[a]&&P[b]&&!seen.has(key(a,b))){seen.add(key(a,b));out.push([a,b])}});
+ let g=0;const pk=()=>ids[Math.floor(Math.random()*ids.length)];while(out.length<50&&g++<4000){const a=pk(),b=pk();if(a===b||P[a].w===P[b].w&&Math.random()<.7||Math.abs(sPot(P[a])-sPot(P[b]))>4||seen.has(key(a,b)))continue;seen.add(key(a,b));out.push([a,b])}
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
+const MU=muList();
 const mus=document.getElementById("mus");
 mus.innerHTML=MU.map(([a,b])=>{const ca=P[a],cb=P[b];return `<button type="button" class="card mu" data-a="${a}" data-b="${b}"><span class="av" style="--fc:${ca.c};width:40px;height:40px;font-size:26px;border-radius:11px"><span>${esc(ca.n[0])}</span></span><span class="nmx">${esc(ca.n)}<small>${esc(ca.w)}</small></span><span class="vs">vs</span><span class="nmx rt">${esc(cb.n)}<small>${esc(cb.w)}</small></span><span class="av" style="--fc:${cb.c};width:40px;height:40px;font-size:26px;border-radius:11px"><span>${esc(cb.n[0])}</span></span></button>`}).join("");
 mus.addEventListener("click",e=>{const b=e.target.closest(".mu");if(b){st.sel=[b.dataset.a,b.dataset.b];render();go("comparar")}});
 
 /* elenco */
 const rq=document.getElementById("rq"),grid=document.getElementById("grid"),wchips=document.getElementById("wchips");
-let wsel="";
+let wsel="",tsel="";
 wchips.innerHTML=[["","Todas"],["__mine","Criados por você"],["__db","Comunidade"],...worlds.map(w=>[w,w])].map(([v,l])=>`<button type="button" class="chip" data-w="${esc(v)}" aria-pressed="${v===wsel}">${esc(l)}</button>`).join("");
+const tchips=document.getElementById("tchips");
+tchips.innerHTML=[["","Todos os tiers"],...TIERS.map(t=>[t[0],"Tier "+t[0]])].map(([v,l])=>`<button type="button" class="chip" data-t="${v}" aria-pressed="${v===tsel}">${l}</button>`).join("");
+tchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;tsel=b.dataset.t;tchips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===tsel));listRoster()});
 wchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;wsel=b.dataset.w;wchips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.w===wsel));listRoster()});
 function listRoster(){const f=norm(rq.value.trim());
- const ids=[...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])].filter(id=>{const c=P[id];return(!wsel||(wsel==="__mine"?c.mine:wsel==="__db"?c.db:c.w===wsel))&&(!f||norm(c.n+" "+c.w+" "+c.l.join(" ")).includes(f))});
- grid.innerHTML=ids.length?ids.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
+ const ids=[...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])].filter(id=>{const c=P[id];return(!tsel||tierOf(c)[0]===tsel)&&(!wsel||(wsel==="__mine"?c.mine:wsel==="__db"?c.db:c.w===wsel))&&(!f||norm(c.n+" "+c.w+" "+c.l.join(" ")).includes(f))});
+ grid.innerHTML=ids.length?TIERS.map(T=>{const g=ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]));return g.length?tierHead(T,g.length)+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
  <div class="pills" style="margin:0">${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
- <div class="act"><button type="button" data-prof="${id}">Perfil</button><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
+ <div class="act"><button type="button" data-prof="${id}">Perfil</button><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):""}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
  pickbar()}
 let pickStep=0,pickA=null;
 function pickbar(){const el=document.getElementById("pickbar");
@@ -1667,10 +1690,11 @@ function rollChar(name,W,prev,locks){
 /* bloqueia só ofensas intoleráveis (injúrias raciais, homofóbicas, apologia nazista);
    palavras sozinhas como "black", "negro" ou "monkey" continuam livres */
 const normN=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[0@4]/g,m=>m==="0"?"o":"a").replace(/[1!|]/g,"i").replace(/3/g,"e").replace(/[5$]/g,"s").replace(/7/g,"t").replace(/(.)\1{2,}/g,"$1$1");
-const BADW=/\b(nigg(?:er|ers|a|as|ah|uh|ur)|niger|nigers|negga|faggots?|fagg?ots?|fags?|kikes?|chinks?|spics?|wetbacks?|trann(?:y|ies)|sieg ?heil|heil ?hitler|white ?power|pedofil\w*)\b/;
+const BADW=/\b(nigg(?:er|ers|a|as|ah|uh|ur)|niger|nigers|negga|faggots?|fagg?ots?|fags?|kikes?|chinks?|spics?|wetbacks?|trann(?:y|ies)|sieg ?heil|heil ?hitler|white ?power|pedofil\w*|beaners?|gooks?|ragheads?|towelheads?|zipperheads?|jungle ?bunn(?:y|ies)|porch ?monkeys?|tra(?:veco|vecao)s?|ticao|picole de asfalto|sudacas?|1488|14 88|gas the jews|holocausto? (?:fake|farsa))\b/;
+const BADK=/\b(mat(?:a|ar|em)|morte (?:a|aos?|as)|kill (?:all|the)|exterminar?|queimar?)\b\W*\b(gays?|pretos?|negros?|negras?|judeus?|jews|blacks|trans|viados?|bichas?|nordestinos?|indios?|muculmanos?|muslims)\b/;
 const BADJ=/(nigger|nigga|faggot|blackmonkey|monkeyblack|macacopreto|macacanegra|macaconegro|pretomacaco|negromacaco|pretamacaca|negramacaca|siegheil|heilhitler)/;
 const BADC=/\b(black|pret[oa]s?|negr[oa]s?|neg[oa]|niger)\b\W*\b(monkeys?|macac[oa]s?|apes?|gorilas?|chimp\w*)\b|\b(monkeys?|macac[oa]s?|apes?|gorilas?)\b\W*\b(black|pret[oa]s?|negr[oa]s?|neg[oa])\b/;
-const badName=t=>{const n=normN(t),j=n.replace(/[^a-z]/g,"");return BADW.test(n)||BADC.test(n.replace(/[^a-z ]+/g," "))||BADJ.test(j)};
+const badName=t=>{const n=normN(t),j=n.replace(/[^a-z]/g,"");return BADW.test(n)||BADK.test(n.replace(/[^a-z ]+/g," "))||BADC.test(n.replace(/[^a-z ]+/g," "))||BADJ.test(j)};
 const gqs=document.getElementById("gqs"),gres=document.getElementById("gres"),gstat=document.getElementById("gstat"),gname=document.getElementById("gname");
 let curQ=[],curW=null,cur=null,rolls=0,crolls=0,saved=false;const locks=new Set();
 function shuffleQ(){const pool=[...QS];curQ=[];while(curQ.length<5)curQ.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
@@ -1956,20 +1980,26 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-prof],[dat
  if(b.dataset.pbat){const id=b.dataset.pbat;st.bsel=[id,st.bsel[1]===id?st.bsel[0]:st.bsel[1]];save();bRender();go("batalha")}});
 
 /* ===== campeonato (estilo copa) ===== */
-let tSize=16,tSlots=Array(16).fill(null),tSel=-1,tRes=null,tShown=0,tTimer=null;
+let tMode="livre",tTier="A",tLV={};let tSize=16,tSlots=Array(16).fill(null),tSel=-1,tRes=null,tShown=0,tTimer=null;
 const tpart=document.getElementById("tpart"),brk=document.getElementById("brk"),tpick=document.getElementById("tpick");
 const RN=n=>n===2?"Final":n===4?"Semifinal":n===8?"Quartas":n===16?"Oitavas":"Fase de 32";
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function series(a,b){let w=[0,0],n=0;while(w[0]<2&&w[1]<2&&n<5){const sw=n%2,r=sw?simulate(P[b],P[a],false):simulate(P[a],P[b],false);const k=r.win<0?-1:sw?1-r.win:r.win;if(k>=0)w[k]++;n++}
+function series(a,b,L){const G=id=>L&&L[id]||P[id];let w=[0,0],n=0;while(w[0]<2&&w[1]<2&&n<5){const sw=n%2,r=sw?simulate(G(b),G(a),false):simulate(G(a),G(b),false);const k=r.win<0?-1:sw?1-r.win:r.win;if(k>=0)w[k]++;n++}
  return {w,win:w[0]>w[1]?0:w[1]>w[0]?1:(sPot(P[a])>=sPot(P[b])?0:1)}}
-function tFill(all){const used=new Set(all?[]:tSlots.filter(Boolean));const pool=shuffle(allIds().filter(id=>!used.has(id)));
+function tFill(all){const used=new Set(all?[]:tSlots.filter(Boolean));const ids=allIds().filter(id=>!used.has(id));let pool;
+ if(tMode==="tier"){const T=TIERS.find(t=>t[0]===tTier),i=TIERS.indexOf(T),mid=i===0?84:T[1]<0?42:(T[1]+TIERS[i-1][1])/2;
+  const inT=shuffle(ids.filter(id=>tierOf(P[id])===T)),out=ids.filter(id=>tierOf(P[id])!==T).sort((x,y)=>Math.abs(sPot(P[y])-mid)-Math.abs(sPot(P[x])-mid));pool=[...out,...inT]}
+ else pool=shuffle(ids);
  tSlots=tSlots.map(id=>all||!id?(pool.pop()||rnd(allIds())):id);tRes=null;tSel=-1;tDraw()}
+/* nivelador: quem está abaixo da mediana do campeonato é fortalecido até ela */
+function lvMap(){if(tMode!=="niv")return {};const ps=tSlots.filter(Boolean).map(id=>sPot(P[id])).sort((x,y)=>x-y);if(!ps.length)return {};const med=ps[Math.floor(ps.length/2)],m={};
+ tSlots.forEach(id=>{if(!id||m[id])return;const c=P[id],p=sPot(c);if(p>=med-.05)return;const f=med/p,sc=v=>Math.min(100,Math.round(v*f));m[id]={...c,t:c.t.map(sc),a:c.a.map(sc),h:sc(c.h),buff:Math.round((f-1)*100)}});return m}
 function tSetSize(n){tSize=n;tSlots=Array.from({length:n},(_,i)=>tSlots[i]||null);tRes=null;tSel=-1;tDraw()}
 /* cartão reduzido do lutador */
 function wslot(id,r,i,opt){const c=id&&P[id];const sc=opt.score;
  if(!c)return `<button type="button" class="ws empty${opt.sel?" sel":""}" data-r="${r}" data-i="${i}"${opt.lock?" disabled":""}><span class="mini">?</span><span class="wn"><b>${r?"A definir":"Vaga livre"}</b><small>${r?"":"clique para escolher"}</small></span></button>`;
- return `<button type="button" class="ws${opt.sel?" sel":""}${opt.st?" "+opt.st:""}" style="--fc:${c.c}" data-r="${r}" data-i="${i}"${opt.lock?" disabled":""}>${mini(c)}<span class="wn"><b>${esc(c.n)}</b><small>${esc(c.w)}</small></span><b class="wh pg">${fmt(sPot(c))}</b>${sc!=null?`<em>${sc}</em>`:""}</button>`}
-function tDraw(){document.querySelectorAll("#tsize button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===tSize));
+ return `<button type="button" class="ws${opt.sel?" sel":""}${opt.st?" "+opt.st:""}" style="--fc:${c.c}" data-r="${r}" data-i="${i}"${opt.lock?" disabled":""}>${mini(c)}<span class="wn"><b>${esc(c.n)}</b><small>${tLV[id]?`<i class="buff">▲ ${tLV[id].buff}%</i> `:""}${esc(c.w)}</small></span><b class="wh pg">${fmt(sPot(tLV[id]||c))}</b>${sc!=null?`<em>${sc}</em>`:""}</button>`}
+function tDraw(){tLV=lvMap();document.querySelectorAll("#tmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===tMode));const ts=document.getElementById("ttier");ts.hidden=tMode!=="tier";if(!ts.options.length)ts.innerHTML=TIERS.map(t=>`<option value="${t[0]}">Tier ${t[0]} · ${tierRange(t)}</option>`).join("");ts.value=tTier;document.querySelectorAll("#tsize button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===tSize));
  const R=Math.log2(tSize),rounds=[tSlots];
  if(tRes)for(let r=0;r<R;r++)rounds.push(tRes.rounds[r+1]);
  const k0=tRes?tRes.order:null;let shownSet=new Set(k0?k0.slice(0,tShown):[]);
@@ -1991,20 +2021,22 @@ function tDraw(){document.querySelectorAll("#tsize button").forEach(b=>b.setAttr
  else{tpick.hidden=true;tpick.innerHTML=""}
  const full=tSlots.every(Boolean);document.getElementById("trun").disabled=!full||(tRes&&tShown<tRes.order.length);
  document.getElementById("trun").textContent=tRes?"Novo campeonato":"Começar campeonato";
- tpart.textContent=tRes?"":full?"Chave completa. Troque vagas de lugar ou comece o campeonato.":`${tSlots.filter(Boolean).length} de ${tSize} vagas preenchidas.`;
+ tpart.textContent=tRes?"":(full?"Chave completa. Troque vagas de lugar ou comece o campeonato.":`${tSlots.filter(Boolean).length} de ${tSize} vagas preenchidas.`)+(tMode==="niv"?" Nivelador ligado: quem está abaixo da mediana do campeonato é fortalecido até ela.":tMode==="tier"?` Sorteio só com lutadores do tier ${tTier}; se faltar gente, entram os mais próximos.`:"");
 }
 brk.addEventListener("click",e=>{const b=e.target.closest(".ws");if(!b||tRes||b.disabled)return;const i=+b.dataset.i;
  if(tSel<0)tSel=i;else if(tSel===i)tSel=-1;else{[tSlots[tSel],tSlots[i]]=[tSlots[i],tSlots[tSel]];tSel=-1}tDraw()});
 tpick.addEventListener("change",e=>{if(e.target.id==="tpsel"&&e.target.value){tSlots[tSel]=e.target.value;tSel=-1;tDraw()}});
 tpick.addEventListener("click",e=>{if(e.target.id==="tpclr"){tSlots[tSel]=null;tSel=-1;tDraw()}});
 document.getElementById("tsize").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)tSetSize(+b.dataset.v)});
+document.getElementById("tmode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b||tRes&&tShown<tRes.order.length)return;tMode=b.dataset.m;tRes=null;tSel=-1;tDraw()});
+document.getElementById("ttier").addEventListener("change",e=>{tTier=e.target.value;tFill(true)});
 document.getElementById("tdraw").addEventListener("click",()=>tFill(true));
 document.getElementById("tfillr").addEventListener("click",()=>tFill(false));
 document.getElementById("tclear").addEventListener("click",()=>{clearTimeout(tTimer);tSlots=Array(tSize).fill(null);tRes=null;tSel=-1;tDraw()});
 document.getElementById("trun").addEventListener("click",()=>{
  if(tRes){clearTimeout(tTimer);tRes=null;tSel=-1;tDraw();return}
- const R=Math.log2(tSize),rounds=[tSlots.slice()],res=[],order=[];
- for(let r=0;r<R;r++){const cur=rounds[r],nx=[],rr=[];for(let m=0;m<cur.length/2;m++){const a=cur[2*m],b=cur[2*m+1],s=series(a,b);rr.push(s);nx.push(s.win?b:a);order.push(r+":"+m);logFight(a,b,s.win?"l":"w","Campeonato")}res.push(rr);rounds.push(nx)}
+ const R=Math.log2(tSize),rounds=[tSlots.slice()],res=[],order=[],LV=lvMap();
+ for(let r=0;r<R;r++){const cur=rounds[r],nx=[],rr=[];for(let m=0;m<cur.length/2;m++){const a=cur[2*m],b=cur[2*m+1],s=series(a,b,LV);rr.push(s);nx.push(s.win?b:a);order.push(r+":"+m);logFight(a,b,s.win?"l":"w","Campeonato")}res.push(rr);rounds.push(nx)}
  tRes={rounds,res,order};tShown=0;tSel=-1;
  const step=()=>{tDraw();if(tShown<order.length){tShown++;tTimer=setTimeout(step,still?0:Math.max(120,2600/order.length))}};step()});
 tDraw();
