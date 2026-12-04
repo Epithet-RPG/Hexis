@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arena Aether</title>
+<link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(90 16 16)'%3E%3Cpath d='M16 3 27.3 22.5H4.7Z' fill='none' stroke='%232ee88a' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M16 29 4.7 9.5h22.6Z' fill='none' stroke='%234c7dff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M16 12 19.5 18H12.5Z' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta name="description" content="Compare personagens de anime em pé de igualdade: corpo e energia na mesma régua de 0 a 100, batalhas simuladas e um gerador de personagens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -314,13 +315,43 @@ svg text{font-family:Geist,sans-serif}
 .brules ul{margin:10px 0 0;padding-left:18px;color:#c9c9d2;font-size:14px;line-height:1.6}
 @media(max-width:620px){.bpick{grid-template-columns:minmax(0,1fr)}.bvs{justify-self:center}.bctl .btn{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#blog li{animation:none}.bfil{transition:none}}
+.logo{width:28px;height:28px;overflow:visible;animation:lhue 9s linear infinite,lflt 4.5s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(76,125,255,.55))}
+@keyframes lhue{to{filter:hue-rotate(360deg) drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(76,125,255,.55))}}
+@keyframes lflt{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(6deg)}}
+.tfil{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:24px}
+.tkinds{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.tkinds .chip{display:inline-flex;align-items:center;gap:7px}
+.tkinds .chip[aria-pressed="true"]{color:var(--ink);border-color:var(--kc,var(--ink));background:color-mix(in srgb,var(--kc,#fff) 12%,transparent)}
+.kd{width:8px;height:8px;border-radius:50%;background:var(--kc)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:6px}
+.tc{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;background:radial-gradient(260px 120px at 0 0,color-mix(in srgb,var(--kc) 12%,transparent),transparent 70%),var(--s1)}
+.th{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.th b{font-size:15px;line-height:1.3}
+.tk{font:600 11px "Geist Mono",monospace;color:var(--kc);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11.5px;color:var(--mute)}
+.tst b{display:block;color:var(--ink);font:500 15px "Geist Mono",monospace}
+.tbar{height:4px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--kc);border-radius:9px}
+.ttags{display:flex;flex-wrap:wrap;gap:5px}
+.ttags span{font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.ttags .tfx{color:var(--ink);border-color:color-mix(in srgb,var(--kc) 50%,transparent)}
+.kchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.kch{font-size:12px;border-radius:99px;padding:3px 9px;border:1px solid color-mix(in srgb,var(--kc) 45%,transparent);background:color-mix(in srgb,var(--kc) 10%,transparent);color:#dcdce4;white-space:nowrap}
+.gkit{padding-top:2px}
+.bkit{margin-top:10px;font-size:13px}
+.bkit summary{cursor:pointer;color:var(--mute)}
+.fc.b .bkit .kchips{justify-content:flex-end}
+#blog .tq{color:color-mix(in srgb,var(--kc) 70%,#fff)}
+@media(max-width:620px){.tfil{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.nav{overflow-x:auto;scrollbar-width:none}}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="iT" viewBox="0 0 32 32"><path d="M4 7h24L16 28Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 15h15" stroke="currentColor" stroke-width="2.2"/></symbol>
  <symbol id="iA" viewBox="0 0 32 32"><path d="M4 25h24L16 4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 17h15" stroke="currentColor" stroke-width="2.2"/></symbol>
- <symbol id="iP" viewBox="0 0 32 32"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></symbol>
+ <symbol id="iP" viewBox="0 0 32 32"><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="currentColor"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></symbol>
  <symbol id="iHy" viewBox="0 0 24 24"><path d="M12 2 22.5 20.5h-21z" fill="none" stroke="#4c7dff" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.9 10.5h2.2M9.6 13h4.8M8.3 15.5h7.4M7 18h10" stroke="#4c7dff" stroke-width="1.3" stroke-linecap="round"/></symbol>
  <symbol id="iHo" viewBox="0 0 24 24"><path d="M12 2 22.5 20.5h-21z" fill="none" stroke="#4c7dff" stroke-width="1.7" stroke-linejoin="round"/><path d="M11.2 9.6 8.6 14.2M12.8 9.6l2.6 4.6M9.8 17.3h4.4" fill="none" stroke="#4c7dff" stroke-width="1.4" stroke-linecap="round"/></symbol>
  <symbol id="iL" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0zM8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -341,8 +372,8 @@ svg text{font-family:Geist,sans-serif}
 </svg>
 <header class="top">
   <div class="topin">
-    <a class="brand" href="#inicio"><span class="sig"><svg style="color:var(--t)"><use href="#iT"/></svg><svg style="color:var(--a)"><use href="#iA"/></svg><svg style="color:var(--p)"><use href="#iP"/></svg></span>Arena Aether</a>
-    <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#comparar" data-p="comparar">Comparar</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#batalha" data-p="batalha">Batalha</a><a href="#criar" data-p="criar">Criar</a></nav>
+    <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4757"/><stop offset=".2" stop-color="#ffb02e"/><stop offset=".4" stop-color="#f2e14c"/><stop offset=".6" stop-color="#2ee88a"/><stop offset=".8" stop-color="#4c7dff"/><stop offset="1" stop-color="#c58bff"/></linearGradient></defs><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#lgR)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></svg>Arena Aether</a>
+    <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#comparar" data-p="comparar">Comparar</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#batalha" data-p="batalha">Batalha</a><a href="#tecnicas" data-p="tecnicas">Técnicas</a><a href="#criar" data-p="criar">Criar</a></nav>
     <button class="gbtn" id="gopen" type="button"><span style="color:var(--gold)">*</span><span class="gtx">Glossário</span> <kbd>/</kbd></button>
   </div>
 </header>
@@ -354,7 +385,7 @@ svg text{font-family:Geist,sans-serif}
       <p class="lead">Um sistema que unifica as energias de universos diferentes. Cada personagem mantém suas técnicas e capacidades, mas entra na arena com corpo e energia equalizados. A luta fica justa, sem as distorções do powerscaling.</p>
       <div class="cta"><a class="btn pri" href="#comparar">Comparar personagens</a><a class="btn" href="#personagens">Ver elenco</a></div>
     </div>
-    <div class="hfig"><canvas id="heroC" aria-hidden="true"></canvas><svg class="hsig" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="100" r="7" fill="#2ee88a"/></svg></div>
+    <div class="hfig"><canvas id="heroC" aria-hidden="true"></canvas><svg class="hsig" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="#2ee88a"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg></div>
   </section>
   <section class="three">
     <article class="card pill3" style="--c:var(--t)"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como máquina. Força, velocidade, resistência e reflexos, medidos sem nenhuma energia.</p></article>
@@ -377,6 +408,15 @@ svg text{font-family:Geist,sans-serif}
   <div class="pickbar" id="pickbar"></div>
   <div class="filt"><input id="rq" type="search" placeholder="Buscar personagem, obra ou Lei" autocomplete="off"><div class="chips" id="wchips"></div></div>
   <div class="grid" id="grid"></div>
+</main>
+
+<main class="wrap page" data-page="tecnicas">
+  <h1 class="pt">Técnicas</h1>
+  <p class="lead">O arsenal usado no simulador e no gerador. Cada técnica tem tipo, potência, custo de energia (em % do Fôlego), precisão e efeito. As genéricas podem cair para personagens criados, sempre dentro da mesma afinidade.</p>
+  <div class="tfil"><input id="tsq" class="gin" type="search" placeholder="Buscar técnica, tema ou personagem" autocomplete="off"><select id="tsrc" class="gin" aria-label="Origem"></select><select id="ttag" class="gin" aria-label="Tema"></select></div>
+  <div class="tkinds" id="tkinds"></div>
+  <p class="cap" id="tcount"></p>
+  <div class="tgrid" id="tgrid"></div>
 </main>
 
 <main class="wrap page" data-page="batalha">
@@ -458,7 +498,7 @@ svg text{font-family:Geist,sans-serif}
 const T=["Durabilidade","Força","Velocidade","Instinto","Fôlego","Capacidade"];
 const A=["Aura","Impacto","Ímpeto","Ressonância","Fluxo","Domínio"];
 /* Refino por universo */
-const RF={"Dragon Ball":4,"One Piece":1.5,"Naruto":3,"Bleach":5,"Hunter x Hunter":5,"Jujutsu Kaisen":4,"Kimetsu no Yaiba":5,"Boku no Hero":.5,"Saint Seiya":2,"JoJo":2,"Fullmetal Alchemist":2,"One Punch Man":1,"Saiki Kusuo":3,"Yu Yu Hakusho":3,"Hokuto no Ken":2};
+const RF={"Dragon Ball":4,"One Piece":1.5,"Naruto":3,"Bleach":5,"Hunter x Hunter":5,"Jujutsu Kaisen":4,"Kimetsu no Yaiba":5,"Boku no Hero":.5,"Saint Seiya":2,"JoJo":2,"Fullmetal Alchemist":2,"One Punch Man":1,"Saiki Kusuo":3,"Yu Yu Hakusho":3,"Hokuto no Ken":2,"Sonic":2.5};
 /* n, w(universo), c(cor), t(Tellus), a(Aether), h(Hyper), l(Leis), x(condições: p protagonista, c cartoon, k cômico) */
 const ROSTER=[
  ["goku","Goku","Dragon Ball","#ff8a1f",[86,92,93,84,85,95],[84,94,95,80,68,90],90,["Multiplicador","Despertar por Crise"],"p"],
@@ -490,10 +530,456 @@ const ROSTER=[
  ["yusuke","Yusuke","Yu Yu Hakusho","#2a9d8f",[80,84,82,84,78,80],[72,90,80,80,60,76],74,["Ápice Emocional"],"p"],
  ["kenshiro","Kenshiro","Hokuto no Ken","#8a6fd1",[90,94,84,90,86,96],[78,95,80,88,40,88],70,["Distribuição"],"p"],
  ["saitama","Saitama","One Punch Man","#ffd23f",[100,100,100,90,100,70],[90,100,96,62,35,30],95,["Escalada Sem Teto","Limitador"],"k"],
- ["saiki","Saiki Kusuo","Saiki Kusuo","#ff8fc2",[60,60,62,96,70,92],[90,96,96,99,90,99],96,["Psique","Limitador"],"k"]
+ ["saiki","Saiki Kusuo","Saiki Kusuo","#ff8fc2",[60,60,62,96,70,92],[90,96,96,99,90,99],96,["Psique","Limitador"],"k"],
+ ["sonic","Sonic","Sonic","#2f6bff",[72,74,100,88,84,82],[62,72,96,60,58,64],80,["Dom Corporal","Multiplicador"],"pc"],
+ ["shadow","Shadow","Sonic","#ff3b4e",[80,80,96,88,82,90],[76,86,92,76,70,90],84,["Limitador","Projeção"],""],
+ ["knuckles","Knuckles","Sonic","#d6336c",[88,94,80,78,84,74],[72,88,70,70,60,56],74,["Dom Corporal","Fluxo Mundano"],"c"],
+ ["tails","Tails","Sonic","#ffb02e",[60,58,86,84,76,92],[50,58,80,70,64,70],60,["Dom Corporal"],"c"],
+ ["silver","Silver","Sonic","#bfe3ee",[62,60,74,84,74,84],[74,82,72,86,70,92],76,["Psique"],""]
 ];
 const P={};
-ROSTER.forEach(([id,n,w,c,t,a,h,l,x])=>P[id]={n,w,c,t,a,h,r:RF[w],l,x});
+ROSTER.forEach(([id,n,w,c,t,a,h,l,x])=>P[id]={id,n,w,c,t,a,h,r:RF[w],l,x});
+/* técnicas: [nome, tipo, potência, custo (% do Fôlego), precisão, temas, efeito, usuários (* = toda a obra, vazio = genérica)] */
+const TQ=[
+["Dragon Ball",[
+["Kamehameha","k",70,45,0,"ki luz","","goku gohan"],
+["Kamehameha Instantâneo","k",75,55,10,"ki espaço","sure","goku"],
+["Genki Dama","k",100,100,-10,"ki luz natureza","","goku"],
+["Kaioken","t",30,25,0,"ki corpo fogo","","goku"],
+["Super Saiyajin","t",50,40,0,"ki corpo luz","","goku vegeta gohan"],
+["Super Saiyajin Blue","t",80,70,0,"ki cosmo","","goku vegeta"],
+["Ultra Instinto","t",90,85,10,"ki mente velocidade","","goku"],
+["Teleporte Instantâneo","u",0,20,0,"espaço ki","fast","goku"],
+["Taiyoken","u",0,10,10,"luz","stun","goku"],
+["Combo Saiyajin","f",60,5,5,"corpo velocidade","multi","goku vegeta gohan"],
+["Big Bang Attack","k",75,50,0,"ki explosão","","vegeta"],
+["Galick Ho","k",70,45,0,"ki","","vegeta"],
+["Final Flash","k",90,75,-5,"ki luz explosão","","vegeta"],
+["Orgulho Saiyajin","u",30,0,0,"ki corpo","buff","vegeta"],
+["Ultra Ego","t",85,80,0,"ki sombra","","vegeta"],
+["Masenko","k",60,35,5,"ki luz","","gohan"],
+["Super Saiyajin 2","t",60,50,0,"ki raio","","gohan"],
+["Forma Besta","t",88,80,0,"ki","","gohan"],
+["Kamehameha Pai e Filho","k",95,80,0,"ki luz","","gohan"],
+["Death Beam","k",50,20,15,"ki luz","pierce","freeza"],
+["Death Ball","k",90,70,-10,"ki explosão","","freeza"],
+["Kienzan","k",65,35,0,"ki lâmina","pierce","freeza"],
+["Forma Final","t",40,20,0,"ki corpo","","freeza"],
+["Golden Freeza","t",75,60,0,"ki luz","","freeza"],
+["Telecinese de Freeza","u",0,20,0,"mente","stun","freeza"],
+["Rajada de Ki","k",40,15,5,"ki","multi","*"],
+["Barreira de Ki","d",45,20,0,"ki","","*"],
+["Zanzoken","u",30,10,0,"velocidade ki","dodge","*"],
+["Voo","u",15,5,0,"ki vento","dodge","*"]]],
+["One Piece",[
+["Gomu Gomu no Pistol","f",55,5,5,"corpo","","luffy"],
+["Gomu Gomu no Gatling","f",65,15,0,"corpo","multi","luffy"],
+["Gomu Gomu no Bazooka","f",70,15,0,"corpo vento","stun","luffy"],
+["Gear Second","t",30,25,0,"corpo velocidade fogo","","luffy"],
+["Gear Third","f",85,35,-10,"corpo","","luffy"],
+["Gear Fourth","t",55,50,0,"corpo metal","","luffy"],
+["Gear Fifth","t",80,75,0,"corpo luz","","luffy"],
+["Red Hawk","f",80,30,0,"fogo corpo","burn","luffy"],
+["Oni Giri","f",70,10,0,"lâmina","","zoro"],
+["Tatsumaki","f",65,15,0,"lâmina vento","multi","zoro"],
+["Shishi Sonson","f",75,15,10,"lâmina velocidade","pierce","zoro"],
+["Asura","t",50,45,0,"lâmina sombra","","zoro"],
+["Sanzen Sekai","f",85,30,0,"lâmina","multi","zoro"],
+["Enma: Kokujo","f",92,45,-5,"lâmina sombra","drain","zoro"],
+["Diable Jambe","t",35,25,0,"fogo corpo","","sanji"],
+["Concasse","f",65,5,0,"corpo","stun","sanji"],
+["Hell Memories","f",85,40,0,"fogo","burn","sanji"],
+["Sky Walk","u",30,10,0,"vento velocidade","dodge","sanji"],
+["Ifrit Jambe","t",55,50,0,"fogo","","sanji"],
+["Haki do Armamento","u",25,15,0,"metal corpo","buff","*"],
+["Haki da Observação","u",35,10,0,"mente","dodge","*"],
+["Haki do Rei","u",0,30,0,"mente","stun","luffy zoro"]]],
+["Akuma no Mi",[
+["Ice Age","k",65,40,0,"gelo","freeze",""],
+["Ice Saber","f",55,15,5,"gelo lâmina","",""],
+["Pheasant Beak","k",70,45,0,"gelo animal","freeze",""],
+["Hiken","k",70,40,0,"fogo","burn",""],
+["Hibashira","k",55,25,5,"fogo","burn",""],
+["Dai Funka","k",85,60,-5,"fogo terra explosão","burn",""],
+["El Thor","k",80,55,0,"raio","stun",""],
+["Mamaragan","k",75,60,-5,"raio clima","stun",""],
+["Yata no Kagami","u",0,25,0,"luz espaço","fast",""],
+["Chuva de Luz","k",70,45,5,"luz","multi",""],
+["Kurouzu","u",0,25,0,"sombra vazio","stun",""],
+["Tremor Gura Gura","f",85,50,-5,"terra som","stun",""],
+["Sables","k",60,30,0,"terra vento","",""],
+["Ground Death","k",60,40,0,"terra","drain",""],
+["White Blow","k",45,15,5,"vento","stun",""],
+["Kamakura de Neve","d",50,20,0,"gelo","",""],
+["Teleporte de Neve","u",35,20,0,"gelo espaço","dodge",""],
+["Room","u",0,30,0,"espaço","fast",""],
+["Gamma Knife","k",80,50,0,"espaço","pierce",""],
+["Corpo Dividido","u",40,10,0,"corpo","dodge",""],
+["Hydra","k",65,35,0,"veneno animal","poison",""],
+["Gaiola de Pássaro","k",70,55,0,"lâmina","multi",""],
+["Ursus Shock","k",80,60,-5,"vento explosão","",""],
+["Brick Bat","k",50,20,0,"sombra animal","multi",""],
+["Negative Hollow","u",0,20,10,"sombra mente","weaken",""],
+["Pântano Numa Numa","u",0,20,0,"terra água","weaken",""],
+["Forma Zoan Ancestral","t",45,35,0,"animal corpo","",""],
+["Fênix Azul","c",60,30,0,"fogo cura animal","",""]]],
+["Homens-Peixe e Clima",[
+["Karatê Homem-Peixe","f",60,10,0,"água corpo","pierce",""],
+["Maremoto","k",75,45,0,"água","stun",""],
+["Maresia","u",0,10,0,"água clima","weaken",""],
+["Lança de Água","k",50,15,10,"água","pierce",""],
+["Thunderbolt Tempo","k",65,30,0,"raio clima","stun",""],
+["Nuvem Negra","u",0,15,0,"clima","weaken",""],
+["Mirage Tempo","u",35,15,0,"clima luz","dodge",""],
+["Nado Rápido","u",30,5,0,"água velocidade","dodge",""]]],
+["Naruto",[
+["Rasengan","k",60,30,5,"vento ki","","naruto"],
+["Rasenshuriken","k",85,55,0,"vento lâmina","pierce","naruto"],
+["Kage Bunshin","f",55,20,0,"corpo","multi","naruto kakashi"],
+["Modo Sennin","t",40,30,0,"natureza","","naruto"],
+["Modo Kurama","t",65,55,0,"fogo ki","","naruto"],
+["Bijuudama","k",95,80,-5,"explosão ki","","naruto"],
+["Barragem Uzumaki","f",55,5,0,"corpo","multi","naruto"],
+["Chidori","k",65,30,5,"raio","pierce","sasuke"],
+["Goukakyuu","k",60,25,0,"fogo","burn","sasuke"],
+["Amaterasu","k",75,45,5,"fogo sombra","burn","sasuke"],
+["Susanoo","t",60,60,0,"sombra espaço","","sasuke"],
+["Kirin","k",90,70,0,"raio clima","stun","sasuke"],
+["Tsukuyomi","u",0,40,0,"mente sombra","stun","sasuke"],
+["Sharingan","u",35,10,0,"mente","dodge","sasuke kakashi"],
+["Raikiri","k",70,35,5,"raio lâmina","pierce","kakashi"],
+["Kamui","k",80,60,0,"espaço vazio","pierce","kakashi"],
+["Muralha de Terra","d",50,20,0,"terra","","kakashi"],
+["Dragão de Água","k",60,30,0,"água animal","","kakashi"],
+["Substituição","u",40,5,0,"corpo","dodge","*"],
+["Kunai e Shuriken","f",35,0,5,"lâmina","multi","*"],
+["Espelhos de Gelo","u",30,30,0,"gelo espaço","fast",""],
+["Agulhas de Gelo","k",45,15,5,"gelo","multi",""],
+["Onda Explosiva de Água","k",70,45,0,"água","stun",""],
+["Lama Movediça","u",0,20,0,"terra água","weaken",""],
+["Prisão de Água","u",0,25,0,"água","stun",""],
+["Areia Funerária","k",70,40,0,"terra","",""],
+["Dança da Camélia","f",55,5,0,"sangue lâmina corpo","",""]]],
+["Bleach",[
+["Getsuga Tensho","k",70,35,0,"lâmina sombra","","ichigo"],
+["Bankai: Tensa Zangetsu","t",55,50,0,"lâmina velocidade","","ichigo"],
+["Máscara Hollow","t",40,30,0,"sombra","","ichigo"],
+["Getsuga Jujisho","k",80,50,0,"lâmina","","ichigo"],
+["Mugetsu","k",100,100,0,"sombra vazio","pierce","ichigo"],
+["Cero","k",65,35,0,"sombra explosão","","ichigo"],
+["Kyoka Suigetsu","u",0,40,10,"mente","stun","aizen"],
+["Kurohitsugi","k",85,60,0,"sombra espaço","pierce","aizen"],
+["Raikoho","k",60,30,0,"raio","","aizen"],
+["Rikujokoro","u",0,25,0,"luz selo","stun","aizen"],
+["Fusão com o Hogyoku","t",70,60,0,"cosmo","","aizen"],
+["Shunpo","u",30,10,0,"velocidade","dodge","*"],
+["Shakkaho","k",45,20,0,"fogo","burn","*"],
+["Danku","d",70,35,0,"luz selo","",""],
+["Hyorinmaru: Ryujin","k",70,40,0,"gelo animal","freeze",""],
+["Senbonzakura","k",70,40,0,"lâmina natureza","multi",""],
+["Ryujin Jakka","k",95,80,-5,"fogo","burn",""],
+["Suzumebachi","f",50,10,10,"veneno lâmina","poison",""],
+["Minazuki","c",65,35,0,"cura água","",""],
+["Hakuren (Dança Branca)","k",70,40,5,"gelo","freeze",""]]],
+["Hunter x Hunter",[
+["Jajanken: Pedra","f",75,25,0,"corpo explosão","","gon"],
+["Jajanken: Tesoura","k",55,20,5,"lâmina","","gon"],
+["Jajanken: Papel","k",50,20,5,"ki","","gon"],
+["Forma Adulta","t",90,100,0,"corpo","","gon"],
+["Godspeed","t",50,40,10,"raio velocidade","","killua"],
+["Thunderbolt","k",60,30,0,"raio","stun","killua"],
+["Narukami","k",55,25,5,"raio","stun","killua"],
+["Rhythm Echo","u",35,10,0,"velocidade","dodge","killua"],
+["Garra de Assassino","f",55,0,5,"lâmina","pierce","killua"],
+["Corrente Prisão","u",0,35,0,"metal selo","stun","kurapika"],
+["Emperor Time","t",60,50,0,"mente","","kurapika"],
+["Corrente Sagrada","c",60,25,0,"cura luz","","kurapika"],
+["Corrente Rastreadora","u",30,10,0,"mente","dodge","kurapika"],
+["Corrente do Julgamento","u",0,40,0,"selo","weaken","kurapika"],
+["Ko","f",80,40,-5,"ki corpo","pierce","*"],
+["Ken","d",45,20,0,"ki","","*"],
+["Gyo","u",25,5,0,"mente","buff","*"],
+["Elástico e Chiclete","u",0,20,0,"corpo","weaken",""],
+["Sangue Escarlate","t",40,35,0,"sangue","",""],
+["Lavagem com Agulhas","u",0,30,0,"mente metal","stun",""],
+["Peixes Devoradores","k",60,35,0,"água animal","drain",""]]],
+["Jujutsu Kaisen",[
+["Punho Divergente","f",60,5,0,"corpo","","yuji"],
+["Black Flash","f",85,20,-10,"sombra corpo","pierce","yuji"],
+["Chute Manji","f",55,5,0,"corpo","","yuji"],
+["Infinito","d",80,40,0,"espaço vazio","","gojo"],
+["Azul","k",60,30,0,"espaço","stun","gojo"],
+["Vermelho Reverso","k",75,40,0,"espaço explosão","","gojo"],
+["Roxo Oco","k",95,75,0,"vazio espaço","pierce","gojo"],
+["Vazio Ilimitado","u",0,80,20,"vazio mente","stun","gojo"],
+["Desmantelar","k",65,25,5,"lâmina","","sukuna"],
+["Clivar","k",70,30,0,"lâmina","pierce","sukuna"],
+["Santuário Malevolente","k",90,80,10,"lâmina espaço","multi","sukuna"],
+["Fuga (Fogo)","k",80,50,0,"fogo","burn","sukuna"],
+["Técnica Reversa","c",60,30,0,"cura","","gojo sukuna"],
+["Energia Amaldiçoada","u",25,10,0,"maldição","buff","*"],
+["Sangue Perfurante","k",65,30,10,"sangue","pierce",""],
+["Fala Amaldiçoada","u",0,30,0,"som maldição","stun",""],
+["Dez Sombras","f",60,25,0,"sombra animal","multi",""],
+["Mutação Inerte","k",75,45,0,"maldição corpo","pierce",""],
+["Construção","u",25,15,0,"metal","buff",""],
+["Proporção 7:3","f",65,10,0,"lâmina","pierce",""]]],
+["Kimetsu no Yaiba",[
+["Corte na Superfície da Água","f",55,10,5,"água lâmina","","tanjiro"],
+["Roda d'Água","f",60,10,0,"água lâmina","","tanjiro"],
+["Fluxo da Água","u",30,10,0,"água","dodge","tanjiro"],
+["Dança do Deus do Fogo","f",80,30,0,"fogo lâmina","burn","tanjiro"],
+["Marca de Caçador","t",40,40,0,"corpo fogo","","tanjiro rengoku"],
+["Chama Desconhecida","f",60,10,0,"fogo lâmina","","rengoku"],
+["Tigre Flamejante","f",75,25,0,"fogo animal","burn","rengoku"],
+["Purgatório","f",90,40,-5,"fogo explosão","burn","rengoku"],
+["Respiração Total Concentração","c",30,0,0,"cura corpo","","*"],
+["Raio Trovejante","f",70,15,5,"raio velocidade","","*"],
+["Nuvens Arrastadas","u",35,10,0,"clima","dodge",""],
+["Redemoinho Purificador","f",65,15,0,"vento lâmina","",""],
+["Arco de Pedra","f",65,15,0,"terra lâmina","",""],
+["Dança da Borboleta","f",45,10,10,"veneno animal","poison",""],
+["Mordida Dupla","f",50,5,0,"animal lâmina","multi",""],
+["Lótus de Gelo","k",70,40,0,"gelo","freeze",""],
+["Arte de Sangue: Teia","k",55,25,0,"sangue lâmina","",""],
+["Regeneração Demoníaca","c",50,15,0,"sangue cura","",""],
+["Lua Crescente","f",80,35,0,"lâmina sombra","multi",""]]],
+["Boku no Hero",[
+["Detroit Smash","f",75,20,0,"corpo vento","","deku allmight"],
+["Delaware Smash","f",55,10,5,"vento","stun","deku"],
+["Full Cowl","t",30,20,0,"raio corpo","","deku"],
+["Shoot Style","f",60,10,0,"corpo","","deku"],
+["Blackwhip","u",0,20,0,"sombra","stun","deku"],
+["Float","u",30,10,0,"vento","dodge","deku"],
+["United States of Smash","f",100,60,0,"corpo vento explosão","","allmight"],
+["Texas Smash","f",70,15,0,"vento","","allmight"],
+["Forma Musculosa","t",40,20,0,"corpo","","allmight"],
+["Carolina Smash","f",60,10,0,"corpo","","allmight"],
+["Muralha de Gelo","d",55,25,0,"gelo","",""],
+["Glacier","k",70,40,0,"gelo","freeze",""],
+["Chama Esquerda","k",65,35,0,"fogo","burn",""],
+["Howitzer Impact","k",80,45,0,"explosão fogo","",""],
+["AP Shot","k",50,15,10,"explosão","pierce",""],
+["Suor Nitroglicerina","u",25,10,0,"explosão corpo","buff",""],
+["Endurecimento","d",65,25,0,"terra corpo","",""],
+["Prominence Burn","k",75,45,0,"fogo","burn",""],
+["Língua de Sapo","u",0,5,10,"animal água","stun",""],
+["Gravidade Zero","u",0,15,0,"espaço","weaken",""],
+["Descarga Indiscriminada","k",60,30,0,"raio","stun",""],
+["Permeação","u",40,15,0,"espaço","dodge",""],
+["Desmontar e Reconstruir","k",70,40,0,"terra","pierce",""],
+["Decadência","k",85,50,0,"vazio","pierce",""],
+["Chamas Azuis","k",80,50,0,"fogo","burn",""],
+["Criação","u",25,15,0,"metal","buff",""],
+["Dark Shadow","f",60,15,0,"sombra animal","",""],
+["Aço","d",60,20,0,"metal","",""],
+["Ácido","k",50,20,0,"veneno","poison",""],
+["Penas Afiadas","k",50,20,5,"vento lâmina","multi",""],
+["Heartbeat Fuzz","k",55,25,0,"som","stun",""],
+["Lavagem Cerebral","u",0,30,0,"mente","stun",""],
+["Apagar","u",0,20,0,"mente","weaken",""],
+["Beijo Curativo","c",50,20,0,"cura","",""],
+["Gigantificação","t",40,30,0,"corpo","",""],
+["Manipulação de Sangue","k",55,20,0,"sangue","drain",""]]],
+["Saint Seiya",[
+["Meteoro de Pégaso","f",60,15,5,"cosmo luz","multi","seiya"],
+["Cometa de Pégaso","f",75,30,0,"cosmo","","seiya"],
+["Turbilhão de Pégaso","f",70,25,0,"vento cosmo","stun","seiya"],
+["Armadura de Bronze","d",40,10,0,"metal cosmo","","seiya"],
+["Elevar o Cosmo","t",40,40,0,"cosmo","","*"],
+["Pó de Diamante","k",60,30,0,"gelo","freeze",""],
+["Execução Aurora","k",85,55,0,"gelo","freeze",""],
+["Cólera do Dragão","f",75,25,0,"água animal","",""],
+["Explosão Galáctica","k",90,60,0,"cosmo explosão","",""],
+["Corrente de Andrômeda","d",55,25,0,"metal","",""],
+["Agulha Escarlate","k",50,20,10,"veneno sangue","poison",""],
+["Tesouro do Céu","u",0,50,0,"mente selo","weaken",""],
+["Rosa Piranha","k",60,25,0,"natureza veneno","poison",""],
+["Excalibur","f",80,30,0,"lâmina luz","pierce",""]]],
+["JoJo",[
+["Ora Ora Rush","f",75,15,0,"corpo","multi","jotaro"],
+["Star Platinum: The World","u",0,50,0,"tempo","fast","jotaro"],
+["Star Finger","f",50,10,5,"corpo","pierce","jotaro"],
+["Muda Muda Rush","f",75,15,0,"corpo","multi","dio"],
+["The World","u",0,50,0,"tempo","fast","dio"],
+["Facas no Tempo Parado","k",60,20,0,"lâmina tempo","sure","dio"],
+["Road Roller","f",90,30,0,"metal explosão","","dio"],
+["Olhos Perfurantes","k",65,25,0,"água","pierce","dio"],
+["Sucção de Sangue","f",45,5,0,"sangue","drain","dio"],
+["Overdrive de Hamon","f",60,15,0,"luz","","*"],
+["Crossfire Hurricane","k",65,30,0,"fogo","burn",""],
+["Emerald Splash","k",55,25,5,"natureza","multi",""],
+["Silver Chariot","f",60,10,5,"lâmina","multi",""],
+["Crazy Diamond","c",60,20,0,"cura","",""],
+["Killer Queen","k",75,40,0,"explosão","",""],
+["King Crimson","u",40,30,0,"tempo","dodge",""],
+["Weather Report","k",65,35,0,"clima raio","stun",""],
+["White Album","d",60,25,0,"gelo","",""],
+["Cream","k",80,50,-5,"vazio","pierce",""],
+["Hermit Purple","u",0,15,0,"natureza","stun",""]]],
+["Fullmetal Alchemist",[
+["Lança Transmutada","f",50,10,0,"metal terra","","edward"],
+["Muralha de Pedra","d",50,15,0,"terra","","edward"],
+["Mãos Unidas","u",20,5,0,"mente","fast","edward"],
+["Braço de Automail","f",55,0,0,"metal","","edward"],
+["Punhos de Pedra","k",55,20,0,"terra","multi","edward"],
+["Alquimia de Chamas","k",75,35,0,"fogo explosão","burn",""],
+["Alquimia de Gelo","k",65,35,0,"gelo água","freeze",""],
+["Alquimia Explosiva","k",70,35,0,"explosão","",""],
+["Alkahestria","c",55,25,0,"cura","",""],
+["Tremor Alquímico","k",60,35,0,"terra","stun",""],
+["Punho Armstrong","f",65,10,0,"terra corpo","",""],
+["Escudo Supremo","d",70,30,0,"metal","",""],
+["Sombras de Pride","k",70,40,0,"sombra","drain",""]]],
+["One Punch Man",[
+["Soco Normal","f",80,0,0,"corpo","","saitama"],
+["Socos Normais Consecutivos","f",85,0,0,"corpo","multi","saitama"],
+["Soco Sério","f",100,0,0,"corpo vento explosão","","saitama"],
+["Pulo Sério","u",30,0,0,"corpo","dodge","saitama"],
+["Psicocinese Tornado","k",80,45,0,"mente vento","stun",""],
+["Punho Fluido Rompe-Rochas","f",65,5,10,"água corpo","",""],
+["Flash Lampejante","f",70,10,10,"lâmina velocidade","",""],
+["Canhão Incinerador","k",75,40,0,"fogo explosão","",""],
+["Barreira Psíquica","d",60,25,0,"mente","",""]]],
+["Saiki Kusuo",[
+["Telecinese","k",60,20,5,"mente","","saiki"],
+["Teleporte","u",40,15,0,"espaço","dodge","saiki"],
+["Telepatia","u",35,5,0,"mente","dodge","saiki"],
+["Clarividência","u",30,5,0,"mente","buff","saiki"],
+["Pirocinese","k",65,30,0,"fogo","burn","saiki"],
+["Restauração","c",70,40,0,"tempo cura","","saiki"],
+["Controle Mental","u",0,30,10,"mente","stun","saiki"],
+["Petrificação","u",0,40,0,"terra mente","stun","saiki"],
+["Hipnose em Massa","u",0,30,0,"mente","weaken","saiki"],
+["Precognição","u",45,10,0,"mente tempo","dodge","saiki"],
+["Levitação","u",20,5,0,"vento","dodge","saiki"],
+["Chuva de Meteoros","k",90,60,0,"espaço explosão","multi","saiki"],
+["Retrocognição","u",0,35,0,"tempo","fast","saiki"]]],
+["Yu Yu Hakusho",[
+["Rei Gun","k",70,30,5,"luz","","yusuke"],
+["Rei Gun Shotgun","k",60,30,0,"luz","multi","yusuke"],
+["Soco Espiritual","f",60,5,0,"corpo luz","","yusuke"],
+["Despertar Mazoku","t",60,50,0,"sombra","","yusuke"],
+["Onda Espiritual","u",30,15,0,"luz","buff","yusuke"],
+["Chicote de Rosa","f",55,10,0,"natureza lâmina","",""],
+["Dragão Negro das Chamas","k",95,70,-5,"fogo sombra","burn",""],
+["Espada Espiritual","f",60,10,0,"luz lâmina","",""],
+["Cem Por Cento","t",70,50,0,"corpo","",""],
+["Tornado Shura","k",65,30,0,"vento","stun",""],
+["Lâmina de Gelo","f",55,10,0,"gelo lâmina","freeze",""],
+["Árvore Devoradora","k",70,40,0,"natureza","drain",""]]],
+["Hokuto no Ken",[
+["Hyakuretsu Ken","f",80,15,0,"corpo","multi","kenshiro"],
+["Pontos Vitais","f",70,10,5,"corpo","pierce","kenshiro"],
+["Musou Tensei","u",50,40,0,"mente","dodge","kenshiro"],
+["Ujou Mouda Ken","f",85,25,0,"corpo","stun","kenshiro"],
+["Nanto Suichouken","f",70,15,5,"lâmina vento","",""],
+["Nanto Hououken","f",75,20,0,"lâmina","multi",""],
+["Pontos de Cura","c",55,20,0,"cura","",""],
+["Tenshou Hyakuretsu Ken","k",85,50,0,"ki corpo","",""]]],
+["Sonic",[
+["Spin Dash","f",60,5,5,"velocidade corpo","","sonic"],
+["Homing Attack","f",50,5,0,"velocidade","sure","sonic shadow"],
+["Boost","u",0,10,0,"velocidade","fast","sonic"],
+["Super Sonic","t",70,70,0,"luz cosmo","","sonic"],
+["Sonic Wind","k",55,20,0,"vento","","sonic"],
+["Ataque Velocidade da Luz","f",75,20,0,"luz velocidade","multi","sonic"],
+["Chaos Spear","k",60,25,5,"luz espaço","multi","shadow"],
+["Chaos Control","u",0,40,0,"tempo espaço","fast","shadow silver"],
+["Chaos Blast","k",90,70,0,"explosão","","shadow"],
+["Tirar os Anéis Inibidores","t",50,40,0,"cosmo","","shadow"],
+["Super Shadow","t",70,70,0,"luz cosmo","","shadow"],
+["Soco Escavador","f",60,5,0,"terra corpo","","knuckles"],
+["Planar","u",25,5,0,"vento","dodge","knuckles tails"],
+["Terremoto de Knuckles","f",70,20,0,"terra","stun","knuckles"],
+["Fúria do Guardião","t",40,30,0,"terra cosmo","","knuckles"],
+["Ataque de Cauda","f",45,0,0,"corpo","multi","tails"],
+["Canhão Energético","k",60,20,5,"metal raio","","tails"],
+["Bomba Inventada","k",55,20,0,"explosão metal","","tails"],
+["Escudo Eletromagnético","d",50,20,0,"raio metal","","tails"],
+["Psicocinese","k",60,25,5,"mente","","silver"],
+["Choque Psíquico","u",0,20,0,"mente","stun","silver"],
+["Dash Teleporte","u",35,10,0,"espaço","dodge","silver"],
+["Esmagamento de Meteoro","k",80,45,0,"mente terra","","silver"],
+["Anéis","c",35,0,0,"cura","","*"]]],
+["Genérico",[
+["Golpe Rápido","f",40,0,5,"corpo","",""],
+["Investida","f",55,5,0,"corpo velocidade","stun",""],
+["Chute Giratório","f",50,0,0,"corpo","",""],
+["Postura Defensiva","d",40,0,0,"corpo","",""],
+["Concentração","u",25,0,0,"mente","buff",""],
+["Finta","u",25,0,0,"velocidade","dodge",""],
+["Meditação","c",30,0,0,"mente cura","",""],
+["Bola de Fogo","k",50,20,0,"fogo","burn",""],
+["Erupção","k",75,50,0,"fogo terra","burn",""],
+["Lança de Gelo","k",50,20,5,"gelo","freeze",""],
+["Nevasca","k",60,35,0,"gelo clima","freeze",""],
+["Regeneração no Frio","c",45,10,0,"gelo cura","",""],
+["Tsunami","k",75,50,0,"água","stun",""],
+["Bolha Prisão","u",0,20,0,"água","stun",""],
+["Rajada de Vento","k",45,15,5,"vento","stun",""],
+["Lâminas de Vento","k",50,15,5,"vento lâmina","multi",""],
+["Relâmpago","k",55,25,5,"raio","stun",""],
+["Tempestade Elétrica","k",70,45,0,"raio clima","multi",""],
+["Pilar de Pedra","f",55,15,0,"terra","",""],
+["Criação de Pedras","k",50,15,0,"terra","multi",""],
+["Terremoto","k",70,40,-5,"terra","stun",""],
+["Armadura de Metal","d",55,20,0,"metal","",""],
+["Chuva de Espadas","k",60,25,0,"lâmina metal","multi",""],
+["Raio de Luz","k",55,25,10,"luz","pierce",""],
+["Escudo de Luz","d",50,20,0,"luz","",""],
+["Selo Sagrado","u",0,35,0,"selo luz","weaken",""],
+["Garra Sombria","k",55,20,0,"sombra","drain",""],
+["Manto de Sombras","u",40,15,0,"sombra","dodge",""],
+["Rasgo no Vazio","k",70,45,0,"vazio","pierce",""],
+["Espinhos de Sangue","k",50,20,0,"sangue","drain",""],
+["Maldição","u",0,25,0,"maldição","weaken",""],
+["Grito Sônico","k",55,20,0,"som","stun",""],
+["Vinhas","k",45,15,5,"natureza","stun",""],
+["Esporos Tóxicos","k",45,20,0,"veneno natureza","poison",""],
+["Chuva Ácida","k",45,25,0,"veneno clima","poison",""],
+["Distorção Temporal","u",0,40,0,"tempo","fast",""],
+["Portal","u",35,20,0,"espaço","dodge",""],
+["Bomba Gravitacional","k",70,45,0,"espaço","stun",""],
+["Barreira Mental","d",45,20,0,"mente","",""],
+["Ilusão","u",35,20,0,"mente","dodge",""],
+["Uivo da Fera","u",25,5,0,"animal","buff",""],
+["Garras Bestiais","f",55,5,0,"animal lâmina","",""],
+["Asas","u",30,10,0,"animal vento","dodge",""]]]
+];
+const kchip=x=>`<span class="kch" style="--kc:${KCOL[x.k]}" title="${KIND[x.k]} · potência ${x.p} · custo ${x.c}%${x.fx?" · "+FXD[x.fx]:""}">${esc(x.n)}</span>`;
+const KIND={f:"Golpe",k:"Técnica",t:"Transformação",d:"Defesa",c:"Cura",u:"Suporte"};
+const KCOL={f:"#ff4757",k:"#4c7dff",t:"#e7c25a",d:"#9aa6b8",c:"#2ee88a",u:"#c58bff"};
+const FXD={multi:"Vários golpes",stun:"Pode atordoar",pierce:"Ignora a defesa",burn:"Queimadura",poison:"Veneno",freeze:"Pode congelar",drain:"Rouba vida",sure:"Não erra",weaken:"Enfraquece o alvo",fast:"Ação extra",dodge:"Aumenta a esquiva",buff:"Fortalece o próximo golpe"};
+const TECHS=[];
+TQ.forEach(([src,list])=>list.forEach(([n,k,p,c,a,tg,fx,o])=>TECHS.push({n,k,p,c,a,tg:tg.split(" "),fx,o:o?o.split(" "):[],src})));
+const TBYN={};TECHS.forEach(x=>TBYN[x.n]=x);
+const TSRC={};TQ.forEach(([s])=>TSRC[s]=s);
+/* universo da obra → grupo de técnicas */
+const UNI={"Dragon Ball":"Dragon Ball","One Piece":"One Piece","Naruto":"Naruto","Bleach":"Bleach","Hunter x Hunter":"Hunter x Hunter","Jujutsu Kaisen":"Jujutsu Kaisen","Kimetsu no Yaiba":"Kimetsu no Yaiba","Boku no Hero":"Boku no Hero","Saint Seiya":"Saint Seiya","JoJo":"JoJo","Fullmetal Alchemist":"Fullmetal Alchemist","One Punch Man":"One Punch Man","Saiki Kusuo":"Saiki Kusuo","Yu Yu Hakusho":"Yu Yu Hakusho","Hokuto no Ken":"Hokuto no Ken","Sonic":"Sonic"};
+const BASIC={n:"Golpe",k:"f",p:40,c:0,a:0,tg:["corpo"],fx:"",o:[],src:"Genérico"};
+function kitOf(c,id){
+ if(Array.isArray(c.k)&&c.k.length)return c.k.map(n=>TBYN[n]).filter(Boolean);
+ const kit=TECHS.filter(x=>x.o.includes(id)||(x.o.includes("*")&&x.src===UNI[c.w]));
+ if(kit.length<6)kit.push(...["Golpe Rápido","Investida","Postura Defensiva"].map(n=>TBYN[n]));
+ return kit;
+}
+/* afinidades do gacha: elemento → temas próximos (o primeiro pesa mais) */
+const CL={Fogo:["fogo","explosão","luz","corpo"],"Água":["água","gelo","clima","vento","natureza"],Raio:["raio","velocidade","clima","vento"],Terra:["terra","metal","lâmina","corpo"],Vento:["vento","clima","velocidade","lâmina","som"],Gelo:["gelo","água","clima","terra","lâmina"],Luz:["luz","cosmo","cura","selo","fogo"],Sombra:["sombra","maldição","sangue","vazio","veneno"],Vazio:["vazio","espaço","mente","sombra"],Sangue:["sangue","corpo","maldição","veneno","cura"],Som:["som","vento","mente","raio"],Metal:["metal","lâmina","terra","raio"],Natureza:["natureza","veneno","animal","cura","terra"],Tempo:["tempo","espaço","mente","luz"]};
+function rollKit(el,ri,laws){
+ const cl=CL[el]||["corpo"],maxP=60+ri*10,n=[5,6,7,8,10][ri];
+ const sig=x=>x.o.length&&!x.o.includes("*");
+ const w=x=>{if(x.p>maxP)return 0;let s=0;x.tg.forEach(t=>{const i=cl.indexOf(t);if(i===0)s+=3;else if(i>0)s+=.8});if(!s&&!x.o.length&&x.tg.includes("corpo")&&x.k==="f")s=.5;return sig(x)?s*.3:s};
+ const pool=TECHS.filter(x=>x.k!=="t"&&w(x)>0),kit=[];
+ const pick=list=>{const tot=list.reduce((s,x)=>s+w(x),0);let r=Math.random()*tot;for(const x of list){r-=w(x);if(r<=0)return x}return list[0]};
+ const add=(list,m)=>{let g=0;while(kit.length<m&&g++<200&&list.length){const x=pick(list);if(!kit.includes(x))kit.push(x)}};
+ const phys=pool.filter(x=>x.k==="f"&&!sig(x));if(phys.length)add(phys,1);
+ add(pool.filter(x=>x.tg.includes(cl[0])),Math.ceil(n*.6));
+ add(pool,n);
+ if(ri>=2||laws.includes("Multiplicador")){const tr=TECHS.filter(x=>x.k==="t"&&x.p<=maxP&&x.tg.some(t=>cl.includes(t)));if(tr.length&&Math.random()<.35+ri*.12){const x=pick(tr);if(x&&!kit.includes(x))kit.push(x)}}
+ return kit.map(x=>x.n);
+}
+
 const NAR={p:{k:"Efeito Protagonista",v:3},c:{k:"Efeito Cartoon",v:4},k:{k:"Efeito Cômico",v:12}};
 const COL={t:"#ff4757",a:"#4c7dff",p:"#2ee88a"};
 const mean=v=>v.reduce((s,x)=>s+x,0)/v.length;
@@ -540,7 +1026,7 @@ document.getElementById("lead").innerHTML=`Dois lutadores na mesma régua de 0 a
 /* personagens criados (salvos no navegador) */
 let CUSTOM=[];
 const okChar=c=>c&&typeof c.n==="string"&&Array.isArray(c.t)&&c.t.length===6&&Array.isArray(c.a)&&c.a.length===6&&c.t.concat(c.a).every(v=>typeof v==="number"&&v>=0&&v<=100)&&typeof c.h==="number"&&typeof c.r==="number"&&Array.isArray(c.l)&&typeof c.x==="string";
-const clean=c=>({id:String(c.id||"u_"+Math.random().toString(36).slice(2,9)).replace(/[^\w-]/g,"").slice(0,24),n:String(c.n).slice(0,28),w:String(c.w||"Original").slice(0,40),c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:"#9aa6b8",t:c.t.map(Math.round),a:c.a.map(Math.round),h:Math.max(0,Math.min(100,Math.round(c.h))),r:Math.max(0,Math.min(10,c.r)),l:c.l.filter(l=>LAWD[l]).slice(0,2),x:[...c.x].filter(k=>NAR[k]).join("").slice(0,3),race:String(c.race||"Humano").slice(0,30),el:String(c.el||"").slice(0,20),rar:["C","B","A","S","SS"].includes(c.rar)?c.rar:"C",ep:String(c.ep||"").slice(0,48),mine:1});
+const clean=c=>({id:String(c.id||"u_"+Math.random().toString(36).slice(2,9)).replace(/[^\w-]/g,"").slice(0,24),n:String(c.n).slice(0,28),w:String(c.w||"Original").slice(0,40),c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:"#9aa6b8",t:c.t.map(Math.round),a:c.a.map(Math.round),h:Math.max(0,Math.min(100,Math.round(c.h))),r:Math.max(0,Math.min(10,c.r)),l:c.l.filter(l=>LAWD[l]).slice(0,2),x:[...c.x].filter(k=>NAR[k]).join("").slice(0,3),race:String(c.race||"Humano").slice(0,30),el:String(c.el||"").slice(0,20),rar:["C","B","A","S","SS"].includes(c.rar)?c.rar:"C",ep:String(c.ep||"").slice(0,48),k:Array.isArray(c.k)?c.k.filter(n=>TBYN[n]).slice(0,12):[],mine:1});
 try{const s=JSON.parse(localStorage.getItem("arenaChars")||"[]");if(Array.isArray(s))CUSTOM=s.filter(okChar).map(clean)}catch(e){}
 CUSTOM.forEach(c=>P[c.id]=c);
 const saveChars=()=>{try{localStorage.setItem("arenaChars",JSON.stringify(CUSTOM));return true}catch(e){return false}};
@@ -742,7 +1228,7 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let last=0;
 const loop=t=>{if(t-last>90){frame(t);last=t}requestAnimationFrame(loop)};
 /* páginas */
-const pages=["inicio","comparar","personagens","criar","batalha"];
+const pages=["inicio","comparar","personagens","criar","batalha","tecnicas"];
 function route(){let p=location.hash.slice(1);if(!pages.includes(p))p="inicio";
  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.page===p));
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
@@ -850,8 +1336,9 @@ function rollChar(name,W,prev,locks){
  let x;if(keep("leis"))x=prev.x;else{x="";if(Math.random()<.08+ri*.05)x+="p";if(Math.random()<.06)x+="c";if(Math.random()<(ri===4?.08:.012))x+="k"}
  const c=keep("aura")?prev.c:(W.color&&Math.random()<.7?W.color:hsl2hex(Math.random()*360,70+Math.random()*25,55+Math.random()*10));
  const el=keep("aura")?prev.el:(W.el&&Math.random()<.6?W.el:rnd(ELS));
+ const kk=keep("arsenal")&&prev.k?.length?prev.k:rollKit(el,ri,l);
  const ep=prev&&keep("origem")?prev.ep:(W.ep&&Math.random()<.6?W.ep:rnd(EPA)+" "+rnd(EPB));
- return {id:prev?.id||("u_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),n:name,w,c,t,a,h,r,l,x,race:race[0],el,rar:rar[0],ep,mine:1};
+ return {id:prev?.id||("u_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),n:name,w,c,t,a,h,r,l,x,race:race[0],el,rar:rar[0],ep,k:kk,mine:1};
 }
 const gqs=document.getElementById("gqs"),gres=document.getElementById("gres"),gstat=document.getElementById("gstat"),gname=document.getElementById("gname");
 let curQ=[],curW=null,cur=null,rolls=0,saved=false;const locks=new Set();
@@ -859,8 +1346,8 @@ function shuffleQ(){const pool=[...QS];curQ=[];while(curQ.length<5)curQ.push(poo
  gqs.innerHTML=curQ.map((q,i)=>`<label class="glab" for="ga${i}"><span class="qn">${i+1}</span>${esc(q)}</label><textarea id="ga${i}" class="gin gta" rows="2" maxlength="280" placeholder="Responda do seu jeito"></textarea>`).join("")}
 shuffleQ();
 document.getElementById("gshuf").addEventListener("click",shuffleQ);
-const LOCKS=[["corpo","Tellus"],["energia","Aether"],["origem","Raça e obra"],["leis","Leis e efeitos"],["aura","Aura e elemento"]];
-function emptyRes(){gres.innerHTML=`<div class="gempty"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2" stroke-linejoin="round" opacity=".6"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2" stroke-linejoin="round" opacity=".6"/></svg><p>Seu lutador aparece aqui.</p><span class="cap">Raridades: C, B, A, S e SS. Você tem 10 rolagens extras por personagem e pode travar o que gostou antes de rolar de novo.</span></div>`}
+const LOCKS=[["corpo","Tellus"],["energia","Aether"],["origem","Raça e obra"],["leis","Leis e efeitos"],["aura","Aura e elemento"],["arsenal","Técnicas"]];
+function emptyRes(){gres.innerHTML=`<div class="gempty"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2" stroke-linejoin="round" opacity=".6"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2" stroke-linejoin="round" opacity=".6"/></g><path d="M100 86 112.12 107H87.88Z" fill="#2ee88a"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Seu lutador aparece aqui.</p><span class="cap">Raridades: C, B, A, S e SS. Você tem 10 rolagens extras por personagem e pode travar o que gostou antes de rolar de novo.</span></div>`}
 emptyRes();
 function showCard(anim){
  const c=cur,p=sPot(c);
@@ -870,6 +1357,7 @@ function showCard(anim){
  <div class="gfigs"><div><span class="cap" style="color:var(--t)">Tellus</span><div class="fig gf"><svg id="gT"></svg></div></div><div><span class="cap" style="color:var(--a)">Aether</span><div class="fig gf"><svg id="gA"></svg></div></div></div>
  <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b style="color:var(--p)">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
  <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
+ <div class="gkit"><span class="cap">Arsenal · afinidade ${esc(c.el)}</span><div class="kchips">${kitOf(c,c.id).map(kchip).join("")}</div></div>
  <div class="glocks"><span class="cap">Travar antes de rolar:</span>${LOCKS.map(([k,l])=>`<button type="button" class="chip" data-lock="${k}" aria-pressed="${locks.has(k)}">${locks.has(k)?"🔒 ":""}${l}</button>`).join("")}</div>
  <div class="gact"><button type="button" class="btn" id="greroll"${rolls<=0?" disabled":""}>Rolar de novo · ${rolls}</button><button type="button" class="btn pri" id="gsave">${saved?"Salvo ✓":"Salvar personagem"}</button></div>
  </article>`;
@@ -885,7 +1373,7 @@ document.getElementById("gform").addEventListener("submit",async e=>{
  e.preventDefault();const name=gname.value.trim();if(!name){gname.focus();gstat.textContent="Dê um nome ao seu lutador.";return}
  const ans=curQ.map((_,i)=>document.getElementById("ga"+i).value.trim());
  const btn=document.getElementById("ggo");btn.disabled=true;gstat.textContent="Interpretando suas respostas…";
- gres.innerHTML=`<div class="gempty spin"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></svg><p>Rolando o destino…</p></div>`;
+ gres.innerHTML=`<div class="gempty spin"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="#2ee88a"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Rolando o destino…</p></div>`;
  curW=ans.some(Boolean)?await interpret(name,curQ,ans):{src:"none",t:[0,0,0,0,0,0],a:[0,0,0,0,0,0],h:0,laws:[],el:null,color:null,ep:null,race:null};
  locks.clear();rolls=10;saved=false;cur=rollChar(name,curW,null,locks);showCard(true);btn.disabled=false;
  gstat.textContent=curW.src==="ia"?"Respostas interpretadas por uma IA gratuita (Pollinations). Elas pesam cerca de 12% no resultado.":curW.src==="local"?"A IA gratuita não respondeu; as respostas foram lidas por palavras-chave.":"Sem respostas: resultado pura sorte.";
@@ -918,65 +1406,109 @@ const ri=(a,b)=>a+Math.random()*(b-a);
 const nm=f=>`<b style="color:${f.c.c}">${esc(f.c.n)}</b>`;
 function mkF(c,side){const [dur,fr,vel,ins,fol,cap]=c.t,[aura,imp,ime,res,flu,dom]=c.a;
  const hp=Math.round(100+dur*1.5+aura+c.h);
- return {c,side,L:new Set(c.l),x:c.x,dur,fr,vel,ins,fol,cap,aura,imp,ime,res,flu,dom,hp,mhp:hp,en:Math.round(hypo(c)),men:Math.max(1,Math.round(hypo(c))),teto:Math.max(5,fol),pot:sPot(c),saved:false,awake:false,sev:false,terr:c.l.includes("Território"),hits:0,miss:0,crit:0,dmg:0,tech:0}}
+ return {c,side,kit:kitOf(c,c.id),L:new Set(c.l),x:c.x,dur,fr,vel,ins,fol,cap,aura,imp,ime,res,flu,dom,hp,mhp:hp,en:Math.round(hypo(c)),men:Math.max(1,Math.round(hypo(c))),teto:Math.max(5,fol),pot:sPot(c),saved:false,awake:false,sev:false,terr:c.l.includes("Território"),
+  tm:1,tp:0,tn:"",tdr:0,guard:0,evade:0,stun:0,weak:0,extra:0,buff:0,dot:[],hits:0,miss:0,crit:0,dmg:0,tech:0,used:{}}}
 const BLAW=new Set(["Multiplicador","Despertar por Crise","Regeneração","Natureza Imune","Revestimento","Sétimo Sentido","Escalada Sem Teto","Limitador","Pressão","Ápice Emocional","Sobrecarga Vital","Território","Respiração","Fluxo Mundano"]);
 function simulate(ca,cb,keep){
  const F=[mkF(ca,0),mkF(cb,1)],log=[];
- const snap=()=>F.map(f=>[f.hp,f.mhp,f.en,f.men]);
+ const snap=()=>F.map(f=>[Math.max(0,f.hp),f.mhp,Math.max(0,f.en),f.men]);
  const say=(t,h,k)=>{if(keep)log.push({t,h,k:k||"",s:snap()})};
  const pct=f=>f.hp/f.mhp;
+ const tq=x=>`<b class="tq" style="--kc:${KCOL[x.k]}">${esc(x.n)}</b>`;
+ const costOf=(a,x)=>Math.round(a.teto*x.c/100*(a.L.has("Multiplicador")&&pct(a)<.5?1.5:1));
+ const wpick=list=>{const tot=list.reduce((s,x)=>s+x.p+20,0);let r=Math.random()*tot;for(const x of list){r-=x.p+20;if(r<=0)return x}return list[0]};
+ function choose(a,t){
+  const can=x=>costOf(a,x)<=a.en,k=a.kit;
+  const tr=k.filter(x=>x.k==="t"&&x.p>a.tp&&can(x)).sort((p,q)=>p.p-q.p);
+  if(tr.length&&(t>=2||pct(a)<.7)&&Math.random()<.5)return tr[0];
+  if(pct(a)<.4){const h=k.filter(x=>x.k==="c"&&can(x));if(h.length&&Math.random()<.5)return rnd(h)}
+  if(!a.guard){const d=k.filter(x=>x.k==="d"&&can(x));if(d.length&&Math.random()<.12)return rnd(d)}
+  const u=k.filter(x=>x.k==="u"&&can(x)&&!(x.fx==="buff"&&a.buff)&&!(x.fx==="dodge"&&a.evade));if(u.length&&Math.random()<.18)return rnd(u);
+  const at=k.filter(x=>(x.k==="f"||x.k==="k")&&can(x));
+  if(at.length)return wpick(at);
+  if(a.L.has("Sobrecarga Vital")&&pct(a)>.3&&Math.random()<.4){const big=k.filter(x=>x.k==="k").sort((p,q)=>q.p-p.p)[0];if(big){const burn=Math.round(a.mhp*.1);a.hp-=burn;a.en+=costOf(a,big);say(t,`${nm(a)} queima ${burn} de vida para gerar energia.`,"law");return big}}
+  return BASIC;
+ }
+ const hitChance=(a,d,x)=>{let h=60+((a.cap+(x.k==="k"?a.dom:x.k==="u"?a.res:a.vel))-(d.ins+d.res))/4+x.a+(a.sev?10:0);
+  if(d.L.has("Pressão")&&d.pot>a.pot+5)h-=8;if(d.x.includes("k"))h-=10;h-=d.evade;return clamp(h,10,95)};
  function act(a,d,t){
   if(a.hp<=0||d.hp<=0)return;
-  let mult=1,hitB=0;
+  if(a.stun){a.stun=0;say(t,`${nm(a)} está atordoado e perde a vez.`,"miss");return}
+  let mult=a.tm;
   if(a.L.has("Escalada Sem Teto"))mult*=1+.03*t;
   if(a.L.has("Limitador"))mult*=t<=3?.7:1.25;
-  if(a.L.has("Limitador")&&t===4)say(t,`${nm(a)} solta o limitador.`,"law");
-  const multOn=a.L.has("Multiplicador")&&pct(a)<.5;if(multOn)mult*=1.3;
+  if(a.L.has("Limitador")&&t===4&&!a.used.lim){a.used.lim=1;say(t,`${nm(a)} solta o limitador.`,"law")}
+  if(a.L.has("Multiplicador")&&pct(a)<.5)mult*=1.3;
   if(a.L.has("Despertar por Crise")&&!a.awake&&pct(a)<.25){a.awake=true;say(t,`${nm(a)} desperta na crise e fica mais forte.`,"law")}
   if(a.awake)mult*=1.15;
   if(a.L.has("Ápice Emocional")&&pct(a)<.4)mult*=1.25;
-  if(a.L.has("Sétimo Sentido")&&pct(a)<.3){if(!a.sev){a.sev=true;a.en+=20;say(t,`${nm(a)} desperta o Sétimo Sentido: +20 de energia.`,"law")}hitB+=10}
+  if(a.L.has("Sétimo Sentido")&&pct(a)<.3&&!a.sev){a.sev=true;a.en+=20;say(t,`${nm(a)} desperta o Sétimo Sentido: +20 de energia.`,"law")}
   if(a.x.includes("k"))mult*=1.15;
   a.c.l.forEach(l=>{if(!BLAW.has(l))mult*=1.05});
-  /* escolhe a ação */
-  let tech=false,spend=0,cost=Math.min(a.teto,a.en);
-  if(cost>=10&&Math.random()<.55){tech=true;spend=cost;a.en-=Math.min(a.en,Math.round(cost*(multOn?1.5:1)))}
-  else if(a.L.has("Sobrecarga Vital")&&cost<10&&pct(a)>.3&&Math.random()<.4){const burn=Math.round(a.mhp*.1);a.hp-=burn;tech=true;spend=a.teto;say(t,`${nm(a)} queima ${burn} de vida para gerar energia.`,"law")}
-  let sure=false;
-  if(tech&&a.terr&&(pct(a)<.6||t>=6)){a.terr=false;sure=true;mult*=1.4;say(t,`${nm(a)} expande o Território. O próximo golpe não erra.`,"law")}
-  /* acerto */
-  let hit=60+((a.cap+(tech?a.dom:a.vel))-(d.ins+d.res))/4+hitB;
-  if(d.L.has("Pressão")&&d.pot>a.pot+5)hit-=8;
-  if(d.x.includes("k"))hit-=10;
-  hit=clamp(hit,15,95);
-  const what=tech?`uma técnica (${spend} de energia)`:"um golpe";
-  if(!sure&&Math.random()*100>hit){a.miss++;say(t,`${nm(a)} tenta ${what}, mas ${nm(d)} esquiva. <span class="cap">${Math.round(hit)}% de chance</span>`,"miss");return}
+  if(a.weak>0)mult*=.8;
+  const x=choose(a,t),spend=costOf(a,x);
+  a.en-=Math.min(a.en,spend);
+  if(x!==BASIC)a.tech++;
+  /* ações sem dano */
+  if(x.k==="t"){a.tm=1+x.p/100;a.tp=x.p;a.tn=x.n;a.tdr=Math.max(1,Math.round(spend/5));say(t,`${nm(a)} se transforma: ${tq(x)} <span class="cap">+${x.p}% de poder</span>`,"law");return}
+  if(x.k==="c"){const h=Math.min(a.mhp-a.hp,Math.round(a.mhp*x.p/400));a.hp+=h;say(t,`${nm(a)} usa ${tq(x)} e recupera <b>+${h}</b>.`,"heal");return}
+  if(x.k==="d"){a.guard=Math.min(.7,x.p/100);say(t,`${nm(a)} se protege com ${tq(x)} <span class="cap">−${Math.round(a.guard*100)}% no próximo dano</span>`,"law");return}
+  if(x.k==="u"&&["dodge","buff","fast"].includes(x.fx)){
+   if(x.fx==="dodge"){a.evade=x.p||30;say(t,`${nm(a)} usa ${tq(x)} <span class="cap">+${a.evade}% de esquiva</span>`,"law")}
+   else if(x.fx==="buff"){a.buff=(x.p||25)/100;say(t,`${nm(a)} usa ${tq(x)} <span class="cap">próximo golpe +${Math.round(a.buff*100)}%</span>`,"law")}
+   else{a.extra=1;say(t,`${nm(a)} usa ${tq(x)} e ganha uma ação extra.`,"law")}
+   return}
+  /* precisa acertar */
+  let sure=x.fx==="sure";
+  if(x.k==="k"&&a.terr&&(pct(a)<.6||t>=6)){a.terr=false;sure=true;mult*=1.4;say(t,`${nm(a)} expande o Território. O próximo golpe não erra.`,"law")}
+  const hit=hitChance(a,d,x);d.evade=0;
+  if(!sure&&Math.random()*100>hit){a.miss++;say(t,`${nm(a)} tenta ${tq(x)}, mas ${nm(d)} esquiva. <span class="cap">${Math.round(hit)}% de chance</span>`,"miss");return}
+  if(x.k==="u"){
+   if(x.fx==="stun"){if(Math.random()<.6){d.stun=1;say(t,`${nm(a)} usa ${tq(x)}: ${nm(d)} fica sem agir.`,"law")}else say(t,`${nm(a)} usa ${tq(x)}, mas ${nm(d)} resiste.`,"miss")}
+   else if(x.fx==="weaken"){d.weak=2;say(t,`${nm(a)} usa ${tq(x)}: ${nm(d)} fica enfraquecido.`,"law")}
+   else{a.extra=1;say(t,`${nm(a)} usa ${tq(x)} e ganha uma ação extra.`,"law")}
+   return}
   /* dano */
-  let dmg=tech?(a.dom+a.imp)/2*(1+spend/200)*.6:(a.fr+a.imp)/2*.5;
+  let dmg=x.k==="k"?(a.dom+a.imp)/2*(x.p/60)*.6*(1+spend/200):(a.fr+a.imp)/2*(x.p/60)*.55;
   dmg*=ri(.8,1.2)*mult;
+  if(a.buff){dmg*=1+a.buff;a.buff=0}
+  let n=1;if(x.fx==="multi"){n=2+Math.floor(Math.random()*2);dmg*=n*.45}
   const crit=Math.random()*100<5+a.cap/20;if(crit)dmg*=1.5;
-  let mit=Math.min(.4,(d.dur+d.aura)/2/250);
-  if(!tech&&a.L.has("Revestimento"))mit*=.85;
+  let mit=x.fx==="pierce"?0:Math.min(.4,(d.dur+d.aura)/2/250);
+  if(x.k==="f"&&a.L.has("Revestimento"))mit*=.85;
   dmg*=1-mit;
   if(d.L.has("Revestimento"))dmg*=.9;
-  if(!tech&&d.L.has("Natureza Imune"))dmg*=.8;
+  if(x.k==="f"&&d.L.has("Natureza Imune"))dmg*=.8;
+  if(d.guard){dmg*=1-d.guard;d.guard=0}
   let note="";
-  if(d.x.includes("c")&&Math.random()<.15){dmg/=2;note=` ${nm(d)} amassa feito desenho e sofre metade.`}
+  if(d.x.includes("c")&&Math.random()<.15){dmg/=2;note+=` ${nm(d)} amassa feito desenho e sofre metade.`}
   dmg=Math.max(1,Math.round(dmg));
-  d.hp-=dmg;a.hits++;a.dmg+=dmg;if(crit)a.crit++;if(tech)a.tech++;
-  say(t,`${nm(a)} acerta ${what}${crit?" <b class=\"crit\">crítico</b>":""}: <b>−${dmg}</b>.${note}`,crit?"crit":tech?"tech":"hit");
+  d.hp-=dmg;a.hits++;a.dmg+=dmg;if(crit)a.crit++;
+  if(x.fx==="drain"){const h=Math.min(a.mhp-a.hp,Math.round(dmg*.35));if(h>0){a.hp+=h;note+=` Rouba <b>+${h}</b>.`}}
+  if((x.fx==="burn"||x.fx==="poison")&&d.hp>0){d.dot.push({v:Math.max(1,Math.round(dmg*.2)),n:2,k:x.fx==="burn"?"queima":"veneno"});note+=x.fx==="burn"?" O alvo pega fogo.":" O alvo é envenenado."}
+  if(x.fx==="stun"&&d.hp>0&&Math.random()<.35){d.stun=1;note+=` ${nm(d)} fica atordoado.`}
+  if(x.fx==="freeze"&&d.hp>0&&Math.random()<.3){d.stun=1;note+=` ${nm(d)} congela.`}
+  if(x.fx==="weaken")d.weak=2;
+  if(x.fx==="fast")a.extra=1;
+  say(t,`${nm(a)} acerta ${tq(x)}${n>1?` <span class="cap">${n} golpes</span>`:""}${crit?' <b class="crit">crítico</b>':""}: <b>−${dmg}</b>.${note}`,crit?"crit":x.k==="k"?"tech":"hit");
   if(d.hp<=0&&d.x.includes("p")&&!d.saved){d.saved=true;d.hp=1;say(t,`${nm(d)} se recusa a cair (Efeito Protagonista) e fica com 1 de vida.`,"law")}
  }
- say(0,`${nm(F[0])} (${F[0].hp} de vida, ${F[0].en} de energia) contra ${nm(F[1])} (${F[1].hp} de vida, ${F[1].en} de energia).`,"start");
+ say(0,`${nm(F[0])} (${F[0].hp} de vida, ${F[0].en} de energia, ${F[0].kit.length} técnicas) contra ${nm(F[1])} (${F[1].hp} de vida, ${F[1].en} de energia, ${F[1].kit.length} técnicas).`,"start");
  let t=1,win=-1;
  for(;t<=40;t++){
   const ini=F.map(f=>(f.vel+f.ime)/2+ri(0,30));
   const o=ini[0]>=ini[1]?[0,1]:[1,0];
   const seq=[o[0],o[1]];if(ini[o[0]]-ini[o[1]]>25){seq.push(o[0]);say(t,`${nm(F[o[0]])} é rápido demais e age duas vezes.`,"law")}
   for(const i of seq)act(F[i],F[1-i],t);
+  F.forEach((f,i)=>{if(f.extra&&f.hp>0&&F[1-i].hp>0){f.extra=0;act(f,F[1-i],t)}});
   if(F.some(f=>f.hp<=0))break;
-  F.forEach(f=>{let g=f.flu/12;if(f.L.has("Respiração"))g+=8;if(f.L.has("Fluxo Mundano"))g+=f.flu/10;f.en=Math.min(f.men+20,Math.round(f.en+g));
-   if(f.L.has("Regeneração")&&f.hp<f.mhp){const h=Math.min(f.mhp-f.hp,Math.round(f.mhp*.04));if(h>0){f.hp+=h;say(t,`${nm(f)} regenera <b>+${h}</b>.`,"heal")}}});
+  F.forEach(f=>{
+   f.dot=f.dot.filter(o=>{f.hp-=o.v;say(t,`${nm(f)} sofre <b>−${o.v}</b> de ${o.k}.`,"miss");return --o.n>0});
+   if(f.weak>0)f.weak--;
+   let g=f.flu/12;if(f.L.has("Respiração"))g+=8;if(f.L.has("Fluxo Mundano"))g+=f.flu/10;f.en=Math.min(f.men+20,Math.round(f.en+g-f.tdr));
+   if(f.tdr&&f.en<=0){f.en=0;say(t,`${nm(f)} esgota a energia e perde a forma ${esc(f.tn)}.`,"law");f.tm=1;f.tp=0;f.tdr=0}
+   if(f.L.has("Regeneração")&&f.hp>0&&f.hp<f.mhp){const h=Math.min(f.mhp-f.hp,Math.round(f.mhp*.04));if(h>0){f.hp+=h;say(t,`${nm(f)} regenera <b>+${h}</b>.`,"heal")}}});
+  if(F.some(f=>f.hp<=0))break;
  }
  F.forEach(f=>f.hp=Math.max(0,f.hp));
  if(F[0].hp<=0&&F[1].hp<=0)win=-1;else if(F[1].hp<=0)win=0;else if(F[0].hp<=0)win=1;
@@ -991,7 +1523,8 @@ function bCard(el,i){const c=bget(i),side=i?"B":"A",f=mkF(c,i);
  el.style.setProperty("--fc",c.c);
  el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span><i>${side}</i></div>
  <div><div class="cap">Lado ${side} · ${esc(c.w)} · Potencial ${fmt(sPot(c))}</div><select aria-label="Lutador ${side}">${opts(st.bsel[i])}</select>
- <div class="bbars"><div class="bb hp"><span>Vida</span><div class="bt"><div class="bfil"></div></div><b>${f.hp}</b></div><div class="bb en"><span>Energia</span><div class="bt"><div class="bfil"></div></div><b>${f.en}</b></div></div></div>`;
+ <div class="bbars"><div class="bb hp"><span>Vida</span><div class="bt"><div class="bfil"></div></div><b>${f.hp}</b></div><div class="bb en"><span>Energia</span><div class="bt"><div class="bfil"></div></div><b>${f.en}</b></div></div>
+ <details class="bkit"><summary>Arsenal · ${f.kit.length} técnicas</summary><div class="kchips">${f.kit.map(kchip).join("")}</div></details></div>`;
  el.querySelector("select").addEventListener("change",e=>{st.bsel[i]=e.target.value;save();bStop();bRender()});
 }
 function bBars(s){[bfa,bfb].forEach((el,i)=>{const [hp,mhp,en,men]=s[i],h=el.querySelector(".hp"),n=el.querySelector(".en");
@@ -1016,7 +1549,34 @@ b100.addEventListener("click",()=>{bStop();bRender();const ca=bget(0),cb=bget(1)
  bstats.innerHTML=`<div class="card bres"><div class="bwin">100 lutas<span class="cap">média de ${fmt(r1(tt/100))} turnos · ${ko}% por nocaute</span></div>
  <div class="b100"><div style="width:${w[0]}%;background:${ca.c}"></div><div style="width:${w[2]}%;background:#3a3a44"></div><div style="width:${w[1]}%;background:${cb.c}"></div></div>
  <div class="b100l"><span><b style="color:${ca.c}">${esc(ca.n)}</b> ${w[0]}%</span>${w[2]?`<span class="cap">Empates ${w[2]}%</span>`:""}<span><b style="color:${cb.c}">${esc(cb.n)}</b> ${w[1]}%</span></div></div>`});
-render();route();refreshCustom();bRender();
+/* catálogo de técnicas */
+const tsq=document.getElementById("tsq"),tsrc=document.getElementById("tsrc"),ttag=document.getElementById("ttag"),tgrid=document.getElementById("tgrid"),tkinds=document.getElementById("tkinds"),tcount=document.getElementById("tcount");
+let tkind="";
+tsrc.innerHTML=`<option value="">Todas as origens</option>`+TQ.map(([s])=>`<option>${esc(s)}</option>`).join("");
+ttag.innerHTML=`<option value="">Todos os temas</option>`+[...new Set(TECHS.flatMap(x=>x.tg))].sort((a,b)=>a.localeCompare(b,"pt")).map(t=>`<option>${esc(t)}</option>`).join("");
+const drawKinds=()=>{tkinds.innerHTML=[["","Todos"],...Object.entries(KIND)].map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${tkind===k}"${k?` style="--kc:${KCOL[k]}"`:""}>${k?`<i class="kd"></i>`:""}${l}</button>`).join("")};
+const who=x=>x.o.length?x.o.map(o=>o==="*"?"toda a obra":P[o]?P[o].n:o).join(", "):"genérica";
+function listTech(){drawKinds();
+ const f=norm(tsq.value.trim()),src=tsrc.value,tag=ttag.value;
+ const L=TECHS.filter(x=>(!tkind||x.k===tkind)&&(!src||x.src===src)&&(!tag||x.tg.includes(tag))&&(!f||norm([x.n,x.src,x.tg.join(" "),who(x),KIND[x.k],FXD[x.fx]||""].join(" ")).includes(f)));
+ tcount.textContent=`${L.length} de ${TECHS.length} técnicas`;
+ tgrid.innerHTML=L.length?L.map(x=>`<article class="tc" style="--kc:${KCOL[x.k]}"><div class="th"><b>${esc(x.n)}</b><span class="tk">${KIND[x.k]}</span></div>
+ <div class="cap">${esc(x.src)} · ${esc(who(x))}</div>
+ <div class="tst"><span>${x.k==="t"?"Poder":x.k==="c"?"Cura":x.k==="d"?"Bloqueio":"Potência"}<b>${x.k==="t"?"+"+x.p+"%":x.k==="c"?Math.round(x.p/4)+"%":x.k==="d"?x.p+"%":x.p||"—"}</b></span><span>Custo<b>${x.c}%</b></span><span>Precisão<b>${x.a>0?"+"+x.a:x.a||"0"}</b></span></div>
+ <div class="tbar"><i style="width:${x.p}%"></i></div>
+ <div class="ttags">${x.fx?`<span class="tfx">${FXD[x.fx]}</span>`:""}${x.tg.map(t=>`<span>${esc(t)}</span>`).join("")}</div></article>`).join(""):`<p class="empty2">Nenhuma técnica encontrada.</p>`;
+}
+tsq.addEventListener("input",listTech);tsrc.addEventListener("change",listTech);ttag.addEventListener("change",listTech);
+tkinds.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;tkind=b.dataset.k;listTech()});
+/* favicon animado: hexagrama arco-íris */
+(()=>{const fav=document.getElementById("fav"),cv=document.createElement("canvas");cv.width=cv.height=64;const g=cv.getContext("2d");if(!g||!fav)return;
+ let h=0;const tri=(up)=>{g.beginPath();if(up){g.moveTo(32,6);g.lineTo(55,46);g.lineTo(9,46)}else{g.moveTo(32,58);g.lineTo(9,18);g.lineTo(55,18)}g.closePath();g.stroke()};
+ const draw=()=>{g.clearRect(0,0,64,64);g.lineWidth=5;g.lineJoin="round";g.shadowBlur=8;
+  const gr=g.createLinearGradient(0,0,64,64);for(let i=0;i<=5;i++)gr.addColorStop(i/5,`hsl(${(h+i*60)%360} 95% 62%)`);
+  g.strokeStyle=gr;g.shadowColor=`hsl(${h} 95% 60%)`;g.save();g.translate(32,32);g.rotate(Math.PI/2);g.translate(-32,-32);tri(true);tri(false);g.restore();g.save();g.translate(32,32);g.rotate(h*Math.PI/90);g.fillStyle=`hsl(${(h+180)%360} 95% 70%)`;g.beginPath();g.moveTo(0,-9);g.lineTo(7.8,4.5);g.lineTo(-7.8,4.5);g.closePath();g.fill();g.restore();
+  try{fav.href=cv.toDataURL("image/png")}catch(e){}h=(h+6)%360};
+ draw();if(!still)setInterval(draw,180)})();
+render();route();refreshCustom();bRender();listTech();
 if(still){frame(0);heroFrame(0)}else{requestAnimationFrame(loop);requestAnimationFrame(loop2)}
 }
 </script>

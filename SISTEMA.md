@@ -8,7 +8,7 @@ Um sistema que unifica as energias de universos diferentes (ki, chakra, haki, ne
 |---|---|---|
 | **Tellus** (terra ▽) | O corpo como máquina de carne: aptidão física e cognitiva, sem energia | média das 6 pontas do Tellus |
 | **Aether** (céu △) | A energia do personagem, independente do corpo | (média das 6 pontas do Aether + Hyper + Hypo ÷ 10) ÷ 3 *(provisória)* |
-| **Potencial** (hexagrama ✡) | O personagem inteiro | (Tellus + Aether) ÷ 2 |
+| **Potencial** (hexagrama deitado, com um triângulo no centro) | O personagem inteiro | (Tellus + Aether) ÷ 2 |
 
 **Nível de poder** = (Potencial + Condições narrativas) × 100.
 
@@ -61,6 +61,7 @@ Cada ponta do Tellus tem uma ponta-gêmea no Aether que a amplifica (o **Espelho
 | Saiki Kusuo | 3 |
 | Yu Yu Hakusho | 3 |
 | Hokuto no Ken | 2 |
+| Sonic | 2,5 |
 
 Escala do Hyper: 10 comum · 30 treinado · 50 elite · 70 topo da obra · 90 ápice · 100 divino (fora do ringue padrão).
 
@@ -97,3 +98,20 @@ Sorteia: raridade (C, B, A, S, SS) · raça (16) · obra de origem (Refino) · 6
 ## 8. Pendências
 
 Ver `IDEIAS.md`.
+
+## 9. Técnicas
+
+Catálogo de cerca de 390 técnicas (página **Técnicas** do site). Cada uma tem:
+
+| Propriedade | O que é |
+|---|---|
+| Tipo | Golpe (físico), Técnica (energia), Transformação, Defesa, Cura ou Suporte |
+| Potência | 0 a 100. Em transformações, é o bônus de poder; em defesas, o bloqueio; em curas, um quarto vira % de vida |
+| Custo | % do Fôlego (Teto de saída) gasto em energia |
+| Precisão | Bônus ou penalidade no acerto |
+| Efeito | Vários golpes, atordoar, ignorar defesa, queimadura, veneno, congelar, roubar vida, não errar, enfraquecer, ação extra, esquiva, fortalecer |
+| Temas | fogo, água, gelo, raio, vento, terra, metal, lâmina, luz, sombra, vazio, sangue, som, natureza, tempo, mente, espaço, entre outros |
+
+**No simulador:** golpe causa (Força + Impacto) ÷ 2 × Potência ÷ 60 × 0,55; técnica causa (Domínio + Impacto) ÷ 2 × Potência ÷ 60 × 0,6, crescendo com a energia gasta. Transformações multiplicam o dano e drenam energia a cada turno; se a energia acaba, a forma se desfaz.
+
+**No gerador:** o elemento sorteado define uma afinidade (por exemplo, Gelo puxa gelo, água, clima, terra e lâmina). Cerca de 60% do arsenal vem do tema principal e o resto de temas próximos, com técnicas genéricas pesando mais que as exclusivas de um personagem. A raridade limita a potência máxima e o tamanho do arsenal (C: 5 técnicas até 60 de potência · SS: 10 técnicas até 100).
