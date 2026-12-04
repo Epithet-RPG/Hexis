@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arena Aether</title>
+<meta name="description" content="Compare personagens de anime em pé de igualdade: corpo e energia na mesma régua de 0 a 100, batalhas simuladas e um gerador de personagens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -276,6 +277,43 @@ svg text{font-family:Geist,sans-serif}
 @media(max-width:820px){.gauges{grid-template-columns:minmax(0,1fr)}.g{min-height:270px}}
 @media(max-width:620px){.figs.two{grid-template-columns:minmax(0,1fr)}.fight{grid-template-columns:minmax(0,1fr)}.fc.b{grid-template-columns:60px minmax(0,1fr);text-align:left}.fc.b .av{order:0}.fc.b select{text-align:left;text-align-last:left}.fc.b .pills{justify-content:flex-start}.fc.b .av i{left:auto;right:4px}.tbl{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,8.5em) 3em minmax(0,1fr);gap:8px}#pop{left:16px!important;right:16px;top:auto!important;bottom:16px;width:auto}}
 @media(prefers-reduced-motion:reduce){.fill.hot::after,.fill.hot::before,.fill.cold::after{animation:none}}
+.bpick{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:24px}
+.bvs{font:400 30px/1 VT323,monospace;color:var(--mute)}
+.bbars{display:grid;gap:6px;margin-top:10px}
+.bb{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.bb b{color:var(--ink);font:500 12.5px "Geist Mono",monospace;text-align:right}
+.bt{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.bfil{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--fc) 60%,#000),var(--fc));transition:width .35s ease}
+.bb.en .bfil{background:linear-gradient(90deg,#24407f,var(--a))}
+.bb.hp.low .bfil{background:linear-gradient(90deg,#6b1a22,var(--t))}
+.fc.b .bb{grid-template-columns:3em minmax(0,1fr) 4.2em}
+.fc.b .bb span{order:3;text-align:left}.fc.b .bb b{order:0;text-align:left}.fc.b .bt{order:1;transform:scaleX(-1)}
+.bctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.bstats{margin-top:16px}
+.bres{padding:16px 18px;display:grid;gap:10px}
+.bwin{font:600 20px Geist,sans-serif;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);padding-top:10px;border-top:1px solid var(--line)}
+.bs b{color:var(--ink)}.bs>b:first-child{min-width:9em}
+.b100{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06)}
+.b100 div{height:100%;transition:width .5s}
+.b100l{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;flex-wrap:wrap}
+.blog{margin-top:16px;padding:16px 18px}
+.blh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+#blog{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto;display:grid;gap:2px;font-size:14px;line-height:1.5}
+#blog li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;padding:5px 8px;border-radius:8px;animation:bin .25s ease}
+#blog li.cap{display:block}
+#blog .tn{font:500 12px "Geist Mono",monospace;color:var(--dim);padding-top:2px}
+#blog li.miss{color:var(--mute)}
+#blog li.crit{background:rgba(231,194,90,.06)}#blog .crit{color:var(--gold)}
+#blog li.law{background:rgba(255,255,255,.03);font-style:italic}
+#blog li.heal b{color:var(--p)}
+#blog li.end{background:rgba(46,232,138,.07);font-weight:600}
+@keyframes bin{from{opacity:0;transform:translateY(4px)}}
+.brules{margin-top:16px;padding:14px 18px}
+.brules summary{cursor:pointer;font-weight:600}
+.brules ul{margin:10px 0 0;padding-left:18px;color:#c9c9d2;font-size:14px;line-height:1.6}
+@media(max-width:620px){.bpick{grid-template-columns:minmax(0,1fr)}.bvs{justify-self:center}.bctl .btn{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#blog li{animation:none}.bfil{transition:none}}
 </style>
 </head>
 <body>
@@ -304,7 +342,7 @@ svg text{font-family:Geist,sans-serif}
 <header class="top">
   <div class="topin">
     <a class="brand" href="#inicio"><span class="sig"><svg style="color:var(--t)"><use href="#iT"/></svg><svg style="color:var(--a)"><use href="#iA"/></svg><svg style="color:var(--p)"><use href="#iP"/></svg></span>Arena Aether</a>
-    <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#comparar" data-p="comparar">Comparar</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#criar" data-p="criar">Criar</a></nav>
+    <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#comparar" data-p="comparar">Comparar</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#batalha" data-p="batalha">Batalha</a><a href="#criar" data-p="criar">Criar</a></nav>
     <button class="gbtn" id="gopen" type="button"><span style="color:var(--gold)">*</span><span class="gtx">Glossário</span> <kbd>/</kbd></button>
   </div>
 </header>
@@ -339,6 +377,29 @@ svg text{font-family:Geist,sans-serif}
   <div class="pickbar" id="pickbar"></div>
   <div class="filt"><input id="rq" type="search" placeholder="Buscar personagem, obra ou Lei" autocomplete="off"><div class="chips" id="wchips"></div></div>
   <div class="grid" id="grid"></div>
+</main>
+
+<main class="wrap page" data-page="batalha">
+  <h1 class="pt">Batalha</h1>
+  <p class="lead">Uma simulação simples, turno a turno, usando os valores do sistema: acerto, esquiva, críticos, gasto de energia e o efeito das Leis. Cada luta tem sorte; simule várias para ver a tendência.</p>
+  <div class="bpick">
+    <div class="card fc bf" id="bfa"></div>
+    <span class="bvs">VS</span>
+    <div class="card fc b bf" id="bfb"></div>
+  </div>
+  <div class="bctl"><button type="button" class="btn pri" id="bgo">Simular luta</button><button type="button" class="btn" id="bskip" disabled>Pular para o fim</button><button type="button" class="btn" id="b100">Simular 100 lutas</button></div>
+  <div class="bstats" id="bstats"></div>
+  <div class="card blog"><div class="blh"><b>Registro do combate</b><span class="cap" id="bturn"></span></div><ol id="blog"><li class="cap">Aperte “Simular luta” para começar.</li></ol></div>
+  <details class="card brules"><summary>Como a simulação calcula</summary>
+    <ul>
+      <li><b>Vida</b> = 100 + Durabilidade × 1,5 + Aura + Hyper. <b>Energia</b> = Hypo; cada técnica gasta no máximo o Fôlego por turno.</li>
+      <li><b>Iniciativa</b>: Velocidade e Ímpeto, mais sorte. Quem é mais rápido às vezes age duas vezes.</li>
+      <li><b>Acerto</b>: 60% + (Capacidade + Velocidade − Instinto − Ressonância do alvo) ÷ 4, entre 15% e 95%. <b>Crítico</b>: 5% + Capacidade ÷ 20.</li>
+      <li><b>Dano</b>: golpe físico usa Força e Impacto; técnica usa Domínio e Impacto e cresce com a energia gasta. A defesa (Durabilidade e Aura) reduz até 40%.</li>
+      <li><b>Leis e condições narrativas</b> ativam efeitos próprios, como multiplicadores em crise, regeneração, escalada por turno e sobreviver a um golpe fatal uma vez.</li>
+      <li>Após 40 turnos, vence quem tiver mais vida em proporção.</li>
+    </ul>
+  </details>
 </main>
 
 <main class="wrap page" data-page="criar">
@@ -681,7 +742,7 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let last=0;
 const loop=t=>{if(t-last>90){frame(t);last=t}requestAnimationFrame(loop)};
 /* páginas */
-const pages=["inicio","comparar","personagens","criar"];
+const pages=["inicio","comparar","personagens","criar","batalha"];
 function route(){let p=location.hash.slice(1);if(!pages.includes(p))p="inicio";
  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.page===p));
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
@@ -837,7 +898,7 @@ function refreshCustom(){
  gsaved.innerHTML=CUSTOM.length?CUSTOM.map(c=>`<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><div class="cap"><span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · ${esc(c.w)}</div></div></div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b style="color:var(--p)">${fmt(sPot(c))}</b></span></div>
  <div class="act"><button type="button" data-cmp="${c.id}">Comparar</button><button type="button" data-share="${c.id}">Copiar código</button><button type="button" data-del="${c.id}">Excluir</button></div></article>`).join(""):`<p class="empty2">Nenhum personagem salvo ainda.</p>`;
- render();listRoster();
+ render();listRoster();if(typeof bRender==="function"&&document.getElementById("bfa").innerHTML)bRender();
 }
 gsaved.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -850,7 +911,112 @@ document.getElementById("gimpb").addEventListener("click",()=>{const inp=documen
  if(!c){inp.value="";inp.placeholder="Código inválido. Tente colar de novo.";return}
  upsert(c);inp.value="";inp.placeholder="Importado: "+c.n})
 
-render();route();refreshCustom();
+/* batalha */
+if(!Array.isArray(st.bsel)||st.bsel.length!==2)st.bsel=st.sel.slice();
+const bget=i=>P[st.bsel[i]]||P.goku;
+const ri=(a,b)=>a+Math.random()*(b-a);
+const nm=f=>`<b style="color:${f.c.c}">${esc(f.c.n)}</b>`;
+function mkF(c,side){const [dur,fr,vel,ins,fol,cap]=c.t,[aura,imp,ime,res,flu,dom]=c.a;
+ const hp=Math.round(100+dur*1.5+aura+c.h);
+ return {c,side,L:new Set(c.l),x:c.x,dur,fr,vel,ins,fol,cap,aura,imp,ime,res,flu,dom,hp,mhp:hp,en:Math.round(hypo(c)),men:Math.max(1,Math.round(hypo(c))),teto:Math.max(5,fol),pot:sPot(c),saved:false,awake:false,sev:false,terr:c.l.includes("Território"),hits:0,miss:0,crit:0,dmg:0,tech:0}}
+const BLAW=new Set(["Multiplicador","Despertar por Crise","Regeneração","Natureza Imune","Revestimento","Sétimo Sentido","Escalada Sem Teto","Limitador","Pressão","Ápice Emocional","Sobrecarga Vital","Território","Respiração","Fluxo Mundano"]);
+function simulate(ca,cb,keep){
+ const F=[mkF(ca,0),mkF(cb,1)],log=[];
+ const snap=()=>F.map(f=>[f.hp,f.mhp,f.en,f.men]);
+ const say=(t,h,k)=>{if(keep)log.push({t,h,k:k||"",s:snap()})};
+ const pct=f=>f.hp/f.mhp;
+ function act(a,d,t){
+  if(a.hp<=0||d.hp<=0)return;
+  let mult=1,hitB=0;
+  if(a.L.has("Escalada Sem Teto"))mult*=1+.03*t;
+  if(a.L.has("Limitador"))mult*=t<=3?.7:1.25;
+  if(a.L.has("Limitador")&&t===4)say(t,`${nm(a)} solta o limitador.`,"law");
+  const multOn=a.L.has("Multiplicador")&&pct(a)<.5;if(multOn)mult*=1.3;
+  if(a.L.has("Despertar por Crise")&&!a.awake&&pct(a)<.25){a.awake=true;say(t,`${nm(a)} desperta na crise e fica mais forte.`,"law")}
+  if(a.awake)mult*=1.15;
+  if(a.L.has("Ápice Emocional")&&pct(a)<.4)mult*=1.25;
+  if(a.L.has("Sétimo Sentido")&&pct(a)<.3){if(!a.sev){a.sev=true;a.en+=20;say(t,`${nm(a)} desperta o Sétimo Sentido: +20 de energia.`,"law")}hitB+=10}
+  if(a.x.includes("k"))mult*=1.15;
+  a.c.l.forEach(l=>{if(!BLAW.has(l))mult*=1.05});
+  /* escolhe a ação */
+  let tech=false,spend=0,cost=Math.min(a.teto,a.en);
+  if(cost>=10&&Math.random()<.55){tech=true;spend=cost;a.en-=Math.min(a.en,Math.round(cost*(multOn?1.5:1)))}
+  else if(a.L.has("Sobrecarga Vital")&&cost<10&&pct(a)>.3&&Math.random()<.4){const burn=Math.round(a.mhp*.1);a.hp-=burn;tech=true;spend=a.teto;say(t,`${nm(a)} queima ${burn} de vida para gerar energia.`,"law")}
+  let sure=false;
+  if(tech&&a.terr&&(pct(a)<.6||t>=6)){a.terr=false;sure=true;mult*=1.4;say(t,`${nm(a)} expande o Território. O próximo golpe não erra.`,"law")}
+  /* acerto */
+  let hit=60+((a.cap+(tech?a.dom:a.vel))-(d.ins+d.res))/4+hitB;
+  if(d.L.has("Pressão")&&d.pot>a.pot+5)hit-=8;
+  if(d.x.includes("k"))hit-=10;
+  hit=clamp(hit,15,95);
+  const what=tech?`uma técnica (${spend} de energia)`:"um golpe";
+  if(!sure&&Math.random()*100>hit){a.miss++;say(t,`${nm(a)} tenta ${what}, mas ${nm(d)} esquiva. <span class="cap">${Math.round(hit)}% de chance</span>`,"miss");return}
+  /* dano */
+  let dmg=tech?(a.dom+a.imp)/2*(1+spend/200)*.6:(a.fr+a.imp)/2*.5;
+  dmg*=ri(.8,1.2)*mult;
+  const crit=Math.random()*100<5+a.cap/20;if(crit)dmg*=1.5;
+  let mit=Math.min(.4,(d.dur+d.aura)/2/250);
+  if(!tech&&a.L.has("Revestimento"))mit*=.85;
+  dmg*=1-mit;
+  if(d.L.has("Revestimento"))dmg*=.9;
+  if(!tech&&d.L.has("Natureza Imune"))dmg*=.8;
+  let note="";
+  if(d.x.includes("c")&&Math.random()<.15){dmg/=2;note=` ${nm(d)} amassa feito desenho e sofre metade.`}
+  dmg=Math.max(1,Math.round(dmg));
+  d.hp-=dmg;a.hits++;a.dmg+=dmg;if(crit)a.crit++;if(tech)a.tech++;
+  say(t,`${nm(a)} acerta ${what}${crit?" <b class=\"crit\">crítico</b>":""}: <b>−${dmg}</b>.${note}`,crit?"crit":tech?"tech":"hit");
+  if(d.hp<=0&&d.x.includes("p")&&!d.saved){d.saved=true;d.hp=1;say(t,`${nm(d)} se recusa a cair (Efeito Protagonista) e fica com 1 de vida.`,"law")}
+ }
+ say(0,`${nm(F[0])} (${F[0].hp} de vida, ${F[0].en} de energia) contra ${nm(F[1])} (${F[1].hp} de vida, ${F[1].en} de energia).`,"start");
+ let t=1,win=-1;
+ for(;t<=40;t++){
+  const ini=F.map(f=>(f.vel+f.ime)/2+ri(0,30));
+  const o=ini[0]>=ini[1]?[0,1]:[1,0];
+  const seq=[o[0],o[1]];if(ini[o[0]]-ini[o[1]]>25){seq.push(o[0]);say(t,`${nm(F[o[0]])} é rápido demais e age duas vezes.`,"law")}
+  for(const i of seq)act(F[i],F[1-i],t);
+  if(F.some(f=>f.hp<=0))break;
+  F.forEach(f=>{let g=f.flu/12;if(f.L.has("Respiração"))g+=8;if(f.L.has("Fluxo Mundano"))g+=f.flu/10;f.en=Math.min(f.men+20,Math.round(f.en+g));
+   if(f.L.has("Regeneração")&&f.hp<f.mhp){const h=Math.min(f.mhp-f.hp,Math.round(f.mhp*.04));if(h>0){f.hp+=h;say(t,`${nm(f)} regenera <b>+${h}</b>.`,"heal")}}});
+ }
+ F.forEach(f=>f.hp=Math.max(0,f.hp));
+ if(F[0].hp<=0&&F[1].hp<=0)win=-1;else if(F[1].hp<=0)win=0;else if(F[0].hp<=0)win=1;
+ else{const d=pct(F[0])-pct(F[1]);win=Math.abs(d)<.01?-1:d>0?0:1}
+ const turns=Math.min(t,40),ko=F.some(f=>f.hp<=0);
+ say(turns,win<0?`Empate após ${turns} turnos.`:`${nm(F[win])} vence ${ko?"por nocaute":"por pontos"} no turno ${turns}.`,"end");
+ return {log,win,turns,ko,F};
+}
+const bfa=document.getElementById("bfa"),bfb=document.getElementById("bfb"),blog=document.getElementById("blog"),bstats=document.getElementById("bstats"),bturn=document.getElementById("bturn"),bgo=document.getElementById("bgo"),bskip=document.getElementById("bskip"),b100=document.getElementById("b100");
+let bTimer=null,bRun=null;
+function bCard(el,i){const c=bget(i),side=i?"B":"A",f=mkF(c,i);
+ el.style.setProperty("--fc",c.c);
+ el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span><i>${side}</i></div>
+ <div><div class="cap">Lado ${side} · ${esc(c.w)} · Potencial ${fmt(sPot(c))}</div><select aria-label="Lutador ${side}">${opts(st.bsel[i])}</select>
+ <div class="bbars"><div class="bb hp"><span>Vida</span><div class="bt"><div class="bfil"></div></div><b>${f.hp}</b></div><div class="bb en"><span>Energia</span><div class="bt"><div class="bfil"></div></div><b>${f.en}</b></div></div></div>`;
+ el.querySelector("select").addEventListener("change",e=>{st.bsel[i]=e.target.value;save();bStop();bRender()});
+}
+function bBars(s){[bfa,bfb].forEach((el,i)=>{const [hp,mhp,en,men]=s[i],h=el.querySelector(".hp"),n=el.querySelector(".en");
+ h.querySelector(".bfil").style.width=Math.max(0,hp/mhp*100)+"%";h.querySelector("b").textContent=Math.max(0,hp);h.classList.toggle("low",hp/mhp<.25);
+ n.querySelector(".bfil").style.width=Math.min(100,en/men*100)+"%";n.querySelector("b").textContent=en})}
+function bRender(){if(bTimer)return;bCard(bfa,0);bCard(bfb,1)}
+function bStop(){clearInterval(bTimer);bTimer=null;bskip.disabled=true;bgo.disabled=false;b100.disabled=false}
+const bLi=e=>`<li class="${e.k}">${e.t?`<span class="tn">T${e.t}</span>`:`<span class="tn">—</span>`}<span>${e.h}</span></li>`;
+function bSummary(r){const row=f=>`<div class="bs" style="--fc:${f.c.c}"><b style="color:${f.c.c}">${esc(f.c.n)}</b><span>Acertos <b>${f.hits}</b></span><span>Erros <b>${f.miss}</b></span><span>Críticos <b>${f.crit}</b></span><span>Técnicas <b>${f.tech}</b></span><span>Dano total <b>${f.dmg}</b></span></div>`;
+ const w=r.win<0?"Empate":`${esc(r.F[r.win].c.n)} vence`;
+ bstats.innerHTML=`<div class="card bres"><div class="bwin"${r.win>=0?` style="color:${r.F[r.win].c.c}"`:""}>${w}<span class="cap">${r.ko?"por nocaute":"por pontos"} · ${r.turns} turnos</span></div>${row(r.F[0])}${row(r.F[1])}</div>`}
+function bFinish(){const r=bRun;blog.innerHTML=r.log.map(bLi).join("");bBars(r.log[r.log.length-1].s);bturn.textContent=`${r.turns} turnos`;bSummary(r);bStop();blog.scrollTop=blog.scrollHeight}
+bgo.addEventListener("click",()=>{bStop();bRender();bRun=simulate(bget(0),bget(1),true);blog.innerHTML="";bstats.innerHTML="";let k=0;
+ bgo.disabled=true;b100.disabled=true;bskip.disabled=false;
+ if(still){bFinish();return}
+ bTimer=setInterval(()=>{const e=bRun.log[k++];if(!e){bFinish();return}
+  blog.insertAdjacentHTML("beforeend",bLi(e));bBars(e.s);bturn.textContent=e.t?`Turno ${e.t}`:"";blog.scrollTop=blog.scrollHeight;
+  if(k>=bRun.log.length)bFinish()},520)});
+bskip.addEventListener("click",()=>{if(bRun)bFinish()});
+b100.addEventListener("click",()=>{bStop();bRender();const ca=bget(0),cb=bget(1),w=[0,0,0];let tt=0,ko=0;
+ for(let i=0;i<100;i++){const r=simulate(ca,cb,false);w[r.win<0?2:r.win]++;tt+=r.turns;if(r.ko)ko++}
+ bstats.innerHTML=`<div class="card bres"><div class="bwin">100 lutas<span class="cap">média de ${fmt(r1(tt/100))} turnos · ${ko}% por nocaute</span></div>
+ <div class="b100"><div style="width:${w[0]}%;background:${ca.c}"></div><div style="width:${w[2]}%;background:#3a3a44"></div><div style="width:${w[1]}%;background:${cb.c}"></div></div>
+ <div class="b100l"><span><b style="color:${ca.c}">${esc(ca.n)}</b> ${w[0]}%</span>${w[2]?`<span class="cap">Empates ${w[2]}%</span>`:""}<span><b style="color:${cb.c}">${esc(cb.n)}</b> ${w[1]}%</span></div></div>`});
+render();route();refreshCustom();bRender();
 if(still){frame(0);heroFrame(0)}else{requestAnimationFrame(loop);requestAnimationFrame(loop2)}
 }
 </script>

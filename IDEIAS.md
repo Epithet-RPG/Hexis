@@ -12,4 +12,4 @@
 - Calibrar os valores de cada personagem por estudo de feitos de cada obra.
 - Definir a Lei do Ferro (Aura contra Impacto) e a fórmula do Espelho.
 - Rever a fórmula provisória do Aether (Hypo ÷ 10).
-- Custo das técnicas e simulação por turnos.
+- Custo das técnicas (o simulador de batalha usa uma versão simples, ajustar depois).
