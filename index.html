@@ -42,7 +42,15 @@ a{color:inherit}
 .btn.pri{background:linear-gradient(180deg,#fff,#d8d8e0);color:#0a0a0c;border-color:transparent}
 .hfig{position:relative;aspect-ratio:1;max-height:420px;width:100%;justify-self:center;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#000}
 .hfig canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.9}
-.hsig{position:absolute;inset:16%;width:68%;height:68%;filter:drop-shadow(0 0 14px rgba(46,232,138,.35))}
+.hsig{position:absolute;inset:16%;width:68%;height:68%;animation:myth 10s ease-in-out infinite,hflt 6s ease-in-out infinite}
+@keyframes myth{0%,100%{filter:hue-rotate(0deg) drop-shadow(0 0 14px rgba(127,243,255,.45))}50%{filter:hue-rotate(-35deg) drop-shadow(0 0 18px rgba(255,122,200,.45))}}
+@keyframes hflt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fll,.flr{opacity:0}
+.fll{animation:flL 9s linear infinite;filter:drop-shadow(0 0 6px #ff4757)}
+.flr{animation:flR 13s linear 3s infinite;filter:drop-shadow(0 0 6px #4c7dff)}
+@keyframes flL{0%,74%,100%{opacity:0}76%{opacity:1}78%{opacity:.15}80%{opacity:1}83%{opacity:.3}85%{opacity:.9}92%{opacity:0}}
+@keyframes flR{0%,80%,100%{opacity:0}82%{opacity:1}84%{opacity:.2}86%{opacity:.9}94%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hsig,.fll,.flr{animation:none}}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
 .pill3{padding:22px;border-top:2px solid var(--c)}
 .pill3 svg{width:28px;height:28px;color:var(--c)}
@@ -55,7 +63,8 @@ a{color:inherit}
 .steps b{display:block;font-weight:600}
 .steps span{color:var(--mute);font-size:14px}
 .mus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.mu{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mu{display:grid;grid-template-columns:40px minmax(0,1fr) auto minmax(0,1fr) 40px;align-items:center;gap:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mu .nmx.rt{text-align:right}
 .mu:hover{border-color:var(--line2)}
 .mu .vs{font:400 22px/1 VT323,monospace;color:var(--dim)}
 .mu .nmx{font-weight:600;font-size:14.5px;line-height:1.25}
@@ -315,8 +324,8 @@ svg text{font-family:Geist,sans-serif}
 .brules ul{margin:10px 0 0;padding-left:18px;color:#c9c9d2;font-size:14px;line-height:1.6}
 @media(max-width:620px){.bpick{grid-template-columns:minmax(0,1fr)}.bvs{justify-self:center}.bctl .btn{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#blog li{animation:none}.bfil{transition:none}}
-.logo{width:28px;height:28px;overflow:visible;animation:lhue 9s linear infinite,lflt 4.5s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(76,125,255,.55))}
-@keyframes lhue{to{filter:hue-rotate(360deg) drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(76,125,255,.55))}}
+.logo{width:28px;height:28px;overflow:visible;animation:lhue 9s ease-in-out infinite,lflt 4.5s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(127,243,255,.5))}
+@keyframes lhue{0%,100%{filter:hue-rotate(0deg) drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(127,243,255,.5))}50%{filter:hue-rotate(-40deg) drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(255,122,200,.5))}}
 @keyframes lflt{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(6deg)}}
 .tfil{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:24px}
 .tkinds{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
@@ -372,7 +381,7 @@ svg text{font-family:Geist,sans-serif}
 </svg>
 <header class="top">
   <div class="topin">
-    <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4757"/><stop offset=".2" stop-color="#ffb02e"/><stop offset=".4" stop-color="#f2e14c"/><stop offset=".6" stop-color="#2ee88a"/><stop offset=".8" stop-color="#4c7dff"/><stop offset="1" stop-color="#c58bff"/></linearGradient></defs><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#lgR)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></svg>Arena Aether</a>
+    <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path class="flr" d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="#4c7dff" stroke-width="2.6" stroke-linejoin="round"/><path class="fll" d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="#ff4757" stroke-width="2.6" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#lgR)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></svg>Arena Aether</a>
     <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#comparar" data-p="comparar">Comparar</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#batalha" data-p="batalha">Batalha</a><a href="#tecnicas" data-p="tecnicas">Técnicas</a><a href="#criar" data-p="criar">Criar</a></nav>
     <button class="gbtn" id="gopen" type="button"><span style="color:var(--gold)">*</span><span class="gtx">Glossário</span> <kbd>/</kbd></button>
   </div>
@@ -381,11 +390,11 @@ svg text{font-family:Geist,sans-serif}
 <main class="wrap page" data-page="inicio">
   <section class="hero">
     <div class="htx">
-      <h1 class="big">Todo lutador, a mesma régua.</h1>
+      <h1 class="big">Todos os lutadores, a mesma régua.</h1>
       <p class="lead">Um sistema que unifica as energias de universos diferentes. Cada personagem mantém suas técnicas e capacidades, mas entra na arena com corpo e energia equalizados. A luta fica justa, sem as distorções do powerscaling.</p>
       <div class="cta"><a class="btn pri" href="#comparar">Comparar personagens</a><a class="btn" href="#personagens">Ver elenco</a></div>
     </div>
-    <div class="hfig"><canvas id="heroC" aria-hidden="true"></canvas><svg class="hsig" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="#2ee88a"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg></div>
+    <div class="hfig"><canvas id="heroC" aria-hidden="true"></canvas><svg class="hsig" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="url(#hgM)" stroke-width="2.6" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="url(#hgM)" stroke-width="2.6" stroke-linejoin="round"/><path class="flr" d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="3.2" stroke-linejoin="round"/><path class="fll" d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="3.2" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="url(#hgM)"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg></div>
   </section>
   <section class="three">
     <article class="card pill3" style="--c:var(--t)"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como máquina. Força, velocidade, resistência e reflexos, medidos sem nenhuma energia.</p></article>
@@ -1239,7 +1248,7 @@ const go=p=>{if(location.hash==="#"+p)route();else location.hash=p};
 /* confrontos */
 const MU=[["goku","luffy"],["naruto","ichigo"],["saitama","saiki"],["gojo","sukuna"],["tanjiro","deku"],["jotaro","kenshiro"]];
 const mus=document.getElementById("mus");
-mus.innerHTML=MU.map(([a,b])=>{const ca=P[a],cb=P[b];return `<button type="button" class="card mu" data-a="${a}" data-b="${b}"><span class="av" style="--fc:${ca.c};width:40px;height:40px;font-size:26px;border-radius:11px"><span>${esc(ca.n[0])}</span></span><span class="nmx">${esc(ca.n)}<small>${esc(ca.w)}</small></span><span class="vs">vs</span><span class="nmx">${esc(cb.n)}<small>${esc(cb.w)}</small></span><span class="av" style="--fc:${cb.c};width:40px;height:40px;font-size:26px;border-radius:11px;margin-left:auto"><span>${esc(cb.n[0])}</span></span></button>`}).join("");
+mus.innerHTML=MU.map(([a,b])=>{const ca=P[a],cb=P[b];return `<button type="button" class="card mu" data-a="${a}" data-b="${b}"><span class="av" style="--fc:${ca.c};width:40px;height:40px;font-size:26px;border-radius:11px"><span>${esc(ca.n[0])}</span></span><span class="nmx">${esc(ca.n)}<small>${esc(ca.w)}</small></span><span class="vs">vs</span><span class="nmx rt">${esc(cb.n)}<small>${esc(cb.w)}</small></span><span class="av" style="--fc:${cb.c};width:40px;height:40px;font-size:26px;border-radius:11px"><span>${esc(cb.n[0])}</span></span></button>`}).join("");
 mus.addEventListener("click",e=>{const b=e.target.closest(".mu");if(b){st.sel=[b.dataset.a,b.dataset.b];render();go("comparar")}});
 
 /* elenco */
@@ -1572,8 +1581,8 @@ tkinds.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)r
 (()=>{const fav=document.getElementById("fav"),cv=document.createElement("canvas");cv.width=cv.height=64;const g=cv.getContext("2d");if(!g||!fav)return;
  let h=0;const tri=(up)=>{g.beginPath();if(up){g.moveTo(32,6);g.lineTo(55,46);g.lineTo(9,46)}else{g.moveTo(32,58);g.lineTo(9,18);g.lineTo(55,18)}g.closePath();g.stroke()};
  const draw=()=>{g.clearRect(0,0,64,64);g.lineWidth=5;g.lineJoin="round";g.shadowBlur=8;
-  const gr=g.createLinearGradient(0,0,64,64);for(let i=0;i<=5;i++)gr.addColorStop(i/5,`hsl(${(h+i*60)%360} 95% 62%)`);
-  g.strokeStyle=gr;g.shadowColor=`hsl(${h} 95% 60%)`;g.save();g.translate(32,32);g.rotate(Math.PI/2);g.translate(-32,-32);tri(true);tri(false);g.restore();g.save();g.translate(32,32);g.rotate(h*Math.PI/90);g.fillStyle=`hsl(${(h+180)%360} 95% 70%)`;g.beginPath();g.moveTo(0,-9);g.lineTo(7.8,4.5);g.lineTo(-7.8,4.5);g.closePath();g.fill();g.restore();
+  const gr=g.createLinearGradient(0,0,64,64);const sh=Math.sin(h*Math.PI/180)*25;[[0,0,100,96],[.28,185,95,72],[.55,228,100,70],[.8,275,95,74],[1,322,95,72]].forEach(([o,hu,sa,l])=>gr.addColorStop(o,`hsl(${hu+sh} ${sa}% ${l}%)`));
+  g.strokeStyle=gr;g.shadowColor=`hsl(${200+sh*2} 95% 65%)`;g.save();g.translate(32,32);g.rotate(Math.PI/2);g.translate(-32,-32);tri(true);tri(false);g.restore();g.save();g.translate(32,32);g.rotate(h*Math.PI/90);g.fillStyle=gr;g.beginPath();g.moveTo(0,-9);g.lineTo(7.8,4.5);g.lineTo(-7.8,4.5);g.closePath();g.fill();g.restore();
   try{fav.href=cv.toDataURL("image/png")}catch(e){}h=(h+6)%360};
  draw();if(!still)setInterval(draw,180)})();
 render();route();refreshCustom();bRender();listTech();
