@@ -1,0 +1,99 @@
+# Arena Aether — o sistema
+
+Um sistema que unifica as energias de universos diferentes (ki, chakra, haki, nen, reiatsu, cosmo, hamon, mana, energia amaldiçoada…) para comparar personagens **em pé de igualdade**. Cada personagem mantém suas técnicas e capacidades, mas entra na arena com corpo e energia equalizados na mesma régua de 0 a 100. A luta fica justa, sem as distorções do powerscaling (escalas planetárias, multiversais etc.).
+
+## 1. As três leituras
+
+| Leitura | O que é | Fórmula |
+|---|---|---|
+| **Tellus** (terra ▽) | O corpo como máquina de carne: aptidão física e cognitiva, sem energia | média das 6 pontas do Tellus |
+| **Aether** (céu △) | A energia do personagem, independente do corpo | (média das 6 pontas do Aether + Hyper + Hypo ÷ 10) ÷ 3 *(provisória)* |
+| **Potencial** (hexagrama ✡) | O personagem inteiro | (Tellus + Aether) ÷ 2 |
+
+**Nível de poder** = (Potencial + Condições narrativas) × 100.
+
+## 2. Tellus — 6 pontas (0 a 100)
+
+Régua: 0 = morto · 1–5 = à beira da morte · 30 = adulto comum · 50 = atleta amador · 70 = elite mundial · 75–80 = limite humano real · 85–90 = além do humano · 95–99 = quase perfeito · 100 = perfeição absoluta (sem nenhum defeito, humano ou não).
+
+| Ponta | Significado |
+|---|---|
+| Durabilidade | Resistência da carne e da estrutura do corpo |
+| Força | Potência muscular e aptidão física bruta |
+| Velocidade | Agilidade, aceleração e deslocamento |
+| Instinto | Os cinco sentidos e a rapidez da resposta a eles |
+| Fôlego | Eficiência e economia do corpo; define o Teto de saída por turno |
+| Capacidade | Tempo de reação, aprendizado, maestria; quanto o corpo foi treinado para sua função |
+
+## 3. Aether — 6 pontas espelhadas (0 a 100)
+
+Cada ponta do Tellus tem uma ponta-gêmea no Aether que a amplifica (o **Espelho**).
+
+| Tellus | ↔ | Aether | Como o céu amplifica a terra |
+|---|---|---|---|
+| Durabilidade | ↔ | **Aura** | Energia aplicada sobre si: envolver, endurecer e proteger o corpo |
+| Força | ↔ | **Impacto** | Energia infundida no golpe, ampliando peso e destruição |
+| Velocidade | ↔ | **Ímpeto** | Energia como impulso: acelera o corpo |
+| Instinto | ↔ | **Ressonância** | Percepção além dos sentidos: presença, intenção, fluxos |
+| Fôlego | ↔ | **Fluxo** | Captar energia do ambiente sem esgotar o Hyper; inclui selos e utilidades |
+| Capacidade | ↔ | **Domínio** | Moldar a energia em armas, projeções e técnicas complexas |
+
+## 4. Hyper e Hypo
+
+- **Aether Hyper** (energia bruta, 0–100): saúde, vontade, vigor, vitalidade, homeostase. **Hyper 0 = morte.**
+- **Aether Hypo** (energia refinada): pronta para técnicas e manifestações. **Hypo = Hyper × Refino.** Único valor que passa de 100.
+- **Refino**: taxa de conversão definida pelo universo de origem (como a obra retrata a passagem da energia interior para a expelida). Não é atributo da pessoa.
+
+| Universo | Refino |
+|---|---|
+| Dragon Ball | 4 |
+| One Piece | 1,5 |
+| Naruto | 3 |
+| Bleach | 5 |
+| Hunter x Hunter | 5 |
+| Jujutsu Kaisen | 4 |
+| Kimetsu no Yaiba | 5 |
+| Boku no Hero | 0,5 |
+| Saint Seiya | 2 |
+| JoJo | 2 |
+| Fullmetal Alchemist | 2 |
+| One Punch Man | 1 |
+| Saiki Kusuo | 3 |
+| Yu Yu Hakusho | 3 |
+| Hokuto no Ken | 2 |
+
+Escala do Hyper: 10 comum · 30 treinado · 50 elite · 70 topo da obra · 90 ápice · 100 divino (fora do ringue padrão).
+
+## 5. Leis (mecânicas de universo)
+
+Cada personagem tem **no máximo 2 Leis**; muitos funcionam bem com 1.
+
+**Amplificação:** Multiplicador · Despertar por Crise · Liberação Selada · Ápice Emocional · Sobrecarga Vital · Escalada Sem Teto
+**Contenção e contato:** Revestimento · Anulação · Pressão · Purificação · Polaridade Reversa
+**Eficiência:** Moldagem · Respiração · Concentração Total · Distribuição
+**Pacto:** Restrição · Revelação · Troca Equivalente · Preço de Sangue
+**Captação:** Fluxo Mundano · Sétimo Sentido · Doação · Devoração
+**Manifestação:** Elemento · Projeção · Território · Regeneração
+**Inatas:** Dom Corporal · Psique · Limitador · Natureza Imune
+
+**Lei do Ferro** *(a definir em números)*: energia só é contida por energia; a Capacidade/maestria decide quem "arranha sem ser arranhado".
+
+## 6. Condições narrativas
+
+| Condição | Bônus no Nível de poder |
+|---|---|
+| Efeito Protagonista | +3 |
+| Efeito Cartoon | +4 |
+| Efeito Cômico (Saitama, Saiki) | +12 |
+
+Além disso, cada personagem pode ter um **Traço Narrativo** curto (estratégia, personalidade) fora dos números.
+
+## 7. Gerador de personagem (gacha)
+
+Nome + 5 perguntas (de um banco de 100) respondidas livremente. Uma IA gratuita (Pollinations, sem chave) interpreta as respostas; se ela falhar, o site lê por palavras-chave. As respostas pesam ~12% no resultado.
+Sorteia: raridade (C, B, A, S, SS) · raça (16) · obra de origem (Refino) · 6 Tellus · 6 Aether · Hyper · Leis · condições narrativas · cor da aura · elemento · epíteto.
+10 rolagens extras por personagem, com travas por grupo. Personagens ficam salvos no navegador e podem ser compartilhados por código.
+
+## 8. Pendências
+
+Ver `IDEIAS.md`.
