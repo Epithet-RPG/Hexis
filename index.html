@@ -179,8 +179,8 @@ button.btn.pri{color:#0a0a0c}
 .ocm{display:grid;gap:12px;min-width:0}
 .ocn{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vmini{display:flex;flex-direction:column;justify-content:center;gap:6px}
-.vm{position:relative;width:44px;height:40px;padding:0;place-items:center}
-.vb .vi svg{width:20px;height:20px;color:var(--vc);display:block}
+.vm{position:relative;width:44px;height:40px;padding:0;display:grid;place-items:center;justify-items:center}
+.vb .vi{display:grid;place-items:center;width:100%;height:100%}.vb .vi svg{width:20px;height:20px;color:var(--vc);display:block}
 .vm[data-tip]:hover::after,.vm[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#0b0b0e;border:1px solid color-mix(in srgb,var(--vc) 55%,transparent);color:var(--ink);font:500 12px Geist,sans-serif;z-index:20;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .vm[disabled]{opacity:.45}.vm.mine{opacity:1}
 .vbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -582,7 +582,7 @@ svg text{font-family:Geist,sans-serif}
   <section class="three">
     <article class="card pill3" style="--c:var(--t)" data-info="Tellus" tabindex="0" role="button"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como máquina. Força, velocidade, resistência e reflexos, medidos sem nenhuma energia.</p></article>
     <article class="card pill3" style="--c:var(--a)" data-info="Aether" tabindex="0" role="button"><svg><use href="#iA"/></svg><h3>Aether</h3><p>A energia, seja ela qual for na obra. Uma moeda única para medir quanto o personagem tem e como a usa.</p></article>
-    <article class="card pill3 pot" style="--c:var(--p)" data-info="Hexis" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Hexis</h3><p>Corpo e energia juntos, somados a Leis e condições narrativas. O tamanho real do personagem na arena.</p></article>
+    <article class="card pill3 pot" style="--c:var(--p)" data-info="Hexis" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Hexis</h3><p>Corpo e energia juntos, somados a Leis e condições. O tamanho real do personagem na arena.</p></article>
   </section>
   <section class="how">
     <h2 class="sec">Como funciona</h2>
@@ -661,7 +661,7 @@ svg text{font-family:Geist,sans-serif}
       <li><b>Iniciativa</b>: Velocidade e Ímpeto, mais sorte. Quem é mais rápido às vezes age duas vezes.</li>
       <li><b>Acerto</b>: 60% + (Capacidade + Velocidade − Instinto − Ressonância do alvo) ÷ 4, entre 15% e 95%. <b>Crítico</b>: 5% + Capacidade ÷ 20.</li>
       <li><b>Dano</b>: golpe físico usa Força e Impacto; técnica usa Domínio e Impacto e cresce com a energia gasta. A defesa (Durabilidade e Aura) reduz até 40%.</li>
-      <li><b>Leis e condições narrativas</b> ativam efeitos próprios, como multiplicadores em crise, regeneração, escalada por turno e sobreviver a um golpe fatal uma vez.</li>
+      <li><b>Leis e condições</b> ativam efeitos próprios, como multiplicadores em crise, regeneração, escalada por turno e sobreviver a um golpe fatal uma vez.</li>
       <li>Após 40 turnos, vence quem tiver mais vida em proporção.</li>
     </ul>
   </details>
@@ -783,6 +783,9 @@ const ROSTER=[
 ];
 const P={};
 ROSTER.forEach(([id,n,w,c,t,a,h,l,x])=>P[id]={id,n,w,c,t,a,h,r:RF[w],l,x});
+/* feitos vistos na obra: a maior escala que cada um já mostrou (1 cidade · 2 continente · 3 planeta · 4 cósmica) */
+const FEATS={simon:"4",saitama:"4",shinra:"4",goku:"3",vegeta:"3",gohan:"3",freeza:"3",saiki:"3",rimuru:"3",sonic:"3",shadow:"3",eren:"3",naruto:"2",sasuke:"2",meliodas:"2",seiya:"2",denji:"2",silver:"2",gojo:"1",sukuna:"1",aizen:"1",ichigo:"1",luffy:"1",zoro:"1",gon:"1",natsu:"1",asta:"1",yuno:"1",sesshomaru:"1",inuyasha:"1",yusuke:"1",deku:"1",allmight:"1",mob:"1",kid:"1",benimaru:"1",kamina:"1",makima:"1",kakashi:"1"};
+Object.entries(FEATS).forEach(([id,f])=>{if(P[id])P[id].x+=f});
 /* técnicas: [nome, tipo, potência, custo (% do Fôlego), precisão, temas, efeito, usuários (* = toda a obra, vazio = genérica)] */
 const TQ=[
 ["Dragon Ball",[
@@ -1361,30 +1364,39 @@ function rollKit(el,ri,laws){
  return kit.map(x=>x.n);
 }
 
-const NAR={p:{k:"Efeito Protagonista",v:3},c:{k:"Efeito Cartoon",v:4},k:{k:"Efeito Cômico",v:12},v:{k:"Vilão Final",v:3},a:{k:"Poder da Amizade",v:2},s:{k:"Vontade Inabalável",v:5}};
+const NAR={p:{k:"Efeito Protagonista",h:8},c:{k:"Efeito Cartoon",h:10},k:{k:"Efeito Cômico",h:30},v:{k:"Vilão Final",h:8},a:{k:"Poder da Amizade",h:5},s:{k:"Vontade Inabalável",h:12},"1":{k:"Feito: escala de cidade",h:6},"2":{k:"Feito: escala continental",h:12},"3":{k:"Feito: escala planetária",h:20},"4":{k:"Feito: escala cósmica",h:30}};
 const COL={t:"#ff4757",a:"#4c7dff",p:"#c58bff"};
 const mean=v=>v.reduce((s,x)=>s+x,0)/v.length;
 const r1=x=>Math.round(x*10)/10;
 const hypo=c=>c.h*c.r;
 const sTel=c=>r1(mean(c.t));
 const sAet=c=>r1((mean(c.a)+c.h+Math.min(100,hypo(c)/10))/3);
-const sPot=c=>r1((sTel(c)+sAet(c))/2);
+const sBase=c=>r1((sTel(c)+sAet(c))/2);
+/* ===== Hexis = média de Tellus e Aether + Condições =====
+   Cada condição cobre uma parte do que falta até 100 (nunca passa de 100).
+   Forma: a transformação mais forte mostrada na obra (metade da potência dela).
+   Feitos: a maior escala de destruição ou proteção vista na obra.
+   Narrativa: efeitos de como a história é contada.
+   Ajuste do público: aprovado pelo dono do site a partir dos votos; de -15% a +15%. */
+const AJUSTE={/* id:valor em %, ex.: goku:5, saitama:-3 */};
+function formOf(c){const own=Array.isArray(c.k)&&c.k.length?c.k.map(n=>TBYN[n]).filter(Boolean):TECHS.filter(x=>x.o.includes(c.id)||(x.o.includes("*")&&x.src===UNI[c.w]));let t=null;own.forEach(x=>{if(x&&x.k==="t"&&(!t||x.p>t.p))t=x});return t}
+function conds(c){const L=[],f=formOf(c);if(f)L.push({n:"Forma: "+f.n,g:"Forma",h:f.p/2});
+ [...new Set(c.x)].forEach(k=>{if(NAR[k])L.push({n:NAR[k].k,g:NAR[k].k,h:NAR[k].h})});
+ const aj=Math.max(-15,Math.min(15,+AJUSTE[c.id]||0));if(aj)L.push({n:"Ajuste do público",g:"Ajuste do público",h:aj});return L}
+const HX=new WeakMap();
+function sPot(c){if(HX.has(c))return HX.get(c);const L=conds(c),b=sBase(c);
+ let v=b+(100-b)*(1-L.filter(x=>x.h>0&&x.g!=="Ajuste do público").reduce((m,x)=>m*(1-x.h/100),1));
+ const aj=L.find(x=>x.g==="Ajuste do público");if(aj)v=aj.h>0?v+(100-v)*aj.h/100:v*(1+aj.h/100);
+ v=r1(v);HX.set(c,v);return v}
+const condPills=c=>conds(c).map(x=>`<span class="pill nar" data-info="${esc(x.g)}" tabindex="0" title="${x.h>0?"+":""}${fmt(r1(x.h))}% no Hexis"><svg><use href="#iN"/></svg>${esc(x.n.replace("Efeito ",""))}</span>`).join("");
 /* ===== tiers por Hexis ===== */
-/* tier pelo ápice: o Hexis base sobe em direção a 100 conforme a forma mais forte do personagem
-   (metade do bônus da transformação aplicado ao que falta até 100) */
-const APX=new WeakMap();
-function apexOf(c){if(APX.has(c))return APX.get(c);
- const own=Array.isArray(c.k)&&c.k.length?c.k.map(n=>TBYN[n]).filter(Boolean):TECHS.filter(x=>x.o.includes(c.id)||(x.o.includes("*")&&x.src===UNI[c.w]));
- let t=null;own.forEach(x=>{if(x.k==="t"&&(!t||x.p>t.p))t=x});const p=sPot(c),v={v:t?r1(p+(100-p)*t.p/200):p,t};APX.set(c,v);return v}
-const sApex=c=>apexOf(c).v;
-const TIERS=[["SS",85,"#ff7ac8"],["S",81,"#c58bff"],["A",77,"#6c8cff"],["B",73,"#7ff3ff"],["C",69,"#7fe0a8"],["D",63,"#f2cf3a"],["E",53,"#ff9f5a"],["F",-1,"#ff4757"]];
-const tierOf=c=>TIERS.find(t=>sApex(c)>=t[1]);
-const tierB=c=>{const t=tierOf(c);const ap=apexOf(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier ${t[0]} · ápice ${fmt(ap.v)}${ap.t?" ("+esc(ap.t.n)+")":" (forma base)"}">${t[0]}</span>`};
+const TIERS=[["SS",88,"#ff7ac8"],["S",85,"#c58bff"],["A",81,"#6c8cff"],["B",77,"#7ff3ff"],["C",73,"#7fe0a8"],["D",66,"#f2cf3a"],["E",56,"#ff9f5a"],["F",-1,"#ff4757"]];
+const tierOf=c=>TIERS.find(t=>sPot(c)>=t[1]);
+const tierB=c=>{const t=tierOf(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier ${t[0]} · Hexis ${fmt(sPot(c))}">${t[0]}</span>`};
 const tierRange=T=>{const i=TIERS.indexOf(T);return i===0?`${T[1]} ou mais`:T[1]<0?`abaixo de ${TIERS[i-1][1]}`:`${T[1]} a ${TIERS[i-1][1]}`};
-const tierHead=(T,n)=>`<h2 class="tierh" style="--tc:${T[2]}"><span class="tierb">${T[0]}</span>Tier ${T[0]}<small class="cap">${tierRange(T)} de Hexis no ápice · ${n} lutador${n>1?"es":""}</small></h2>`;
+const tierHead=(T,n)=>`<h2 class="tierh" style="--tc:${T[2]}"><span class="tierb">${T[0]}</span>Tier ${T[0]}<small class="cap">${tierRange(T)} de Hexis · ${n} lutador${n>1?"es":""}</small></h2>`;
 
-const nar=c=>[...c.x].reduce((s,k)=>s+NAR[k].v,0);
-const lvl=c=>Math.round((sPot(c)+nar(c))*100);
+const lvl=c=>Math.round(sPot(c)*100);
 const fmt=v=>String(v).replace(".",",");
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
@@ -1396,18 +1408,19 @@ const GL={};
 const add=(key,o)=>GL[key]=o;
 add("Tellus",{s:"t",ic:"iT",k:"Sistema",d:"O corpo como máquina: aptidão física e cognitiva, medida sem nenhuma energia."});
 add("Aether",{s:"a",ic:"iA",k:"Sistema",d:"A energia do personagem, independente do corpo. Divide-se em Hyper e Hypo e se manifesta em seis pontas espelhadas ao Tellus."});
-add("Hexis",{s:"p",ic:"iP",k:"Sistema",d:"O personagem inteiro em um número: a média entre Tellus e Aether. Do grego, o estado que um ser conquista."});
+add("Hexis",{s:"p",ic:"iP",k:"Sistema",d:"O personagem inteiro em um número: a média entre Tellus e Aether, somada às Condições (forma, feitos, efeitos narrativos e ajuste do público). Do grego, o estado que um ser conquista."});
 add("Hyper",{s:"a",ic:"iHy",k:"Energia bruta",d:"Saúde, vontade, vigor e equilíbrio do corpo. Se zerar, o personagem morre."});
 add("Hypo",{s:"a",ic:"iHo",k:"Energia refinada",d:"Energia pronta para técnicas e manifestações. Nasce do Hyper multiplicado pelo Refino."});
 add("Refino",{s:"a",ic:"iR",k:"Calibragem",d:"Taxa que converte Hyper em Hypo. Depende de como cada obra retrata a passagem da energia interior para a energia expelida."});
 add("Espelho",{s:"p",ic:"iP",k:"Regra",d:"Cada ponta do Tellus tem uma ponta-gêmea no Aether, que a amplifica."});
 add("Teto de saída",{s:"t",ic:"t4",k:"Regra",d:"Quanto Hypo o corpo libera de uma vez sem se ferir. Acompanha o Fôlego."});
-add("Nível de poder",{s:"p",ic:"iP",k:"Leitura",d:"O Hexis somado às Condições narrativas, multiplicado por 100."});
+add("Nível de poder",{s:"p",ic:"iP",k:"Leitura",d:"O Hexis multiplicado por 100, para leitura rápida."});
 add("Lei",{s:"l",ic:"iL",k:"Mecânica",d:"Mecânica exclusiva herdada da obra de origem. Cada personagem tem no máximo duas."});
-add("Condições narrativas",{s:"n",ic:"iN",k:"Bônus",d:"Vantagens que vêm da forma como a obra conta a história, não do corpo nem da energia. Somam pontos ao Nível de poder."});
-add("Efeito Protagonista",{s:"n",ic:"iN",k:"Condição narrativa · +3",d:"A história favorece o personagem nos momentos decisivos."});
-add("Efeito Cartoon",{s:"n",ic:"iN",k:"Condição narrativa · +4",d:"O corpo segue a física de desenho: absorve absurdos e volta ao normal."});
-add("Efeito Cômico",{s:"n",ic:"iN",k:"Condição narrativa · +12",d:"O poder existe a serviço da piada, e quase nada consegue ameaçá-lo."});add("Vilão Final",{s:"n",ic:"iN",k:"Condição narrativa · +12",d:"O antagonista que encerra a obra. +3 no Nível de poder; na luta, causa 10% a mais de dano."});add("Poder da Amizade",{s:"n",ic:"iN",k:"Condição narrativa · +12",d:"Os laços seguram o personagem de pé. +2 no Nível de poder; na luta, uma vez abaixo de 20% de vida, recupera 15%."});add("Vontade Inabalável",{s:"n",ic:"iN",k:"Condição narrativa · +12",d:"Quanto mais apanha, mais forte fica. +5 no Nível de poder; na luta, cada golpe recebido soma 5% de dano, até 50%."});
+add("Condições",{s:"n",ic:"iN",k:"Bônus no Hexis",d:"Formas, feitos vistos na obra, efeitos narrativos e o ajuste do público. Cada condição cobre uma parte do que falta para o Hexis chegar a 100."});
+add("Forma",{s:"n",ic:"iN",k:"Condição",d:"A transformação mais forte que o personagem já mostrou na obra. Cobre metade da potência da forma do que falta até 100. Na luta, a forma também é usada como técnica."});
+add("Ajuste do público",{s:"n",ic:"iN",k:"Condição · de -15% a +15%",d:"Correção aprovada pelo dono do site a partir dos votos da página Opinião. Quanto mais votos numa direção, maior pode ser o ajuste, sempre dentro do limite."});
+{const CD={p:"A história favorece o personagem nos momentos decisivos.",c:"O corpo segue a física de desenho: absorve absurdos e volta ao normal.",k:"O poder existe a serviço da piada, e quase nada consegue ameaçá-lo.",v:"O antagonista que encerra a obra. Na luta, causa 10% a mais de dano.",a:"Os laços seguram o personagem de pé. Na luta, uma vez abaixo de 20% de vida, recupera 15%.",s:"Quanto mais apanha, mais forte fica. Na luta, cada golpe recebido soma 5% de dano, até 50%.","1":"Já destruiu ou protegeu, na obra, algo do tamanho de uma cidade.","2":"Já mostrou, na obra, poder na escala de um país ou continente.","3":"Já mostrou, na obra, poder capaz de destruir ou salvar um planeta.","4":"Já mostrou, na obra, poder além de um planeta: estrelas, galáxias ou a própria realidade."};
+ Object.keys(NAR).forEach(k=>add(NAR[k].k,{s:"n",ic:"iN",k:"Condição · +"+NAR[k].h+"% no Hexis",d:CD[k]}))}
 T.forEach((n,i)=>add(n,{s:"t",i,ic:"t"+i,k:"Tellus",d:DT[i],m:A[i]}));
 A.forEach((n,i)=>add(n,{s:"a",i,ic:"a"+i,k:"Aether",d:DA[i],m:T[i]}));
 Object.keys(LAWD).forEach(l=>add(l,{s:"l",ic:"iL",k:"Lei",d:LAWD[l]}));
@@ -1438,7 +1451,7 @@ function fighter(id,side,k){
  el.style.setProperty("--fc",c.c);
  el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span><i>${side}</i></div>
  <div><div class="cap">Lado ${side} · ${esc(c.w)}</div><select aria-label="Lutador ${side}">${opts(k)}</select>
- <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div></div>`;
+ <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div></div>`;
  el.querySelector("select").addEventListener("change",e=>{st.sel[side==="A"?0:1]=e.target.value;render()});
 }
 
@@ -1506,8 +1519,8 @@ function gauges(ca,cb){
  G.forEach((g,i)=>{const a=g.fn(ca),b=g.fn(cb);
   const row=(c,v,isB,win)=>`<div class="gr" style="--fc:${c.c}"><div class="top"><span><span style="color:${c.c}">●</span> ${esc(c.n)}</span><b style="color:${win?"var(--ink)":"var(--mute)"}">${fmt(v)}</b></div><div class="rail"><div class="fill ${isB?"isb":""} ${heat(v)}" style="width:${v}%"></div></div></div>`;
   let h=row(ca,a,0,a>=b)+row(cb,b,1,b>=a)+`<div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>`;
-  if(g.k==="Hexis"){const na=nar(ca),nb=nar(cb);
-   h+=`<div class="lvl"><div><span>${T_("Nível de poder")}</span><span><b>${lvl(ca).toLocaleString("pt-BR")}</b> · <b style="color:var(--ink)">${lvl(cb).toLocaleString("pt-BR")}</b></span></div><div><small>${T_("Condições narrativas")}</small><small>+${na} · +${nb}</small></div></div>`;
+  if(g.k==="Hexis"){const na=conds(ca).length,nb=conds(cb).length;
+   h+=`<div class="lvl"><div><span>${T_("Nível de poder")}</span><span><b>${lvl(ca).toLocaleString("pt-BR")}</b> · <b style="color:var(--ink)">${lvl(cb).toLocaleString("pt-BR")}</b></span></div><div><small>${T_("Condições")}</small><small>${na} · ${nb}</small></div></div>`;
    potReach=[a/100,b/100]}
   document.getElementById("v"+i).innerHTML=h;
  });
@@ -1528,7 +1541,9 @@ function valsFor(key,o){const ca=P[st.sel[0]],cb=P[st.sel[1]];
  if(key==="Refino")return[fmt(ca.r)+"×",fmt(cb.r)+"×"];if(key==="Teto de saída")return[ca.t[4],cb.t[4]];
  const gi=["Tellus","Aether","Hexis"].indexOf(key);if(gi>=0)return[fmt(G[gi].fn(ca)),fmt(G[gi].fn(cb))];
  if(key==="Nível de poder")return[lvl(ca).toLocaleString("pt-BR"),lvl(cb).toLocaleString("pt-BR")];
- if(key==="Condições narrativas")return["+"+nar(ca),"+"+nar(cb)];
+ if(key==="Condições")return[String(conds(ca).length),String(conds(cb).length)];
+ if(key==="Forma"){const f=formOf(ca),g=formOf(cb);return[f?f.n:"—",g?g.n:"—"]}
+ if(key==="Ajuste do público"){const f=c=>{const v=+AJUSTE[c.id]||0;return v?(v>0?"+":"")+v+"%":"—"};return[f(ca),f(cb)]}
  if(o.s==="n"){const x=Object.keys(NAR).find(k=>NAR[k].k===key);return[ca.x.includes(x)?"Sim":"—",cb.x.includes(x)?"Sim":"—"]}
  if(o.s==="l")return[ca.l.includes(key)?"Sim":"—",cb.l.includes(key)?"Sim":"—"];
  return null}
@@ -1655,10 +1670,10 @@ tchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retu
 wchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;wsel=b.dataset.w;wchips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.w===wsel));listRoster()});
 function listRoster(){const f=norm(rq.value.trim());
  const ids=[...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])].filter(id=>{const c=P[id];return(!tsel||tierOf(c)[0]===tsel)&&(!wsel||(wsel==="__mine"?c.mine:wsel==="__db"?c.db:c.w===wsel))&&(!f||norm(c.n+" "+c.w+" "+c.l.join(" ")).includes(f))});
- grid.innerHTML=ids.length?TIERS.map(T=>{const g=ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sApex(P[y])-sApex(P[x]));return g.length?tierHead(T,g.length)+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
+ grid.innerHTML=ids.length?TIERS.map(T=>{const g=ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]));return g.length?tierHead(T,g.length)+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
- <div class="pills" style="margin:0">${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
+ <div class="pills" style="margin:0">${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div>
  <div class="act"><button type="button" data-prof="${id}">Perfil</button><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):""}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
  pickbar()}
 let pickStep=0,pickA=null;
@@ -1747,7 +1762,7 @@ function rollChar(name,W,prev,locks){
  const h=keep("energia")?prev.h:Math.round(clamp(base+gauss()*13+W.h*13+race[2],5,top));
  let w,r;if(keep("origem")){w=prev.w;r=prev.r}else{const ks=Object.keys(RF);if(Math.random()<.25){w="Original";r=rnd([1,1.5,2,3,4,5])}else{w=rnd(ks);r=RF[w]}}
  let l;if(keep("leis"))l=prev.l;else{const n=[Math.random()<.5?0:1,1,Math.random()<.5?1:2,2,2][ri];const pool=[...LAWS,...W.laws,...W.laws,...W.laws];l=[];while(l.length<n){const x=rnd(pool);if(!l.includes(x))l.push(x)}}
- let x;if(keep("leis"))x=prev.x;else{x="";if(Math.random()<.08+ri*.05)x+="p";if(Math.random()<.06)x+="c";if(Math.random()<(ri===4?.08:.012))x+="k";if(Math.random()<.04)x+="v";if(Math.random()<.05)x+="a";if(Math.random()<.02+ri*.02)x+="s"}
+ let x;if(keep("leis"))x=prev.x;else{x="";if(Math.random()<.08+ri*.05)x+="p";if(Math.random()<.06)x+="c";if(Math.random()<(ri===4?.08:.012))x+="k";if(Math.random()<.04)x+="v";if(Math.random()<.05)x+="a";if(Math.random()<.02+ri*.02)x+="s";const fr=Math.random();if(ri===4&&fr<.04)x+="4";else if(fr<.03+ri*.02)x+="3";else if(fr<.09+ri*.04)x+="2";else if(fr<.25+ri*.05)x+="1"}
  const col=prev?{c:prev.c,k:prev.ck,rare:prev.crare}:rollColor(),c=col.c;
  const el=keep("aura")?prev.el:(W.el&&Math.random()<.6?W.el:rnd(ELS));
  const kk=keep("arsenal")&&prev.k?.length?prev.k:rollKit(el,ri,l);
@@ -1778,7 +1793,7 @@ function showCard(anim){
  <div class="gid"><div class="av gav"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><p class="ep">${esc(c.ep)}</p></div></div>
  <div class="gfigs"><div><span class="cap" style="color:var(--t)">Tellus</span><div class="fig gf"><svg id="gT"></svg></div></div><div><span class="cap" style="color:var(--a)">Aether</span><div class="fig gf"><svg id="gA"></svg></div></div></div>
  <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
- <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
+ <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div>
  <div class="gkit"><span class="cap">Arsenal · afinidade ${esc(c.el)}</span><div class="kchips">${kitOf(c,c.id).map(kchip).join("")}</div></div>
  <div class="gcol"><span class="gsw${c.crare?" rare":""}" style="background:${c.c}"></span><span><b>${c.crare?"✦ ":""}${esc(c.ck||"Cor")}</b><small class="cap">${c.c.toUpperCase()}</small></span><button type="button" class="btn" id="gcolr"${crolls<=0?" disabled":""}>Mudar cor · ${crolls}</button></div>
  <div class="glocks"><span class="cap">Travar antes de rolar:</span>${LOCKS.map(([k,l])=>`<button type="button" class="chip" data-lock="${k}" aria-pressed="${locks.has(k)}">${locks.has(k)?"🔒 ":""}${l}</button>`).join("")}</div>
@@ -2032,7 +2047,7 @@ function renderProfile(){const c=P[profId]||P.goku,id=c.id,h=HIST[id],kit=kitOf(
  const rk=RANK?RANK.rows.findIndex(r=>r.id===id):-1;
  prof.innerHTML=`<div class="card pfh" style="--fc:${c.c}"><div class="av pfav"><span>${esc(c.n[0]||"?")}</span></div>
  <div class="pfi"><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div><h1 class="pt" style="margin:2px 0 0">${esc(c.n)}</h1>${c.ep?`<p class="ep">${esc(c.ep)}</p>`:""}
- <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div></div>
+ <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div></div>
  <div class="pfact"><button type="button" class="btn" data-pcmp="${id}">Comparar</button><button type="button" class="btn pri" data-pbat="${id}">Batalhar</button></div></div>
  <div class="pfn"><div class="card" data-info="Tellus"><span style="color:var(--t)">Tellus</span><b>${fmt(sTel(c))}</b></div><div class="card" data-info="Aether"><span style="color:var(--a)">Aether</span><b>${fmt(sAet(c))}</b></div><div class="card" data-info="Hexis"><span class="pg">Hexis</span><b class="pg">${fmt(sPot(c))}</b></div><div class="card" data-info="Nível de poder"><span>Nível de poder</span><b>${lvl(c).toLocaleString("pt-BR")}</b></div><div class="card"><span>Ranking</span><b>${rk>=0?rk+1+"º":"-"}</b></div></div>
  <div class="figs two pff"><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--t)"><use href="#iT"/></svg><span style="color:var(--t)">Tellus</span></div><div class="fig"><svg id="pfT"></svg></div></div><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--a)"><use href="#iA"/></svg><span style="color:var(--a)">Aether</span></div><div class="fig"><svg id="pfA"></svg></div></div></div>
@@ -2055,8 +2070,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function series(a,b,L){const G=id=>L&&L[id]||P[id];let w=[0,0],n=0;while(w[0]<2&&w[1]<2&&n<5){const sw=n%2,r=sw?simulate(G(b),G(a),false):simulate(G(a),G(b),false);const k=r.win<0?-1:sw?1-r.win:r.win;if(k>=0)w[k]++;n++}
  return {w,win:w[0]>w[1]?0:w[1]>w[0]?1:(sPot(P[a])>=sPot(P[b])?0:1)}}
 function tFill(all){const used=new Set(all?[]:tSlots.filter(Boolean));const ids=allIds().filter(id=>!used.has(id));let pool;
- if(tMode==="tier"){const T=TIERS.find(t=>t[0]===tTier),i=TIERS.indexOf(T),mid=i===0?89:T[1]<0?47:(T[1]+TIERS[i-1][1])/2;
-  const inT=shuffle(ids.filter(id=>tierOf(P[id])===T)),out=ids.filter(id=>tierOf(P[id])!==T).sort((x,y)=>Math.abs(sApex(P[y])-mid)-Math.abs(sApex(P[x])-mid));pool=[...out,...inT]}
+ if(tMode==="tier"){const T=TIERS.find(t=>t[0]===tTier),i=TIERS.indexOf(T),mid=i===0?92:T[1]<0?50:(T[1]+TIERS[i-1][1])/2;
+  const inT=shuffle(ids.filter(id=>tierOf(P[id])===T)),out=ids.filter(id=>tierOf(P[id])!==T).sort((x,y)=>Math.abs(sPot(P[y])-mid)-Math.abs(sPot(P[x])-mid));pool=[...out,...inT]}
  else pool=shuffle(ids);
  tSlots=tSlots.map(id=>all||!id?(pool.pop()||rnd(allIds())):id);tRes=null;tSel=-1;tDraw()}
 /* nivelador: quem está abaixo da mediana do campeonato é fortalecido até ela */
@@ -2144,8 +2159,10 @@ document.getElementById("hmore").addEventListener("click",()=>document.querySele
 let VOTES={},VOK=false,SUGS=[],SOK=false;
 const MYV=(()=>{try{return JSON.parse(localStorage.getItem("hxVotes")||"{}")}catch(e){return {}}})();
 const MYS=(()=>{try{return JSON.parse(localStorage.getItem("hxSugs")||"[]")}catch(e){return []}})();
+/* sugestão de ajuste: direção dos votos × confiança (cheia com 30 votos) × 15% */
+const pubSug=id=>{const v=VOTES[id];if(!v)return null;const t=v.mais+v.ok+v.menos;if(t<5)return null;return Math.round((v.mais-v.menos)/t*Math.min(1,t/30)*15)};
 const votable=id=>DBOK&&/^(db_\d+|[a-z0-9]+)$/.test(id)&&P[id]&&!P[id].mine;
-const VL={"1":["up","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 9.5V4a2 2 0 0 0-4 0v10\"/><path d=\"M14 10V9a2 2 0 0 0-4 0v1\"/><path d=\"M18 11v-1a2 2 0 0 0-4 0\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>","Deveria ser mais forte"],"0":["ok","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/></svg>","Está equilibrado"],"-1":["dn","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"transform:rotate(180deg)\"><path d=\"M10 9.5V4a2 2 0 0 0-4 0v10\"/><path d=\"M14 10V9a2 2 0 0 0-4 0v1\"/><path d=\"M18 11v-1a2 2 0 0 0-4 0\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>","Deveria ser mais fraco"]};
+const VL={"1":["up","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 11V4.5a1.5 1.5 0 0 1 3 0V11\"/><path d=\"M8 11h8a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-3a2 2 0 0 1 2-2Z\"/><path d=\"M10 14.5h4\"/></svg>","Deveria ser mais forte"],"0":["ok","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/></svg>","Está equilibrado"],"-1":["dn","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"transform:rotate(180deg)\"><path d=\"M10.5 11V4.5a1.5 1.5 0 0 1 3 0V11\"/><path d=\"M8 11h8a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-3a2 2 0 0 1 2-2Z\"/><path d=\"M10 14.5h4\"/></svg>","Deveria ser mais fraco"]};
 function voteBox(id){if(!votable(id))return "";const v=VOTES[id]||{mais:0,ok:0,menos:0},tot=v.mais+v.ok+v.menos,mine=MYV[id];
  const pc=n=>tot?Math.round(n/tot*100):0;
  return `<div class="vbox" data-vid="${esc(id)}"><div class="vbs">${["1","0","-1"].map(k=>{const [cl,ic,lb]=VL[k],n=k==="1"?v.mais:k==="0"?v.ok:v.menos;return `<button type="button" class="vb ${cl}${mine===+k?" mine":""}" data-v="${k}"${mine!=null||!VOK?" disabled":""}><span class="vi" aria-hidden="true">${ic}</span><b>${lb}</b><em>${n}</em></button>`}).join("")}</div>
@@ -2170,7 +2187,7 @@ function opSearch(){const q=oq.value.trim(),nq=normN(q);
  const ids=(nq.length>=2?all.filter(id=>normN(P[id].n+" "+P[id].w).includes(nq)):all).sort((a,b)=>sPot(P[b])-sPot(P[a]));
  const exact=nq.length>=2&&ids.some(id=>normN(P[id].n)===nq);
  ores.innerHTML=(nq.length>=2&&!exact?sugForm(q):"")+(ids.length?`<p class="cap">${nq.length>=2?(exact?"Esse personagem já está no Hexis.":ids.length+" parecido"+(ids.length>1?"s":"")+" no Hexis."):all.length+" personagens. Passe o mouse nos botões para ver o que cada um significa."}</p><div class="ogrid">${ids.map(id=>{const c=P[id];return `<article class="card oc" style="--fc:${c.c}"><div class="ocm"><div class="och">${mini(c)}<div><b>${esc(c.n)}${tierB(c)}</b><small class="cap">${esc(c.w)}${c.db?" · Comunidade":c.mine?" · Criado por você":""}</small></div><a class="btn" href="#perfil/${esc(id)}">Perfil</a></div>
-  <div class="ocn"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(sPot(c))}</b></span></div></div>${voteMini(id)}</article>`}).join("")}</div>`:`<p class="cap">Ninguém com esse nome no Hexis ainda.</p>`);
+  <div class="ocn"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(sPot(c))}</b></span></div>${pubSug(id)?`<span class="cap">O público sugere ${pubSug(id)>0?"+":""}${pubSug(id)}% de ajuste</span>`:""}</div>${voteMini(id)}</article>`}).join("")}</div>`:`<p class="cap">Ninguém com esse nome no Hexis ainda.</p>`);
  pixelize()}
 function sugForm(q){const done=MYS.includes(normN(q));
  return `<form class="card osf" id="osf"><h3>Sugerir ${esc(q)}</h3>${done?`<p class="cap">Você já sugeriu esse personagem. Obrigado!</p>`:`<label class="glab" for="osobra">De qual obra?</label><input id="osobra" class="gin" maxlength="40" placeholder="Ex.: Solo Leveling" required>
