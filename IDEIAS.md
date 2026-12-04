@@ -1,4 +1,4 @@
-# Ideias pendentes — Arena Aether
+# Ideias pendentes — Hexis
 
 ## Próximas melhorias (sugeridas, ainda não feitas)
 4. **Escolher técnicas na batalha**: modo em que você controla um dos lados, turno a turno.
@@ -6,9 +6,6 @@
 6. **Mais técnicas por personagem**: chegar perto de 30 por personagem, começando pelos protagonistas.
 7. **Celular**: revisar o menu e as páginas de Batalha, Técnicas, Torneio e Ranking em tela pequena.
 
-## Nome novo (a decidir)
-Trocar o nome do resultado final (hoje "Potencial") e usar o mesmo nome para o site, no lugar de "Arena Aether".
-Candidatos: **Hexis** (estado adquirido de um ser, em grego; ecoa o hexagrama) · **Axis** (de Axis Mundi, o eixo que une terra e céu) · **Zênite** · **Cerne** · **Aion**.
 
 ## Outras pendências do sistema
 - Calibrar os valores de cada personagem por estudo de feitos de cada obra (o Ranking ajuda: a coluna Δ mostra quem luta acima ou abaixo do Potencial).

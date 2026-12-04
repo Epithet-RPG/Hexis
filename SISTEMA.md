@@ -1,4 +1,4 @@
-# Arena Aether — o sistema
+# Hexis — o sistema
 
 Um sistema que unifica as energias de universos diferentes (ki, chakra, haki, nen, reiatsu, cosmo, hamon, mana, energia amaldiçoada…) para comparar personagens **em pé de igualdade**. Cada personagem mantém suas técnicas e capacidades, mas entra na arena com corpo e energia equalizados na mesma régua de 0 a 100. A luta fica justa, sem as distorções do powerscaling (escalas planetárias, multiversais etc.).
 
@@ -8,9 +8,9 @@ Um sistema que unifica as energias de universos diferentes (ki, chakra, haki, ne
 |---|---|---|
 | **Tellus** (terra ▽) | O corpo como máquina de carne: aptidão física e cognitiva, sem energia | média das 6 pontas do Tellus |
 | **Aether** (céu △) | A energia do personagem, independente do corpo | (média das 6 pontas do Aether + Hyper + Hypo ÷ 10) ÷ 3 *(provisória)* |
-| **Potencial** (hexagrama deitado, com um triângulo no centro) | O personagem inteiro | (Tellus + Aether) ÷ 2 |
+| **Hexis** (hexagrama deitado, com um triângulo no centro) | O personagem inteiro | (Tellus + Aether) ÷ 2 |
 
-**Nível de poder** = (Potencial + Condições narrativas) × 100.
+**Nível de poder** = (Hexis + Condições narrativas) × 100.
 
 ## 2. Tellus — 6 pontas (0 a 100)
 

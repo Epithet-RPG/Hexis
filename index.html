@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arena Aether</title>
+<title>Hexis</title>
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(90 16 16)'%3E%3Cpath d='M16 3 27.3 22.5H4.7Z' fill='none' stroke='%232ee88a' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M16 29 4.7 9.5h22.6Z' fill='none' stroke='%234c7dff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/g%3E%3Cpath d='M16 12 19.5 18H12.5Z' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta name="description" content="Compare personagens de anime em pé de igualdade: corpo e energia na mesma régua de 0 a 100, batalhas simuladas e um gerador de personagens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 /* VOICE occasion, clean: fan arena tool, dark, hairline, quiet glow
    IDEA scouter readout with alchemical sigils; each fighter carries their own colour into every mark
    PICTURE switchable hexagon (system × view) painted in fighter colours; three themed gauge panels (body, energy, range)
-   COLOUR near-black with faint glows; red Tellus, blue Aether, green Potencial; fighters in their own hues
+   COLOUR near-black with faint glows; red Tellus, blue Aether, green Hexis; fighters in their own hues
    TYPE Geist 400/600, Geist Mono for small numbers, VT323 for big numbers
    LAYOUT fighters, hexagon panel with segmented controls, comparison rows, gauges; stack under 820px */
 :root{color-scheme:dark;--bg:#08080a;--s1:#101013;--s2:#16161b;--ink:#ededf0;--mute:#8d8d99;--dim:#5f5f6b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--t:#ff4757;--a:#4c7dff;--p:#c58bff;--pg:linear-gradient(90deg,#7ff3ff,#6c8cff 35%,#c58bff 68%,#ff7ac8);--gold:#e7c25a}
@@ -453,7 +453,7 @@ svg text{font-family:Geist,sans-serif}
 </svg>
 <header class="top">
   <div class="topin">
-    <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path class="flr" d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="#4c7dff" stroke-width="2.6" stroke-linejoin="round"/><path class="fll" d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="#ff4757" stroke-width="2.6" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#lgR)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></svg>Arena Aether</a>
+    <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path class="flr" d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="#4c7dff" stroke-width="2.6" stroke-linejoin="round"/><path class="fll" d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="#ff4757" stroke-width="2.6" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#lgR)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></svg>Hexis</a>
     <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#comparar" data-p="comparar">Comparar</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#batalha" data-p="batalha">Batalha</a><a href="#tecnicas" data-p="tecnicas">Técnicas</a><a href="#torneio" data-p="torneio">Torneio</a><a href="#ranking" data-p="ranking">Ranking</a><a href="#criar" data-p="criar">Criar</a></nav>
     <button class="gbtn" id="gopen" type="button"><span style="color:var(--gold)">*</span><span class="gtx">Glossário</span> <kbd>/</kbd></button>
   </div>
@@ -471,11 +471,11 @@ svg text{font-family:Geist,sans-serif}
   <section class="three">
     <article class="card pill3" style="--c:var(--t)" data-info="Tellus" tabindex="0" role="button"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como máquina. Força, velocidade, resistência e reflexos, medidos sem nenhuma energia.</p></article>
     <article class="card pill3" style="--c:var(--a)" data-info="Aether" tabindex="0" role="button"><svg><use href="#iA"/></svg><h3>Aether</h3><p>A energia, seja ela qual for na obra. Uma moeda única para medir quanto o personagem tem e como a usa.</p></article>
-    <article class="card pill3 pot" style="--c:var(--p)" data-info="Potencial" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Potencial</h3><p>Corpo e energia juntos, somados a Leis e condições narrativas. O tamanho real do personagem na arena.</p></article>
+    <article class="card pill3 pot" style="--c:var(--p)" data-info="Hexis" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Hexis</h3><p>Corpo e energia juntos, somados a Leis e condições narrativas. O tamanho real do personagem na arena.</p></article>
   </section>
   <section class="how">
     <h2 class="sec">Como funciona</h2>
-    <ol class="steps"><li><b>Escolha dois lutadores</b><span>De qualquer obra, lado a lado.</span></li><li><b>Compare os hexágonos</b><span>Seis atributos de corpo e seis de energia.</span></li><li><b>Leia o Potencial</b><span>Um número final, na mesma escala para todos.</span></li></ol>
+    <ol class="steps"><li><b>Escolha dois lutadores</b><span>De qualquer obra, lado a lado.</span></li><li><b>Compare os hexágonos</b><span>Seis atributos de corpo e seis de energia.</span></li><li><b>Leia o Hexis</b><span>Um número final, na mesma escala para todos.</span></li></ol>
   </section>
   <section>
     <h2 class="sec">Confrontos para começar</h2>
@@ -503,7 +503,7 @@ svg text{font-family:Geist,sans-serif}
 
 <main class="wrap page" data-page="ranking">
   <h1 class="pt">Ranking</h1>
-  <p class="lead">Cada personagem enfrenta todos os outros 20 vezes, alternando os lados. A coluna Δ compara a posição real com a posição esperada pelo Potencial: um ▲ grande indica alguém mais forte em luta do que os números sugerem.</p>
+  <p class="lead">Cada personagem enfrenta todos os outros 20 vezes, alternando os lados. A coluna Δ compara a posição real com a posição esperada pelo Hexis: um ▲ grande indica alguém mais forte em luta do que os números sugerem.</p>
   <div class="bctl"><button type="button" class="btn pri" id="rkgo">Calcular ranking</button><span class="cap" id="rkst"></span></div>
   <div class="rkbar"><i id="rkp"></i></div>
   <div class="card rkt" id="rkt"></div>
@@ -1100,13 +1100,13 @@ const GL={};
 const add=(key,o)=>GL[key]=o;
 add("Tellus",{s:"t",ic:"iT",k:"Sistema",d:"O corpo como máquina: aptidão física e cognitiva, medida sem nenhuma energia."});
 add("Aether",{s:"a",ic:"iA",k:"Sistema",d:"A energia do personagem, independente do corpo. Divide-se em Hyper e Hypo e se manifesta em seis pontas espelhadas ao Tellus."});
-add("Potencial",{s:"p",ic:"iP",k:"Sistema",d:"O personagem inteiro em um número: a média entre Tellus e Aether."});
+add("Hexis",{s:"p",ic:"iP",k:"Sistema",d:"O personagem inteiro em um número: a média entre Tellus e Aether. Do grego, o estado que um ser conquista."});
 add("Hyper",{s:"a",ic:"iHy",k:"Energia bruta",d:"Saúde, vontade, vigor e equilíbrio do corpo. Se zerar, o personagem morre."});
 add("Hypo",{s:"a",ic:"iHo",k:"Energia refinada",d:"Energia pronta para técnicas e manifestações. Nasce do Hyper multiplicado pelo Refino."});
 add("Refino",{s:"a",ic:"iR",k:"Calibragem",d:"Taxa que converte Hyper em Hypo. Depende de como cada obra retrata a passagem da energia interior para a energia expelida."});
 add("Espelho",{s:"p",ic:"iP",k:"Regra",d:"Cada ponta do Tellus tem uma ponta-gêmea no Aether, que a amplifica."});
 add("Teto de saída",{s:"t",ic:"t4",k:"Regra",d:"Quanto Hypo o corpo libera de uma vez sem se ferir. Acompanha o Fôlego."});
-add("Nível de poder",{s:"p",ic:"iP",k:"Leitura",d:"O Potencial somado às Condições narrativas, multiplicado por 100."});
+add("Nível de poder",{s:"p",ic:"iP",k:"Leitura",d:"O Hexis somado às Condições narrativas, multiplicado por 100."});
 add("Lei",{s:"l",ic:"iL",k:"Mecânica",d:"Mecânica exclusiva herdada da obra de origem. Cada personagem tem no máximo duas."});
 add("Condições narrativas",{s:"n",ic:"iN",k:"Bônus",d:"Vantagens que vêm da forma como a obra conta a história, não do corpo nem da energia. Somam pontos ao Nível de poder."});
 add("Efeito Protagonista",{s:"n",ic:"iN",k:"Condição narrativa · +3",d:"A história favorece o personagem nos momentos decisivos."});
@@ -1120,7 +1120,7 @@ const termRe=new RegExp("(?<!\\p{L})("+Object.keys(GL).sort((a,b)=>b.length-a.le
 function link(text,skip){const seen=new Set([skip]);
  return esc(text).replace(termRe,m=>{if(seen.has(m))return m;seen.add(m);return `<span class="term" data-info="${esc(m)}" tabindex="0">${m}</span>`})}
 const T_=k=>`<span class="term" data-info="${esc(k)}" tabindex="0">${esc(k)}</span>`;
-document.getElementById("lead").innerHTML=`Dois lutadores na mesma régua de 0 a 100: ${T_("Tellus")} para o corpo, ${T_("Aether")} para a energia e ${T_("Potencial")} para o conjunto.`;
+document.getElementById("lead").innerHTML=`Dois lutadores na mesma régua de 0 a 100: ${T_("Tellus")} para o corpo, ${T_("Aether")} para a energia e ${T_("Hexis")} para o conjunto.`;
 
 /* personagens criados (salvos no navegador) */
 let CUSTOM=[];
@@ -1200,7 +1200,7 @@ document.getElementById("segView").addEventListener("click",e=>{const b=e.target
 const G=[
  {k:"Tellus",i:"iT",col:COL.t,rgb:[255,71,87],mode:"body",f:"O corpo sem energia: média das seis pontas físicas.",fn:sTel},
  {k:"Aether",i:"iA",col:COL.a,rgb:[76,125,255],mode:"mist",f:"A energia completa: pontas do Aether, Hyper e Hypo.",fn:sAet},
- {k:"Potencial",i:"iP",col:COL.p,rgb:[197,139,255],mode:"range",f:"O personagem inteiro: Tellus e Aether somados.",fn:sPot}
+ {k:"Hexis",i:"iP",col:COL.p,rgb:[197,139,255],mode:"range",f:"O personagem inteiro: Tellus e Aether somados.",fn:sPot}
 ];
 const gs=document.getElementById("gs");
 gs.innerHTML=G.map((g,i)=>`<section class="g${g.mode==="range"?" gp":""}" style="--c:${g.col}"><canvas id="c${i}" aria-hidden="true"></canvas><div><div class="ghd"><svg style="color:${g.col}"><use href="#${g.i}"/></svg><h2 class="tl" data-info="${g.k}" tabindex="0" role="button">${g.k}</h2><button class="qi" type="button" data-info="${g.k}" aria-label="O que é ${g.k}">?</button></div></div><div class="panel" id="v${i}"></div></section>`).join("");
@@ -1210,7 +1210,7 @@ function gauges(ca,cb){
  G.forEach((g,i)=>{const a=g.fn(ca),b=g.fn(cb);
   const row=(c,v,isB,win)=>`<div class="gr" style="--fc:${c.c}"><div class="top"><span><span style="color:${c.c}">●</span> ${esc(c.n)}</span><b style="color:${win?"var(--ink)":"var(--mute)"}">${fmt(v)}</b></div><div class="rail"><div class="fill ${isB?"isb":""} ${heat(v)}" style="width:${v}%"></div></div></div>`;
   let h=row(ca,a,0,a>=b)+row(cb,b,1,b>=a)+`<div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>`;
-  if(g.k==="Potencial"){const na=nar(ca),nb=nar(cb);
+  if(g.k==="Hexis"){const na=nar(ca),nb=nar(cb);
    h+=`<div class="lvl"><div><span>${T_("Nível de poder")}</span><span><b>${lvl(ca).toLocaleString("pt-BR")}</b> · <b style="color:var(--ink)">${lvl(cb).toLocaleString("pt-BR")}</b></span></div><div><small>${T_("Condições narrativas")}</small><small>+${na} · +${nb}</small></div></div>`;
    potReach=[a/100,b/100]}
   document.getElementById("v"+i).innerHTML=h;
@@ -1230,7 +1230,7 @@ function valsFor(key,o){const ca=P[st.sel[0]],cb=P[st.sel[1]];
  if(o.i!=null)return[ca[o.s][o.i],cb[o.s][o.i]];
  if(key==="Hyper")return[ca.h,cb.h];if(key==="Hypo")return[fmt(r1(hypo(ca))),fmt(r1(hypo(cb)))];
  if(key==="Refino")return[fmt(ca.r)+"×",fmt(cb.r)+"×"];if(key==="Teto de saída")return[ca.t[4],cb.t[4]];
- const gi=["Tellus","Aether","Potencial"].indexOf(key);if(gi>=0)return[fmt(G[gi].fn(ca)),fmt(G[gi].fn(cb))];
+ const gi=["Tellus","Aether","Hexis"].indexOf(key);if(gi>=0)return[fmt(G[gi].fn(ca)),fmt(G[gi].fn(cb))];
  if(key==="Nível de poder")return[lvl(ca).toLocaleString("pt-BR"),lvl(cb).toLocaleString("pt-BR")];
  if(key==="Condições narrativas")return["+"+nar(ca),"+"+nar(cb)];
  if(o.s==="n"){const x=Object.keys(NAR).find(k=>NAR[k].k===key);return[ca.x.includes(x)?"Sim":"—",cb.x.includes(x)?"Sim":"—"]}
@@ -1351,7 +1351,7 @@ wchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retu
 function listRoster(){const f=norm(rq.value.trim());
  const ids=[...CUSTOM.map(c=>c.id),...ROSTER.map(r=>r[0])].filter(id=>{const c=P[id];return(!wsel||(wsel==="__mine"?c.mine:c.w===wsel))&&(!f||norm(c.n+" "+c.w+" "+c.l.join(" ")).includes(f))});
  grid.innerHTML=ids.length?ids.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
- <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b class="pg">${fmt(p)}</b></span></div>
+ <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
  <div class="pills" style="margin:0">${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
  <div class="act"><button type="button" data-prof="${id}">Perfil</button><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
@@ -1458,7 +1458,7 @@ function showCard(anim){
  <div class="gtop"><span class="rarb r${c.rar}">${c.rar}</span><span class="cap">${esc(c.race)} · ${esc(c.w)} · ${esc(c.el)}</span></div>
  <div class="gid"><div class="av gav"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><p class="ep">${esc(c.ep)}</p></div></div>
  <div class="gfigs"><div><span class="cap" style="color:var(--t)">Tellus</span><div class="fig gf"><svg id="gT"></svg></div></div><div><span class="cap" style="color:var(--a)">Aether</span><div class="fig gf"><svg id="gA"></svg></div></div></div>
- <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b class="pg">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
+ <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
  <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
  <div class="gkit"><span class="cap">Arsenal · afinidade ${esc(c.el)}</span><div class="kchips">${kitOf(c,c.id).map(kchip).join("")}</div></div>
  <div class="glocks"><span class="cap">Travar antes de rolar:</span>${LOCKS.map(([k,l])=>`<button type="button" class="chip" data-lock="${k}" aria-pressed="${locks.has(k)}">${locks.has(k)?"🔒 ":""}${l}</button>`).join("")}</div>
@@ -1487,7 +1487,7 @@ const dec=s=>{try{const c=JSON.parse(decodeURIComponent(escape(atob(s.trim()))))
 const gsaved=document.getElementById("gsaved");
 function refreshCustom(){
  gsaved.innerHTML=CUSTOM.length?CUSTOM.map(c=>`<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><div class="cap"><span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · ${esc(c.w)}</div></div></div>
- <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b class="pg">${fmt(sPot(c))}</b></span></div>
+ <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(sPot(c))}</b></span></div>
  <div class="act"><button type="button" data-prof="${c.id}">Perfil</button><button type="button" data-cmp="${c.id}">Comparar</button><button type="button" data-share="${c.id}">Copiar código</button><button type="button" data-del="${c.id}">Excluir</button></div></article>`).join(""):`<p class="empty2">Nenhum personagem salvo ainda.</p>`;
  render();listRoster();if(typeof bRender==="function"&&document.getElementById("bfa").innerHTML)bRender();
 }
@@ -1625,7 +1625,7 @@ let bTimer=null,bRun=null;
 function bCard(el,i){const c=bget(i),side=i?"B":"A",f=mkF(c,i);
  el.style.setProperty("--fc",c.c);
  el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span><i>${side}</i></div>
- <div><div class="cap">Lado ${side} · ${esc(c.w)} · Potencial ${fmt(sPot(c))}</div><select aria-label="Lutador ${side}">${opts(st.bsel[i])}</select>
+ <div><div class="cap">Lado ${side} · ${esc(c.w)} · Hexis ${fmt(sPot(c))}</div><select aria-label="Lutador ${side}">${opts(st.bsel[i])}</select>
  <div class="bbars"><div class="bb hp"><span>Vida</span><div class="bt"><div class="bfil"></div></div><b>${f.hp}</b></div><div class="bb en"><span>Energia</span><div class="bt"><div class="bfil"></div></div><b>${f.en}</b></div></div>
  <details class="bkit"><summary>Arsenal · ${f.kit.length} técnicas</summary><div class="kchips">${f.kit.map(kchip).join("")}</div></details></div>`;
  el.querySelector("select").addEventListener("change",e=>{st.bsel[i]=e.target.value;save();bStop();bRender()});
@@ -1708,7 +1708,7 @@ function renderProfile(){const c=P[profId]||P.goku,id=c.id,h=HIST[id],kit=kitOf(
  <div class="pfi"><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div><h1 class="pt" style="margin:2px 0 0">${esc(c.n)}</h1>${c.ep?`<p class="ep">${esc(c.ep)}</p>`:""}
  <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div></div>
  <div class="pfact"><button type="button" class="btn" data-pcmp="${id}">Comparar</button><button type="button" class="btn pri" data-pbat="${id}">Batalhar</button></div></div>
- <div class="pfn"><div class="card" data-info="Tellus"><span style="color:var(--t)">Tellus</span><b>${fmt(sTel(c))}</b></div><div class="card" data-info="Aether"><span style="color:var(--a)">Aether</span><b>${fmt(sAet(c))}</b></div><div class="card" data-info="Potencial"><span class="pg">Potencial</span><b class="pg">${fmt(sPot(c))}</b></div><div class="card" data-info="Nível de poder"><span>Nível de poder</span><b>${lvl(c).toLocaleString("pt-BR")}</b></div><div class="card"><span>Ranking</span><b>${rk>=0?rk+1+"º":"-"}</b></div></div>
+ <div class="pfn"><div class="card" data-info="Tellus"><span style="color:var(--t)">Tellus</span><b>${fmt(sTel(c))}</b></div><div class="card" data-info="Aether"><span style="color:var(--a)">Aether</span><b>${fmt(sAet(c))}</b></div><div class="card" data-info="Hexis"><span class="pg">Hexis</span><b class="pg">${fmt(sPot(c))}</b></div><div class="card" data-info="Nível de poder"><span>Nível de poder</span><b>${lvl(c).toLocaleString("pt-BR")}</b></div><div class="card"><span>Ranking</span><b>${rk>=0?rk+1+"º":"-"}</b></div></div>
  <div class="figs two pff"><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--t)"><use href="#iT"/></svg><span style="color:var(--t)">Tellus</span></div><div class="fig"><svg id="pfT"></svg></div></div><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--a)"><use href="#iA"/></svg><span style="color:var(--a)">Aether</span></div><div class="fig"><svg id="pfA"></svg></div></div></div>
  <h2 class="sh2">Arsenal <span class="cap">${kit.length} técnicas</span></h2><div class="tgrid">${kit.map(tcard).join("")}</div>
  <h2 class="sh2">Histórico de lutas <span class="cap">${h?`${h.w} vitórias · ${h.l} derrotas · ${h.d} empates`:"nenhuma luta registrada"}</span></h2>
@@ -1746,7 +1746,7 @@ const RKN=20,rkt=document.getElementById("rkt"),rkst=document.getElementById("rk
 function drawRank(){if(!RANK){rkt.innerHTML=`<p class="cap" style="padding:16px">Ainda não calculado. Leva alguns segundos.</p>`;return}
  const rows=RANK.rows.filter(r=>P[r.id]),byPot=[...rows].sort((a,b)=>sPot(P[b.id])-sPot(P[a.id])).map(r=>r.id);
  rkst.textContent=`${RANK.n} lutas por confronto · calculado em ${new Date(RANK.ts).toLocaleString("pt-BR")}`;
- rkt.innerHTML=`<div class="rkh"><span>#</span><span>Lutador</span><span>Vitórias</span><span>V · D · E</span><span>Potencial</span><span title="Posição pelo Potencial menos posição pelas vitórias">Δ</span></div>`+rows.map((r,i)=>{const c=P[r.id],tot=r.w+r.l+r.d||1,wr=r.w/tot*100,d=byPot.indexOf(r.id)-i;
+ rkt.innerHTML=`<div class="rkh"><span>#</span><span>Lutador</span><span>Vitórias</span><span>V · D · E</span><span>Hexis</span><span title="Posição pelo Hexis menos posição pelas vitórias">Δ</span></div>`+rows.map((r,i)=>{const c=P[r.id],tot=r.w+r.l+r.d||1,wr=r.w/tot*100,d=byPot.indexOf(r.id)-i;
   return `<div class="rkr" style="--fc:${c.c}"><span class="rv">${i+1}</span><a href="#perfil/${esc(r.id)}" class="rkn">${mini(c)}<span><b>${esc(c.n)}</b><small>${esc(c.w)}</small></span></a><span class="rkw"><i style="width:${wr}%"></i><em>${fmt(r1(wr))}%</em></span><span class="cap">${r.w} · ${r.l} · ${r.d}</span><span class="pg">${fmt(sPot(c))}</span><span class="dl ${d>0?"up":d<0?"dn":""}">${d>0?"▲"+d:d<0?"▼"+(-d):"="}</span></div>`}).join("")}
 document.getElementById("rkgo").addEventListener("click",()=>{const btn=document.getElementById("rkgo");btn.disabled=true;
  const ids=allIds(),S={};ids.forEach(id=>S[id]={id,w:0,l:0,d:0});const pairs=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)pairs.push([ids[i],ids[j]]);
