@@ -114,11 +114,28 @@ Sorteia: raridade (C, B, A, S, SS) · raça (16) · obra de origem (Refino) · 6
 Chave eliminatória estilo copa com 8, 16 ou 32 lutadores, metade de cada lado e a final no centro. Cada confronto é melhor de três. As vagas podem ser escolhidas e trocadas de lugar, sorteadas por completo ou só preenchidas onde estão livres.
 Ao salvar um personagem criado, o site pergunta se ele vai para o banco de personagens do site (Supabase, plano gratuito). Se não, gera só o código. Personagens publicados aparecem em Personagens › Comunidade e podem entrar nos campeonatos.
 
-## 9. Pendências
+## 9. Tiers (pelo ápice)
+
+O tier usa o **Hexis no ápice**: o Hexis base sobe em direção a 100 conforme a forma mais forte que o personagem tem na obra (Ultra Instinto, Gear Fifth, Super Tengen Toppa, Modo Sério…). Conta: ápice = Hexis + (100 − Hexis) × potência da forma ÷ 200. Quem não tem transformação fica no próprio Hexis base.
+
+| Tier | Ápice |
+|---|---|
+| SS | 85 ou mais |
+| S | 81 a 85 |
+| A | 77 a 81 |
+| B | 73 a 77 |
+| C | 69 a 73 |
+| D | 63 a 69 |
+| E | 53 a 63 |
+| F | abaixo de 53 |
+
+O campeonato tem três modos: livre, por tier (sorteio só do tier escolhido) e nivelador (quem está abaixo da mediana do Hexis do campeonato é fortalecido até ela).
+
+## 10. Pendências
 
 Ver `IDEIAS.md`.
 
-## 10. Técnicas
+## 11. Técnicas
 
 Catálogo de cerca de 390 técnicas (página **Técnicas** do site). Cada uma tem:
 

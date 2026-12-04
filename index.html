@@ -769,6 +769,7 @@ const TQ=[
 ["Kienzan","k",65,35,0,"ki lâmina","pierce","freeza"],
 ["Forma Final","t",40,20,0,"ki corpo","","freeza"],
 ["Golden Freeza","t",75,60,0,"ki luz","","freeza"],
+["Black Freeza","t",90,85,0,"ki sombra","","freeza"],
 ["Telecinese de Freeza","u",0,20,0,"mente","stun","freeza"],
 ["Rajada de Ki","k",40,15,5,"ki","multi","*"],
 ["Barreira de Ki","d",45,20,0,"ki","","*"],
@@ -841,12 +842,15 @@ const TQ=[
 ["Kage Bunshin","f",55,20,0,"corpo","multi","naruto kakashi"],
 ["Modo Sennin","t",40,30,0,"natureza","","naruto"],
 ["Modo Kurama","t",65,55,0,"fogo ki","","naruto"],
+["Modo Sábio dos Seis Caminhos","t",85,80,0,"natureza cosmo","","naruto"],
 ["Bijuudama","k",95,80,-5,"explosão ki","","naruto"],
 ["Barragem Uzumaki","f",55,5,0,"corpo","multi","naruto"],
 ["Chidori","k",65,30,5,"raio","pierce","sasuke"],
 ["Goukakyuu","k",60,25,0,"fogo","burn","sasuke"],
 ["Amaterasu","k",75,45,5,"fogo sombra","burn","sasuke"],
 ["Susanoo","t",60,60,0,"sombra espaço","","sasuke"],
+["Rinnegan e Susanoo Perfeito","t",80,75,0,"sombra espaço","","sasuke"],
+["Susanoo Perfeito (Kamui duplo)","t",60,60,0,"sombra espaço","","kakashi"],
 ["Kirin","k",90,70,0,"raio clima","stun","sasuke"],
 ["Tsukuyomi","u",0,40,0,"mente sombra","stun","sasuke"],
 ["Sharingan","u",35,10,0,"mente","dodge","sasuke kakashi"],
@@ -866,6 +870,7 @@ const TQ=[
 ["Bleach",[
 ["Getsuga Tensho","k",70,35,0,"lâmina sombra","","ichigo"],
 ["Bankai: Tensa Zangetsu","t",55,50,0,"lâmina velocidade","","ichigo"],
+["Mugetsu (Getsuga Final)","t",85,95,0,"lâmina sombra","","ichigo"],
 ["Máscara Hollow","t",40,30,0,"sombra","","ichigo"],
 ["Getsuga Jujisho","k",80,50,0,"lâmina","","ichigo"],
 ["Mugetsu","k",100,100,0,"sombra vazio","pierce","ichigo"],
@@ -916,6 +921,7 @@ const TQ=[
 ["Roxo Oco","k",95,75,0,"vazio espaço","pierce","gojo"],
 ["Vazio Ilimitado","u",0,80,20,"vazio mente","stun","gojo"],
 ["Desmantelar","k",65,25,5,"lâmina","","sukuna"],
+["Forma Verdadeira da Era Heian","t",50,40,0,"sangue sombra","","sukuna"],
 ["Clivar","k",70,30,0,"lâmina","pierce","sukuna"],
 ["Santuário Malevolente","k",90,80,10,"lâmina espaço","multi","sukuna"],
 ["Fuga (Fogo)","k",80,50,0,"fogo","burn","sukuna"],
@@ -951,6 +957,7 @@ const TQ=[
 ["Detroit Smash","f",75,20,0,"corpo vento","","deku allmight"],
 ["Delaware Smash","f",55,10,5,"vento","stun","deku"],
 ["Full Cowl","t",30,20,0,"raio corpo","","deku"],
+["One For All 100%","t",65,70,0,"raio corpo","","deku"],
 ["Shoot Style","f",60,10,0,"corpo","","deku"],
 ["Blackwhip","u",0,20,0,"sombra","stun","deku"],
 ["Float","u",30,10,0,"vento","dodge","deku"],
@@ -990,6 +997,7 @@ const TQ=[
 ["Turbilhão de Pégaso","f",70,25,0,"vento cosmo","stun","seiya"],
 ["Armadura de Bronze","d",40,10,0,"metal cosmo","","seiya"],
 ["Elevar o Cosmo","t",40,40,0,"cosmo","","*"],
+["Armadura Divina","t",75,70,0,"cosmo luz","","seiya"],
 ["Pó de Diamante","k",60,30,0,"gelo","freeze",""],
 ["Execução Aurora","k",85,55,0,"gelo","freeze",""],
 ["Cólera do Dragão","f",75,25,0,"água animal","",""],
@@ -1036,6 +1044,7 @@ const TQ=[
 ["Sombras de Pride","k",70,40,0,"sombra","drain",""]]],
 ["One Punch Man",[
 ["Soco Normal","f",80,0,0,"corpo","","saitama"],
+["Modo Sério","t",90,30,0,"corpo","","saitama"],
 ["Socos Normais Consecutivos","f",85,0,0,"corpo","multi","saitama"],
 ["Soco Sério","f",100,0,0,"corpo vento explosão","","saitama"],
 ["Pulo Sério","u",30,0,0,"corpo","dodge","saitama"],
@@ -1046,6 +1055,7 @@ const TQ=[
 ["Barreira Psíquica","d",60,25,0,"mente","",""]]],
 ["Saiki Kusuo",[
 ["Telecinese","k",60,20,5,"mente","","saiki"],
+["Sem Limitadores","t",85,60,0,"mente cosmo","","saiki"],
 ["Teleporte","u",40,15,0,"espaço","dodge","saiki"],
 ["Telepatia","u",35,5,0,"mente","dodge","saiki"],
 ["Clarividência","u",30,5,0,"mente","buff","saiki"],
@@ -1073,6 +1083,7 @@ const TQ=[
 ["Árvore Devoradora","k",70,40,0,"natureza","drain",""]]],
 ["Hokuto no Ken",[
 ["Hyakuretsu Ken","f",80,15,0,"corpo","multi","kenshiro"],
+["Musou Tensei","t",50,40,0,"corpo mente","","kenshiro"],
 ["Pontos Vitais","f",70,10,5,"corpo","pierce","kenshiro"],
 ["Musou Tensei","u",50,40,0,"mente","dodge","kenshiro"],
 ["Ujou Mouda Ken","f",85,25,0,"corpo","stun","kenshiro"],
@@ -1097,10 +1108,12 @@ const TQ=[
 ["Terremoto de Knuckles","f",70,20,0,"terra","stun","knuckles"],
 ["Fúria do Guardião","t",40,30,0,"terra cosmo","","knuckles"],
 ["Ataque de Cauda","f",45,0,0,"corpo","multi","tails"],
+["Super Tails","t",50,50,0,"luz","","tails"],
 ["Canhão Energético","k",60,20,5,"metal raio","","tails"],
 ["Bomba Inventada","k",55,20,0,"explosão metal","","tails"],
 ["Escudo Eletromagnético","d",50,20,0,"raio metal","","tails"],
 ["Psicocinese","k",60,25,5,"mente","","silver"],
+["Super Silver","t",60,60,0,"luz mente","","silver"],
 ["Choque Psíquico","u",0,20,0,"mente","stun","silver"],
 ["Dash Teleporte","u",35,10,0,"espaço","dodge","silver"],
 ["Esmagamento de Meteoro","k",80,45,0,"mente terra","","silver"],
@@ -1140,6 +1153,7 @@ const TQ=[
 ["Chainsaw Man",[
 ["Motosserra","f",65,0,0,"lâmina metal sangue","multi","denji"],
 ["Forma Híbrida","t",50,20,0,"sangue lâmina","","denji"],
+["Chainsaw Man Verdadeiro","t",85,70,0,"lâmina sangue","","denji"],
 ["Beber Sangue","c",50,0,0,"sangue cura","","denji power"],
 ["Corrente da Motosserra","u",0,10,0,"metal","stun","denji"],
 ["Contrato de Controle","u",0,40,10,"mente maldição","stun","makima"],
@@ -1190,6 +1204,7 @@ const TQ=[
 ["Punho do Dragão de Fogo","f",60,10,0,"fogo corpo","burn","natsu"],
 ["Comer Fogo","c",45,0,0,"fogo cura","","natsu"],
 ["Modo Dragão Raio-Fogo","t",55,45,0,"fogo raio","","natsu"],
+["Dragon Force","t",70,60,0,"fogo","","natsu"],
 ["Lótus Explosiva","f",90,55,0,"fogo explosão","","natsu"],
 ["Criação de Gelo","k",55,25,0,"gelo","freeze",""],
 ["Requip","u",30,10,0,"metal lâmina","buff",""],
@@ -1200,12 +1215,14 @@ const TQ=[
 ["Revenge Counter","f",85,40,0,"sombra","","meliodas"],
 ["Marca Demoníaca","t",45,30,0,"sombra","","meliodas"],
 ["Modo Assalto","t",75,70,0,"sombra","","meliodas"],
+["Rei Demônio","t",85,80,0,"sombra","","meliodas"],
 ["Hellblaze","k",70,40,0,"fogo sombra","burn","meliodas"],
 ["Sunshine","t",50,0,0,"luz fogo","",""],
 ["Disaster","k",70,35,0,"natureza veneno","poison",""],
 ["Snatch","u",0,20,0,"mente","weaken",""]]],
 ["Tensei Slime",[
 ["Predador","k",70,40,0,"vazio","drain","rimuru"],
+["Despertar do Lorde Demônio","t",60,55,0,"vazio sombra","","rimuru"],
 ["Grande Sábio","u",40,10,0,"mente","dodge","rimuru"],
 ["Lâmina Negra","f",60,10,0,"lâmina sombra","","rimuru"],
 ["Megido","k",85,55,10,"luz","pierce","rimuru"],
@@ -1214,6 +1231,7 @@ const TQ=[
 ["Chamas Negras","k",70,35,0,"fogo sombra","burn","rimuru"]]],
 ["Attack on Titan",[
 ["Transformação Titã","t",60,30,0,"corpo explosão","","eren"],
+["Titã Fundador","t",85,80,0,"corpo cosmo","","eren"],
 ["Titã Martelo de Guerra","f",75,30,0,"metal","pierce","eren"],
 ["Endurecimento Titã","d",60,20,0,"terra metal","","eren"],
 ["Coordenada","u",0,60,0,"mente","stun","eren"],
@@ -1310,11 +1328,18 @@ const sTel=c=>r1(mean(c.t));
 const sAet=c=>r1((mean(c.a)+c.h+Math.min(100,hypo(c)/10))/3);
 const sPot=c=>r1((sTel(c)+sAet(c))/2);
 /* ===== tiers por Hexis ===== */
-const TIERS=[["SS",80,"#ff7ac8"],["S",76,"#c58bff"],["A",72,"#6c8cff"],["B",68,"#7ff3ff"],["C",64,"#7fe0a8"],["D",58,"#f2cf3a"],["E",48,"#ff9f5a"],["F",-1,"#ff4757"]];
-const tierOf=c=>TIERS.find(t=>sPot(c)>=t[1]);
-const tierB=c=>{const t=tierOf(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier ${t[0]}">${t[0]}</span>`};
+/* tier pelo ápice: o Hexis base sobe em direção a 100 conforme a forma mais forte do personagem
+   (metade do bônus da transformação aplicado ao que falta até 100) */
+const APX=new WeakMap();
+function apexOf(c){if(APX.has(c))return APX.get(c);
+ const own=Array.isArray(c.k)&&c.k.length?c.k.map(n=>TBYN[n]).filter(Boolean):TECHS.filter(x=>x.o.includes(c.id)||(x.o.includes("*")&&x.src===UNI[c.w]));
+ let t=null;own.forEach(x=>{if(x.k==="t"&&(!t||x.p>t.p))t=x});const p=sPot(c),v={v:t?r1(p+(100-p)*t.p/200):p,t};APX.set(c,v);return v}
+const sApex=c=>apexOf(c).v;
+const TIERS=[["SS",85,"#ff7ac8"],["S",81,"#c58bff"],["A",77,"#6c8cff"],["B",73,"#7ff3ff"],["C",69,"#7fe0a8"],["D",63,"#f2cf3a"],["E",53,"#ff9f5a"],["F",-1,"#ff4757"]];
+const tierOf=c=>TIERS.find(t=>sApex(c)>=t[1]);
+const tierB=c=>{const t=tierOf(c);const ap=apexOf(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier ${t[0]} · ápice ${fmt(ap.v)}${ap.t?" ("+esc(ap.t.n)+")":" (forma base)"}">${t[0]}</span>`};
 const tierRange=T=>{const i=TIERS.indexOf(T);return i===0?`${T[1]} ou mais`:T[1]<0?`abaixo de ${TIERS[i-1][1]}`:`${T[1]} a ${TIERS[i-1][1]}`};
-const tierHead=(T,n)=>`<h2 class="tierh" style="--tc:${T[2]}"><span class="tierb">${T[0]}</span>Tier ${T[0]}<small class="cap">${tierRange(T)} de Hexis · ${n} lutador${n>1?"es":""}</small></h2>`;
+const tierHead=(T,n)=>`<h2 class="tierh" style="--tc:${T[2]}"><span class="tierb">${T[0]}</span>Tier ${T[0]}<small class="cap">${tierRange(T)} de Hexis no ápice · ${n} lutador${n>1?"es":""}</small></h2>`;
 
 const nar=c=>[...c.x].reduce((s,k)=>s+NAR[k].v,0);
 const lvl=c=>Math.round((sPot(c)+nar(c))*100);
@@ -1588,7 +1613,7 @@ tchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retu
 wchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;wsel=b.dataset.w;wchips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.w===wsel));listRoster()});
 function listRoster(){const f=norm(rq.value.trim());
  const ids=[...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])].filter(id=>{const c=P[id];return(!tsel||tierOf(c)[0]===tsel)&&(!wsel||(wsel==="__mine"?c.mine:wsel==="__db"?c.db:c.w===wsel))&&(!f||norm(c.n+" "+c.w+" "+c.l.join(" ")).includes(f))});
- grid.innerHTML=ids.length?TIERS.map(T=>{const g=ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]));return g.length?tierHead(T,g.length)+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
+ grid.innerHTML=ids.length?TIERS.map(T=>{const g=ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sApex(P[y])-sApex(P[x]));return g.length?tierHead(T,g.length)+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
  <div class="pills" style="margin:0">${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
@@ -1987,8 +2012,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function series(a,b,L){const G=id=>L&&L[id]||P[id];let w=[0,0],n=0;while(w[0]<2&&w[1]<2&&n<5){const sw=n%2,r=sw?simulate(G(b),G(a),false):simulate(G(a),G(b),false);const k=r.win<0?-1:sw?1-r.win:r.win;if(k>=0)w[k]++;n++}
  return {w,win:w[0]>w[1]?0:w[1]>w[0]?1:(sPot(P[a])>=sPot(P[b])?0:1)}}
 function tFill(all){const used=new Set(all?[]:tSlots.filter(Boolean));const ids=allIds().filter(id=>!used.has(id));let pool;
- if(tMode==="tier"){const T=TIERS.find(t=>t[0]===tTier),i=TIERS.indexOf(T),mid=i===0?84:T[1]<0?42:(T[1]+TIERS[i-1][1])/2;
-  const inT=shuffle(ids.filter(id=>tierOf(P[id])===T)),out=ids.filter(id=>tierOf(P[id])!==T).sort((x,y)=>Math.abs(sPot(P[y])-mid)-Math.abs(sPot(P[x])-mid));pool=[...out,...inT]}
+ if(tMode==="tier"){const T=TIERS.find(t=>t[0]===tTier),i=TIERS.indexOf(T),mid=i===0?89:T[1]<0?47:(T[1]+TIERS[i-1][1])/2;
+  const inT=shuffle(ids.filter(id=>tierOf(P[id])===T)),out=ids.filter(id=>tierOf(P[id])!==T).sort((x,y)=>Math.abs(sApex(P[y])-mid)-Math.abs(sApex(P[x])-mid));pool=[...out,...inT]}
  else pool=shuffle(ids);
  tSlots=tSlots.map(id=>all||!id?(pool.pop()||rnd(allIds())):id);tRes=null;tSel=-1;tDraw()}
 /* nivelador: quem está abaixo da mediana do campeonato é fortalecido até ela */
