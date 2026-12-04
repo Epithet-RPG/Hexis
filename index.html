@@ -51,6 +51,30 @@ a{color:inherit}
 @keyframes flL{0%,74%,100%{opacity:0}76%{opacity:1}78%{opacity:.15}80%{opacity:1}83%{opacity:.3}85%{opacity:.9}92%{opacity:0}}
 @keyframes flR{0%,80%,100%{opacity:0}82%{opacity:1}84%{opacity:.2}86%{opacity:.9}94%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.hsig,.fll,.flr{animation:none}}
+/* home: a primeira dobra cabe inteira na janela; os confrontos começam abaixo dela */
+@media(min-width:900px) and (min-height:620px){
+ [data-page=inicio]{padding-top:0}
+ .fold{min-height:calc(100svh - 61px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6svh,30px);padding:clamp(12px,2.5svh,28px) 0 10px}
+ .fold .hero{padding:0;gap:clamp(24px,3vw,48px)}
+ .fold .big{font-size:clamp(34px,min(5.2vw,7.4svh),64px)}
+ .fold .hero .lead{margin-top:clamp(10px,1.8svh,18px);font-size:clamp(15px,1.9svh,17px)}
+ .fold .cta{margin-top:clamp(14px,2.6svh,26px)}
+ .fold .hfig{max-height:min(420px,40svh);width:auto;height:min(420px,40svh)}
+ .fold .three{margin-top:0}
+ .fold .pill3{padding:clamp(14px,2.2svh,22px)}
+ .fold .pill3 h3{margin:clamp(6px,1.1svh,12px) 0 6px}
+ .fold .how .sec{margin:0 0 clamp(8px,1.4svh,14px)}
+ .after{scroll-margin-top:72px}
+ .how2{display:none}
+ .after .sec{margin-top:28px}
+}
+.more{background:none;border:0;font-family:inherit;cursor:pointer;padding:4px 10px;align-self:center;display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute);text-decoration:none;font-size:12.5px;letter-spacing:.04em;margin-top:auto}
+.more svg{width:20px;height:20px;animation:nudge 2.4s ease-in-out infinite}
+.more:hover{color:var(--ink)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(max-width:899px),(max-height:619px){.more{display:none}.how2{display:none}}
+@media(min-width:900px) and (min-height:620px) and (max-height:879px){.fold .how{display:none}.how2{display:block}.how2 .sec{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.more svg{animation:none}}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
 .pill3{padding:22px;border-top:2px solid var(--c)}
 .pill3 svg{width:28px;height:28px;color:var(--c)}
@@ -124,13 +148,21 @@ button.btn.pri{color:#0a0a0c}
 .gid{display:flex;gap:14px;align-items:center}
 .gav{width:64px;height:64px;font-size:42px}
 .gid h3{margin:0;font:700 24px/1.1 Geist,sans-serif;letter-spacing:-.02em}
-.ep{margin:4px 0 0;color:var(--fc);font-weight:500;font-size:14px}
+.ep{margin:4px 0 0;color:color-mix(in oklab,var(--fc) 62%,#fff);font-weight:500;font-size:14px}
 .gfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .gfigs>div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:8px 8px 0;text-align:center}
 .fig.gf{height:210px}
-.gnums{gap:8px;flex-wrap:wrap}
+.gnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:12.5px;color:var(--mute)}
+.gnums>span{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22);min-width:0}
+.gnums b{display:block;margin-top:4px;font:400 24px/1 VT323,monospace;color:var(--ink);white-space:nowrap}
+@media(max-width:520px){.gnums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .glocks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:12px}
 .glocks .cap{margin-right:4px}
+.gcol{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.25)}
+.gcol>span:nth-child(2){flex:1;line-height:1.2}.gcol b{display:block;font-size:14px}.gcol small{display:block;font:12px "Geist Mono",monospace}
+.gsw{width:34px;height:34px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 18px -6px var(--fc)}
+.gsw.rare{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 0 2px #0a0a0a,0 0 0 3px #c58bff,0 0 18px -2px #c58bff}
+.gcol .btn{height:34px;font-size:13px}
 .gact{display:flex;gap:10px;flex-wrap:wrap}
 .gact .btn{flex:1;justify-content:center}
 .shr{display:flex;gap:10px;flex-wrap:wrap}
@@ -498,6 +530,7 @@ svg text{font-family:Geist,sans-serif}
 </header>
 
 <main class="wrap page" data-page="inicio">
+ <div class="fold">
   <section class="hero">
     <div class="htx">
       <h1 class="big">Todos os lutadores, a mesma régua.</h1>
@@ -515,7 +548,13 @@ svg text{font-family:Geist,sans-serif}
     <h2 class="sec">Como funciona</h2>
     <ol class="steps"><li><b>Escolha dois lutadores</b><span>De qualquer obra, lado a lado.</span></li><li><b>Compare os hexágonos</b><span>Seis atributos de corpo e seis de energia.</span></li><li><b>Leia o Hexis</b><span>Um número final, na mesma escala para todos.</span></li></ol>
   </section>
-  <section>
+ <button type="button" class="more" id="hmore"><span>Confrontos para começar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+  <section class="how how2">
+    <h2 class="sec">Como funciona</h2>
+    <ol class="steps"><li><b>Escolha dois lutadores</b><span>De qualquer obra, lado a lado.</span></li><li><b>Compare os hexágonos</b><span>Seis atributos de corpo e seis de energia.</span></li><li><b>Leia o Hexis</b><span>Um número final, na mesma escala para todos.</span></li></ol>
+  </section>
+  <section class="after">
     <h2 class="sec">Confrontos para começar</h2>
     <div class="mus" id="mus"></div>
   </section>
@@ -1240,7 +1279,7 @@ function kitOf(c,id){
 /* afinidades do gacha: elemento → temas próximos (o primeiro pesa mais) */
 const CL={Fogo:["fogo","explosão","luz","corpo"],"Água":["água","gelo","clima","vento","natureza"],Raio:["raio","velocidade","clima","vento"],Terra:["terra","metal","lâmina","corpo"],Vento:["vento","clima","velocidade","lâmina","som"],Gelo:["gelo","água","clima","terra","lâmina"],Luz:["luz","cosmo","cura","selo","fogo"],Sombra:["sombra","maldição","sangue","vazio","veneno"],Vazio:["vazio","espaço","mente","sombra"],Sangue:["sangue","corpo","maldição","veneno","cura"],Som:["som","vento","mente","raio"],Metal:["metal","lâmina","terra","raio"],Natureza:["natureza","veneno","animal","cura","terra"],Tempo:["tempo","espaço","mente","luz"]};
 function rollKit(el,ri,laws){
- const cl=CL[el]||["corpo"],maxP=60+ri*10,n=[5,6,7,8,10][ri];
+ const cl=CL[el]||["corpo"],maxP=60+ri*10,lk=Math.random(),n=[10,11,12,14,16][ri]+(lk<.06?5+Math.floor(Math.random()*4):lk<.3?1+Math.floor(Math.random()*4):0);
  const sig=x=>x.o.length&&!x.o.includes("*");
  const w=x=>{if(x.p>maxP)return 0;let s=0;x.tg.forEach(t=>{const i=cl.indexOf(t);if(i===0)s+=3;else if(i>0)s+=.8});if(!s&&!x.o.length&&x.tg.includes("corpo")&&x.k==="f")s=.5;return sig(x)?s*.3:s};
  const pool=TECHS.filter(x=>x.k!=="t"&&w(x)>0),kit=[];
@@ -1249,6 +1288,8 @@ function rollKit(el,ri,laws){
  const phys=pool.filter(x=>x.k==="f"&&!sig(x));if(phys.length)add(phys,1);
  add(pool.filter(x=>x.tg.includes(cl[0])),Math.ceil(n*.6));
  add(pool,n);
+ /* garante ao menos 10: completa com técnicas abertas que caibam no poder */
+ const open=TECHS.filter(x=>x.k!=="t"&&x.p<=maxP&&!sig(x)&&!kit.includes(x));while(kit.length<n&&open.length)kit.push(open.splice(Math.floor(Math.random()*open.length),1)[0]);
  if(ri>=2||laws.includes("Multiplicador")){const tr=TECHS.filter(x=>x.k==="t"&&x.p<=maxP&&x.tg.some(t=>cl.includes(t)));if(tr.length&&Math.random()<.35+ri*.12){const x=pick(tr);if(x&&!kit.includes(x))kit.push(x)}}
  return kit.map(x=>x.n);
 }
@@ -1598,6 +1639,12 @@ Regras: cada número vai de -1 a 1 (o quanto as respostas puxam aquele atributo 
  finally{clearTimeout(tm)}
 }
 const EPA=["O Punho","A Lâmina","O Eco","A Chama","O Silêncio","A Tempestade","O Juramento","A Sombra","O Guardião","A Fera","O Andarilho","A Estrela"],EPB=["do Amanhecer","Sem Nome","do Abismo","de Ferro","Carmesim","do Vazio","Eterno","das Mil Vozes","da Última Lua","Indomável","do Norte","Partido"];
+/* cor do personagem: qualquer tom; preto e branco absolutos são raros */
+const CKINDS=[["Vibrante",.44,[80,100],[47,60]],["Pastel",.25,[55,95],[76,88]],["Profunda",.12,[55,90],[24,36]],["Neon",.08,[100,100],[55,64]],["Terrosa",.07,[18,40],[38,62]],["Acinzentada",.04,[0,8],[32,78]]];
+const rr=(a,b)=>a+Math.random()*(b-a);
+function rollColor(){const u=Math.random();if(u<.012)return {c:"#000000",k:"Preto absoluto",rare:1};if(u<.024)return {c:"#ffffff",k:"Branco absoluto",rare:1};
+ let v=Math.random(),t=CKINDS[0];for(const x of CKINDS){if(v<x[1]){t=x;break}v-=x[1]}
+ return {c:hsl2hex(Math.random()*360,rr(...t[2]),rr(...t[3])),k:t[0],rare:0}}
 function rollChar(name,W,prev,locks){
  let u=Math.random(),rar=RAR[0];for(const r of RAR){if(u<r[1]){rar=r;break}u-=r[1]}
  const base=rar[2],ri=RAR.indexOf(rar),top=rar[0]==="SS"?100:97;
@@ -1611,19 +1658,26 @@ function rollChar(name,W,prev,locks){
  let w,r;if(keep("origem")){w=prev.w;r=prev.r}else{const ks=Object.keys(RF);if(Math.random()<.25){w="Original";r=rnd([1,1.5,2,3,4,5])}else{w=rnd(ks);r=RF[w]}}
  let l;if(keep("leis"))l=prev.l;else{const n=[Math.random()<.5?0:1,1,Math.random()<.5?1:2,2,2][ri];const pool=[...LAWS,...W.laws,...W.laws,...W.laws];l=[];while(l.length<n){const x=rnd(pool);if(!l.includes(x))l.push(x)}}
  let x;if(keep("leis"))x=prev.x;else{x="";if(Math.random()<.08+ri*.05)x+="p";if(Math.random()<.06)x+="c";if(Math.random()<(ri===4?.08:.012))x+="k";if(Math.random()<.04)x+="v";if(Math.random()<.05)x+="a";if(Math.random()<.02+ri*.02)x+="s"}
- const c=keep("aura")?prev.c:(W.color&&Math.random()<.7?W.color:hsl2hex(Math.random()*360,70+Math.random()*25,55+Math.random()*10));
+ const col=prev?{c:prev.c,k:prev.ck,rare:prev.crare}:rollColor(),c=col.c;
  const el=keep("aura")?prev.el:(W.el&&Math.random()<.6?W.el:rnd(ELS));
  const kk=keep("arsenal")&&prev.k?.length?prev.k:rollKit(el,ri,l);
  const ep=prev&&keep("origem")?prev.ep:(W.ep&&Math.random()<.6?W.ep:rnd(EPA)+" "+rnd(EPB));
- return {id:prev?.id||("u_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),n:name,w,c,t,a,h,r,l,x,race:race[0],el,rar:rar[0],ep,k:kk,mine:1};
+ return {id:prev?.id||("u_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),n:name,w,c,t,a,h,r,l,x,race:race[0],el,rar:rar[0],ep,k:kk,mine:1,ck:col.k,crare:col.rare};
 }
+/* bloqueia só ofensas intoleráveis (injúrias raciais, homofóbicas, apologia nazista);
+   palavras sozinhas como "black", "negro" ou "monkey" continuam livres */
+const normN=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[0@4]/g,m=>m==="0"?"o":"a").replace(/[1!|]/g,"i").replace(/3/g,"e").replace(/[5$]/g,"s").replace(/7/g,"t").replace(/(.)\1{2,}/g,"$1$1");
+const BADW=/\b(nigg(?:er|ers|a|as|ah|uh|ur)|niger|nigers|negga|faggots?|fagg?ots?|fags?|kikes?|chinks?|spics?|wetbacks?|trann(?:y|ies)|sieg ?heil|heil ?hitler|white ?power|pedofil\w*)\b/;
+const BADJ=/(nigger|nigga|faggot|blackmonkey|monkeyblack|macacopreto|macacanegra|macaconegro|pretomacaco|negromacaco|pretamacaca|negramacaca|siegheil|heilhitler)/;
+const BADC=/\b(black|pret[oa]s?|negr[oa]s?|neg[oa]|niger)\b\W*\b(monkeys?|macac[oa]s?|apes?|gorilas?|chimp\w*)\b|\b(monkeys?|macac[oa]s?|apes?|gorilas?)\b\W*\b(black|pret[oa]s?|negr[oa]s?|neg[oa])\b/;
+const badName=t=>{const n=normN(t),j=n.replace(/[^a-z]/g,"");return BADW.test(n)||BADC.test(n.replace(/[^a-z ]+/g," "))||BADJ.test(j)};
 const gqs=document.getElementById("gqs"),gres=document.getElementById("gres"),gstat=document.getElementById("gstat"),gname=document.getElementById("gname");
-let curQ=[],curW=null,cur=null,rolls=0,saved=false;const locks=new Set();
+let curQ=[],curW=null,cur=null,rolls=0,crolls=0,saved=false;const locks=new Set();
 function shuffleQ(){const pool=[...QS];curQ=[];while(curQ.length<5)curQ.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
  gqs.innerHTML=curQ.map((q,i)=>`<label class="glab" for="ga${i}"><span class="qn">${i+1}</span>${esc(q)}</label><textarea id="ga${i}" class="gin gta" rows="2" maxlength="280" placeholder="Responda do seu jeito"></textarea>`).join("")}
 shuffleQ();
 document.getElementById("gshuf").addEventListener("click",shuffleQ);
-const LOCKS=[["corpo","Tellus"],["energia","Aether"],["origem","Raça e obra"],["leis","Leis e efeitos"],["aura","Aura e elemento"],["arsenal","Técnicas"]];
+const LOCKS=[["corpo","Tellus"],["energia","Aether"],["origem","Raça e obra"],["leis","Leis e efeitos"],["aura","Elemento"],["arsenal","Técnicas"]];
 function emptyRes(){gres.innerHTML=`<div class="gempty"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2" stroke-linejoin="round" opacity=".6"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2" stroke-linejoin="round" opacity=".6"/></g><path d="M100 86 112.12 107H87.88Z" fill="#c58bff"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Seu lutador aparece aqui.</p><span class="cap">Raridades: C, B, A, S e SS. Você tem 10 rolagens extras por personagem e pode travar o que gostou antes de rolar de novo.</span></div>`}
 emptyRes();
 function showCard(anim){
@@ -1635,6 +1689,7 @@ function showCard(anim){
  <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
  <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
  <div class="gkit"><span class="cap">Arsenal · afinidade ${esc(c.el)}</span><div class="kchips">${kitOf(c,c.id).map(kchip).join("")}</div></div>
+ <div class="gcol"><span class="gsw${c.crare?" rare":""}" style="background:${c.c}"></span><span><b>${c.crare?"✦ ":""}${esc(c.ck||"Cor")}</b><small class="cap">${c.c.toUpperCase()}</small></span><button type="button" class="btn" id="gcolr"${crolls<=0?" disabled":""}>Mudar cor · ${crolls}</button></div>
  <div class="glocks"><span class="cap">Travar antes de rolar:</span>${LOCKS.map(([k,l])=>`<button type="button" class="chip" data-lock="${k}" aria-pressed="${locks.has(k)}">${locks.has(k)?"🔒 ":""}${l}</button>`).join("")}</div>
  <div class="gact"><button type="button" class="btn" id="greroll"${rolls<=0?" disabled":""}>Rolar de novo · ${rolls}</button><button type="button" class="btn pri" id="gsave">${saved?"Salvo ✓":"Salvar personagem"}</button></div>
  </article>`;
@@ -1642,22 +1697,24 @@ function showCard(anim){
 }
 gres.addEventListener("click",e=>{
  const lk=e.target.closest("[data-lock]");if(lk){const k=lk.dataset.lock;locks.has(k)?locks.delete(k):locks.add(k);showCard(false);return}
+ if(e.target.closest("#gcolr")&&crolls>0){crolls--;const k=rollColor();cur={...cur,c:k.c,ck:k.k,crare:k.rare};if(saved)upsert(cur);showCard(false);return}
  if(e.target.closest("#greroll")&&rolls>0){rolls--;cur=rollChar(cur.n,curW,cur,locks);if(saved){upsert(cur)}showCard(true);return}
  if(e.target.closest("#gsave")){upsert(cur);saved=true;showCard(false);showAsk();gstat.textContent="Salvo neste navegador. Ele já aparece em Personagens e no comparador."}
 });
 function upsert(c){const cc=clean(c);const i=CUSTOM.findIndex(x=>x.id===cc.id);if(i>=0)CUSTOM[i]=cc;else CUSTOM.unshift(cc);P[cc.id]=cc;if(!saveChars())gstat.textContent="Não foi possível salvar neste navegador.";refreshCustom()}
 document.getElementById("gform").addEventListener("submit",async e=>{
  e.preventDefault();const name=gname.value.trim();if(!name){gname.focus();gstat.textContent="Dê um nome ao seu lutador.";return}
+ if(badName(name)){gname.focus();gstat.textContent="Esse nome tem uma ofensa que não é permitida aqui. Escolha outro.";return}
  const ans=curQ.map((_,i)=>document.getElementById("ga"+i).value.trim());
  const btn=document.getElementById("ggo");btn.disabled=true;gstat.textContent="Interpretando suas respostas…";
  gres.innerHTML=`<div class="gempty spin"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="#c58bff"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Rolando o destino…</p></div>`;
  curW=ans.some(Boolean)?await interpret(name,curQ,ans):{src:"none",t:[0,0,0,0,0,0],a:[0,0,0,0,0,0],h:0,laws:[],el:null,color:null,ep:null,race:null};
- locks.clear();rolls=10;saved=false;cur=rollChar(name,curW,null,locks);showCard(true);btn.disabled=false;
+ locks.clear();rolls=10;crolls=5;saved=false;cur=rollChar(name,curW,null,locks);showCard(true);btn.disabled=false;
  gstat.textContent=curW.src==="ia"?"Respostas interpretadas por uma IA gratuita (Pollinations). Elas pesam cerca de 12% no resultado.":curW.src==="local"?"A IA gratuita não respondeu; as respostas foram lidas por palavras-chave.":"Sem respostas: resultado pura sorte.";
 });
 /* compartilhar */
 const enc=c=>btoa(unescape(encodeURIComponent(JSON.stringify(c))));
-const dec=s=>{try{const c=JSON.parse(decodeURIComponent(escape(atob(s.trim()))));return okChar(c)?clean({...c,id:"u_"+Math.random().toString(36).slice(2,9)}):null}catch(e){return null}};
+const dec=s=>{try{const c=JSON.parse(decodeURIComponent(escape(atob(s.trim()))));return okChar(c)&&!badName(c.n)?clean({...c,id:"u_"+Math.random().toString(36).slice(2,9)}):null}catch(e){return null}};
 const gsaved=document.getElementById("gsaved");
 function refreshCustom(){
  gsaved.innerHTML=CUSTOM.length?CUSTOM.map(c=>`<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><div class="cap"><span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · ${esc(c.w)}</div></div></div>
@@ -1972,7 +2029,7 @@ const DBCFG={url:"https://ytaqnaezvvsrjujzxduv.supabase.co",key:"sb_publishable_
 const DBOK=!!(DBCFG.url&&DBCFG.key);
 const dbH=()=>({apikey:DBCFG.key,...(DBCFG.key.startsWith("eyJ")?{Authorization:"Bearer "+DBCFG.key}:{}),"Content-Type":"application/json"});
 async function dbLoad(){if(!DBOK)return;try{const r=await fetch(DBCFG.url+"/rest/v1/personagens?select=id,data&order=id.desc&limit=500",{headers:dbH()});if(!r.ok)return;
- const rows=await r.json();COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d))return null;const c=clean({...d,id:"db_"+x.id});c.mine=0;c.db=1;return c}).filter(Boolean);
+ const rows=await r.json();COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d)||badName(d.n))return null;const c=clean({...d,id:"db_"+x.id});c.mine=0;c.db=1;return c}).filter(Boolean);
  COMM.forEach(c=>P[c.id]=c);refreshCustom()}catch(e){}}
 async function dbSave(c){const r=await fetch(DBCFG.url+"/rest/v1/personagens",{method:"POST",headers:{...dbH(),Prefer:"return=minimal"},body:JSON.stringify({data:{...clean(c),id:undefined}})});if(!r.ok)throw new Error(r.status)}
 function showAsk(){const card=gres.querySelector(".gcard");if(!card||card.querySelector(".gask"))return;
@@ -1982,6 +2039,7 @@ gres.addEventListener("click",async e=>{
  if(e.target.closest("#gdbyes")&&DBOK){const b=e.target.closest("#gdbyes");b.disabled=true;b.textContent="Publicando…";try{await dbSave(cur);b.textContent="Publicado ✓";gstat.textContent="Publicado no banco do site. Ele aparece para todos em Personagens › Comunidade.";dbLoad()}catch(err){b.disabled=false;b.textContent="Sim, publicar";gstat.textContent="Não foi possível publicar agora. Tente de novo ou use o código."}}
 });
 dbLoad();
+document.getElementById("hmore").addEventListener("click",()=>document.querySelector(".after").scrollIntoView({behavior:still?"auto":"smooth"}));
 render();route();refreshCustom();bRender();listTech();pixelize();
 if(still){frame(0);heroFrame(0)}else{requestAnimationFrame(loop);requestAnimationFrame(loop2)}
 }
