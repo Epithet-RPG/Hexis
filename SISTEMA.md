@@ -62,6 +62,17 @@ Cada ponta do Tellus tem uma ponta-gêmea no Aether que a amplifica (o **Espelho
 | Yu Yu Hakusho | 3 |
 | Hokuto no Ken | 2 |
 | Sonic | 2,5 |
+| Gurren Lagann | 4 |
+| Fire Force | 2 |
+| Soul Eater | 3 |
+| Chainsaw Man | 1 |
+| Mob Psycho 100 | 4 |
+| Black Clover | 3 |
+| Inuyasha | 2 |
+| Fairy Tail | 3 |
+| Nanatsu no Taizai | 3 |
+| Tensei Slime | 5 |
+| Attack on Titan | 1 |
 
 Escala do Hyper: 10 comum · 30 treinado · 50 elite · 70 topo da obra · 90 ápice · 100 divino (fora do ringue padrão).
 
@@ -86,6 +97,9 @@ Cada personagem tem **no máximo 2 Leis**; muitos funcionam bem com 1.
 | Efeito Protagonista | +3 |
 | Efeito Cartoon | +4 |
 | Efeito Cômico (Saitama, Saiki) | +12 |
+| Vilão Final (Makima) | +3; na luta, +10% de dano |
+| Poder da Amizade (Natsu, Maka) | +2; uma vez abaixo de 20% de vida, recupera 15% |
+| Vontade Inabalável (Simon, Asta, Kamina) | +5; cada golpe recebido soma +5% de dano, até 50% |
 
 Além disso, cada personagem pode ter um **Traço Narrativo** curto (estratégia, personalidade) fora dos números.
 
@@ -95,11 +109,16 @@ Nome + 5 perguntas (de um banco de 100) respondidas livremente. Uma IA gratuita 
 Sorteia: raridade (C, B, A, S, SS) · raça (16) · obra de origem (Refino) · 6 Tellus · 6 Aether · Hyper · Leis · condições narrativas · cor da aura · elemento · epíteto.
 10 rolagens extras por personagem, com travas por grupo. Personagens ficam salvos no navegador e podem ser compartilhados por código.
 
-## 8. Pendências
+## 8. Campeonato e banco do site
+
+Chave eliminatória estilo copa com 8, 16 ou 32 lutadores, metade de cada lado e a final no centro. Cada confronto é melhor de três. As vagas podem ser escolhidas e trocadas de lugar, sorteadas por completo ou só preenchidas onde estão livres.
+Ao salvar um personagem criado, o site pergunta se ele vai para o banco de personagens do site (Supabase, plano gratuito). Se não, gera só o código. Personagens publicados aparecem em Personagens › Comunidade e podem entrar nos campeonatos.
+
+## 9. Pendências
 
 Ver `IDEIAS.md`.
 
-## 9. Técnicas
+## 10. Técnicas
 
 Catálogo de cerca de 390 técnicas (página **Técnicas** do site). Cada uma tem:
 
