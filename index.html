@@ -1968,9 +1968,9 @@ document.getElementById("rkgo").addEventListener("click",()=>{const btn=document
  chunk()});
 drawRank();
 /* ===== banco de personagens do site (Supabase, plano gratuito) ===== */
-const DBCFG={url:"",key:""};/* preencher com a Project URL e a chave anon pública do Supabase */
+const DBCFG={url:"https://ytaqnaezvvsrjujzxduv.supabase.co",key:"sb_publishable_m2YohzyyJPE_Niyd5DateA_qJLx5X-u"};/* preencher com a Project URL e a chave anon pública do Supabase */
 const DBOK=!!(DBCFG.url&&DBCFG.key);
-const dbH=()=>({apikey:DBCFG.key,Authorization:"Bearer "+DBCFG.key,"Content-Type":"application/json"});
+const dbH=()=>({apikey:DBCFG.key,...(DBCFG.key.startsWith("eyJ")?{Authorization:"Bearer "+DBCFG.key}:{}),"Content-Type":"application/json"});
 async function dbLoad(){if(!DBOK)return;try{const r=await fetch(DBCFG.url+"/rest/v1/personagens?select=id,data&order=id.desc&limit=500",{headers:dbH()});if(!r.ok)return;
  const rows=await r.json();COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d))return null;const c=clean({...d,id:"db_"+x.id});c.mine=0;c.db=1;return c}).filter(Boolean);
  COMM.forEach(c=>P[c.id]=c);refreshCustom()}catch(e){}}
