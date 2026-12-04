@@ -15,12 +15,12 @@
    COLOUR near-black with faint glows; red Tellus, blue Aether, green Potencial; fighters in their own hues
    TYPE Geist 400/600, Geist Mono for small numbers, VT323 for big numbers
    LAYOUT fighters, hexagon panel with segmented controls, comparison rows, gauges; stack under 820px */
-:root{color-scheme:dark;--bg:#08080a;--s1:#101013;--s2:#16161b;--ink:#ededf0;--mute:#8d8d99;--dim:#5f5f6b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--t:#ff4757;--a:#4c7dff;--p:#2ee88a;--gold:#e7c25a}
+:root{color-scheme:dark;--bg:#08080a;--s1:#101013;--s2:#16161b;--ink:#ededf0;--mute:#8d8d99;--dim:#5f5f6b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--t:#ff4757;--a:#4c7dff;--p:#c58bff;--pg:linear-gradient(90deg,#7ff3ff,#6c8cff 35%,#c58bff 68%,#ff7ac8);--gold:#e7c25a}
 *{box-sizing:border-box;min-width:0}
 p,li,.lead,.f,.cap,h1,h2,h3{text-wrap:pretty}
 .big,.pt{text-wrap:balance}
 html,body{margin:0}
-body{background:radial-gradient(900px 500px at 8% -10%,rgba(255,71,87,.10),transparent 60%),radial-gradient(900px 500px at 95% -5%,rgba(76,125,255,.12),transparent 60%),radial-gradient(800px 400px at 50% 110%,rgba(46,232,138,.06),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(900px 500px at 8% -10%,rgba(255,71,87,.10),transparent 60%),radial-gradient(900px 500px at 95% -5%,rgba(76,125,255,.12),transparent 60%),radial-gradient(800px 400px at 50% 110%,rgba(197,139,255,.07),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1160px;margin:0 auto;padding:clamp(20px,3vw,36px) max(3vw,16px) 64px}
 .page{display:none}.page.on{display:block}
 a{color:inherit}
@@ -83,7 +83,7 @@ a{color:inherit}
 .pc .nums{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
 .pc .nums b{display:block;font:400 24px/1 VT323,monospace;color:var(--ink)}
 .pc .pb{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-.pc .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--fc),var(--p))}
+.pc .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--fc),#6c8cff,#c58bff,#ff7ac8)}
 .pc .act{display:flex;gap:8px}
 .pc .act button{flex:1;font:500 13px Geist,sans-serif;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:10px;height:38px;cursor:pointer}
 .pc .act button:hover{border-color:var(--fc)}
@@ -92,7 +92,7 @@ a{color:inherit}
 .pickbar b{font-weight:600}
 .pstep{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;font:600 12px Geist,sans-serif;border:1px solid var(--line2);color:var(--mute)}
 .pstep.on{background:var(--ink);color:#0a0a0c;border-color:var(--ink)}
-.pstep.done{background:var(--p);color:#0a0a0c;border-color:var(--p)}
+.pstep.done{background:var(--pg);color:#0a0a0c;border-color:transparent}
 .pstep+b,.pstep+.cap{margin-right:8px}
 .preset{margin-left:auto;font:500 13px Geist,sans-serif;color:var(--mute);background:none;border:1px solid var(--line2);border-radius:999px;height:32px;padding:0 12px;cursor:pointer}
 .preset:hover{color:var(--ink)}
@@ -246,7 +246,7 @@ svg text{font-family:Geist,sans-serif}
 .ticks{display:flex;justify-content:space-between;font:11px "Geist Mono",monospace;color:var(--dim);margin-top:-4px}
 .lvl{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--mute)}
 .lvl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.lvl b{font:400 24px/1 VT323,monospace;color:var(--p)}
+.lvl b{font:400 24px/1 VT323,monospace;background:var(--pg);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lvl small{font-size:12px;color:var(--dim)}
 .note{color:var(--dim);font-size:13px;margin-top:18px}
 /* tooltip, popover, glossary */
@@ -316,8 +316,8 @@ svg text{font-family:Geist,sans-serif}
 #blog li.miss{color:var(--mute)}
 #blog li.crit{background:rgba(231,194,90,.06)}#blog .crit{color:var(--gold)}
 #blog li.law{background:rgba(255,255,255,.03);font-style:italic}
-#blog li.heal b{color:var(--p)}
-#blog li.end{background:rgba(46,232,138,.07);font-weight:600}
+#blog li.heal b{color:#2ee88a}
+#blog li.end{background:linear-gradient(90deg,rgba(127,243,255,.07),rgba(197,139,255,.08),rgba(255,122,200,.07));font-weight:600}
 @keyframes bin{from{opacity:0;transform:translateY(4px)}}
 .brules{margin-top:16px;padding:14px 18px}
 .brules summary{cursor:pointer;font-weight:600}
@@ -354,13 +354,19 @@ svg text{font-family:Geist,sans-serif}
 @media(max-width:620px){.tfil{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.nav{overflow-x:auto;scrollbar-width:none}}
 @media(prefers-reduced-motion:reduce){.logo{animation:none}}
+.pg{background:var(--pg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill3.pot{border-top-color:transparent;background-image:var(--pg),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));background-size:100% 2px,auto;background-repeat:no-repeat}
+.pill3.pot h3,.gp .ghd h2{background:var(--pg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gp .ghd h2{text-shadow:none;filter:drop-shadow(0 0 6px #000)}
+.gp .fill,.gp .fill.isb{background:linear-gradient(90deg,var(--fc),#6c8cff,#c58bff,#ff7ac8)}
+.gp .fill.isb{background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.45) 3px 5px),linear-gradient(90deg,var(--fc),#6c8cff,#c58bff,#ff7ac8)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="iT" viewBox="0 0 32 32"><path d="M4 7h24L16 28Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 15h15" stroke="currentColor" stroke-width="2.2"/></symbol>
  <symbol id="iA" viewBox="0 0 32 32"><path d="M4 25h24L16 4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 17h15" stroke="currentColor" stroke-width="2.2"/></symbol>
- <symbol id="iP" viewBox="0 0 32 32"><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="currentColor"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></symbol>
+ <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff3ff"/><stop offset=".4" stop-color="#6c8cff"/><stop offset=".7" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient><symbol id="iP" viewBox="0 0 32 32"><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#gP)" stroke-width="2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#gP)" stroke-width="2" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#gP)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></symbol>
  <symbol id="iHy" viewBox="0 0 24 24"><path d="M12 2 22.5 20.5h-21z" fill="none" stroke="#4c7dff" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.9 10.5h2.2M9.6 13h4.8M8.3 15.5h7.4M7 18h10" stroke="#4c7dff" stroke-width="1.3" stroke-linecap="round"/></symbol>
  <symbol id="iHo" viewBox="0 0 24 24"><path d="M12 2 22.5 20.5h-21z" fill="none" stroke="#4c7dff" stroke-width="1.7" stroke-linejoin="round"/><path d="M11.2 9.6 8.6 14.2M12.8 9.6l2.6 4.6M9.8 17.3h4.4" fill="none" stroke="#4c7dff" stroke-width="1.4" stroke-linecap="round"/></symbol>
  <symbol id="iL" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0zM8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -399,7 +405,7 @@ svg text{font-family:Geist,sans-serif}
   <section class="three">
     <article class="card pill3" style="--c:var(--t)"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como máquina. Força, velocidade, resistência e reflexos, medidos sem nenhuma energia.</p></article>
     <article class="card pill3" style="--c:var(--a)"><svg><use href="#iA"/></svg><h3>Aether</h3><p>A energia, seja ela qual for na obra. Uma moeda única para medir quanto o personagem tem e como a usa.</p></article>
-    <article class="card pill3" style="--c:var(--p)"><svg><use href="#iP"/></svg><h3>Potencial</h3><p>Corpo e energia juntos, somados a Leis e condições narrativas. O tamanho real do personagem na arena.</p></article>
+    <article class="card pill3 pot" style="--c:var(--p)"><svg><use href="#iP"/></svg><h3>Potencial</h3><p>Corpo e energia juntos, somados a Leis e condições narrativas. O tamanho real do personagem na arena.</p></article>
   </section>
   <section class="how">
     <h2 class="sec">Como funciona</h2>
@@ -990,7 +996,7 @@ function rollKit(el,ri,laws){
 }
 
 const NAR={p:{k:"Efeito Protagonista",v:3},c:{k:"Efeito Cartoon",v:4},k:{k:"Efeito Cômico",v:12}};
-const COL={t:"#ff4757",a:"#4c7dff",p:"#2ee88a"};
+const COL={t:"#ff4757",a:"#4c7dff",p:"#c58bff"};
 const mean=v=>v.reduce((s,x)=>s+x,0)/v.length;
 const r1=x=>Math.round(x*10)/10;
 const hypo=c=>c.h*c.r;
@@ -1113,10 +1119,10 @@ document.getElementById("segView").addEventListener("click",e=>{const b=e.target
 const G=[
  {k:"Tellus",i:"iT",col:COL.t,rgb:[255,71,87],mode:"body",f:"O corpo sem energia: média das seis pontas físicas.",fn:sTel},
  {k:"Aether",i:"iA",col:COL.a,rgb:[76,125,255],mode:"mist",f:"A energia completa: pontas do Aether, Hyper e Hypo.",fn:sAet},
- {k:"Potencial",i:"iP",col:COL.p,rgb:[46,232,138],mode:"range",f:"O personagem inteiro: Tellus e Aether somados.",fn:sPot}
+ {k:"Potencial",i:"iP",col:COL.p,rgb:[197,139,255],mode:"range",f:"O personagem inteiro: Tellus e Aether somados.",fn:sPot}
 ];
 const gs=document.getElementById("gs");
-gs.innerHTML=G.map((g,i)=>`<section class="g" style="--c:${g.col}"><canvas id="c${i}" aria-hidden="true"></canvas><div><div class="ghd"><svg style="color:${g.col}"><use href="#${g.i}"/></svg><h2>${g.k}</h2><button class="qi" type="button" data-info="${g.k}" aria-label="O que é ${g.k}">?</button></div><p class="f">${link(g.f,g.k)}</p></div><div class="panel" id="v${i}"></div></section>`).join("");
+gs.innerHTML=G.map((g,i)=>`<section class="g${g.mode==="range"?" gp":""}" style="--c:${g.col}"><canvas id="c${i}" aria-hidden="true"></canvas><div><div class="ghd"><svg style="color:${g.col}"><use href="#${g.i}"/></svg><h2>${g.k}</h2><button class="qi" type="button" data-info="${g.k}" aria-label="O que é ${g.k}">?</button></div><p class="f">${link(g.f,g.k)}</p></div><div class="panel" id="v${i}"></div></section>`).join("");
 const heat=v=>v>=85?"hot":v<=40?"cold":"";
 let potReach=[.8,.8];
 function gauges(ca,cb){
@@ -1227,7 +1233,8 @@ function frame(t){
     const n=fbm(x*.05,y*.045+t*.0012)*.8+fbm(x*.11,y*.09+t*.0024)*.4;
     k=(n*1.25-u*(1.25-reach*.6))*1.6;
     const hot=Math.max(0,Math.min(1,k-.5));
-    cr=R+(230-R)*hot;cg=Gg+(255-Gg)*hot;cb=B+(200-B)*hot;
+    const q=Math.min(.999,Math.max(0,x/cw*.75+n*.3-.05))*3+1,qi=Math.floor(q),qf=q-qi,PA=MYP[qi],PB=MYP[qi+1];
+    cr=PA[0]+(PB[0]-PA[0])*qf;cg=PA[1]+(PB[1]-PA[1])*qf;cb=PA[2]+(PB[2]-PA[2])*qf;cr+=(255-cr)*hot;cg+=(240-cg)*hot;cb+=(255-cb)*hot;
    }
    const th=(BY[(x&3)+((y&3)<<2)]+.5)/16,p=(y*cw+x)*4,m=k>th?.3+Math.min(k,1.2)*.6:.025;
    d[p]=cr*m;d[p+1]=cg*m;d[p+2]=cb*m;d[p+3]=255}
@@ -1259,7 +1266,7 @@ wchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retu
 function listRoster(){const f=norm(rq.value.trim());
  const ids=[...CUSTOM.map(c=>c.id),...ROSTER.map(r=>r[0])].filter(id=>{const c=P[id];return(!wsel||(wsel==="__mine"?c.mine:c.w===wsel))&&(!f||norm(c.n+" "+c.w+" "+c.l.join(" ")).includes(f))});
  grid.innerHTML=ids.length?ids.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
- <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b style="color:var(--p)">${fmt(p)}</b></span></div>
+ <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
  <div class="pills" style="margin:0">${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
  <div class="act"><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
@@ -1357,7 +1364,7 @@ function shuffleQ(){const pool=[...QS];curQ=[];while(curQ.length<5)curQ.push(poo
 shuffleQ();
 document.getElementById("gshuf").addEventListener("click",shuffleQ);
 const LOCKS=[["corpo","Tellus"],["energia","Aether"],["origem","Raça e obra"],["leis","Leis e efeitos"],["aura","Aura e elemento"],["arsenal","Técnicas"]];
-function emptyRes(){gres.innerHTML=`<div class="gempty"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2" stroke-linejoin="round" opacity=".6"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2" stroke-linejoin="round" opacity=".6"/></g><path d="M100 86 112.12 107H87.88Z" fill="#2ee88a"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Seu lutador aparece aqui.</p><span class="cap">Raridades: C, B, A, S e SS. Você tem 10 rolagens extras por personagem e pode travar o que gostou antes de rolar de novo.</span></div>`}
+function emptyRes(){gres.innerHTML=`<div class="gempty"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2" stroke-linejoin="round" opacity=".6"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2" stroke-linejoin="round" opacity=".6"/></g><path d="M100 86 112.12 107H87.88Z" fill="#c58bff"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Seu lutador aparece aqui.</p><span class="cap">Raridades: C, B, A, S e SS. Você tem 10 rolagens extras por personagem e pode travar o que gostou antes de rolar de novo.</span></div>`}
 emptyRes();
 function showCard(anim){
  const c=cur,p=sPot(c);
@@ -1365,7 +1372,7 @@ function showCard(anim){
  <div class="gtop"><span class="rarb r${c.rar}">${c.rar}</span><span class="cap">${esc(c.race)} · ${esc(c.w)} · ${esc(c.el)}</span></div>
  <div class="gid"><div class="av gav"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><p class="ep">${esc(c.ep)}</p></div></div>
  <div class="gfigs"><div><span class="cap" style="color:var(--t)">Tellus</span><div class="fig gf"><svg id="gT"></svg></div></div><div><span class="cap" style="color:var(--a)">Aether</span><div class="fig gf"><svg id="gA"></svg></div></div></div>
- <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b style="color:var(--p)">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
+ <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b class="pg">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
  <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${[...c.x].map(x=>`<span class="pill nar" data-info="${NAR[x].k}" tabindex="0"><svg><use href="#iN"/></svg>${NAR[x].k.replace("Efeito ","")}</span>`).join("")}</div>
  <div class="gkit"><span class="cap">Arsenal · afinidade ${esc(c.el)}</span><div class="kchips">${kitOf(c,c.id).map(kchip).join("")}</div></div>
  <div class="glocks"><span class="cap">Travar antes de rolar:</span>${LOCKS.map(([k,l])=>`<button type="button" class="chip" data-lock="${k}" aria-pressed="${locks.has(k)}">${locks.has(k)?"🔒 ":""}${l}</button>`).join("")}</div>
@@ -1383,7 +1390,7 @@ document.getElementById("gform").addEventListener("submit",async e=>{
  e.preventDefault();const name=gname.value.trim();if(!name){gname.focus();gstat.textContent="Dê um nome ao seu lutador.";return}
  const ans=curQ.map((_,i)=>document.getElementById("ga"+i).value.trim());
  const btn=document.getElementById("ggo");btn.disabled=true;gstat.textContent="Interpretando suas respostas…";
- gres.innerHTML=`<div class="gempty spin"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="#2ee88a"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Rolando o destino…</p></div>`;
+ gres.innerHTML=`<div class="gempty spin"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="#c58bff"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Rolando o destino…</p></div>`;
  curW=ans.some(Boolean)?await interpret(name,curQ,ans):{src:"none",t:[0,0,0,0,0,0],a:[0,0,0,0,0,0],h:0,laws:[],el:null,color:null,ep:null,race:null};
  locks.clear();rolls=10;saved=false;cur=rollChar(name,curW,null,locks);showCard(true);btn.disabled=false;
  gstat.textContent=curW.src==="ia"?"Respostas interpretadas por uma IA gratuita (Pollinations). Elas pesam cerca de 12% no resultado.":curW.src==="local"?"A IA gratuita não respondeu; as respostas foram lidas por palavras-chave.":"Sem respostas: resultado pura sorte.";
@@ -1394,7 +1401,7 @@ const dec=s=>{try{const c=JSON.parse(decodeURIComponent(escape(atob(s.trim()))))
 const gsaved=document.getElementById("gsaved");
 function refreshCustom(){
  gsaved.innerHTML=CUSTOM.length?CUSTOM.map(c=>`<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><div class="cap"><span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · ${esc(c.w)}</div></div></div>
- <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b style="color:var(--p)">${fmt(sPot(c))}</b></span></div>
+ <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Potencial<b class="pg">${fmt(sPot(c))}</b></span></div>
  <div class="act"><button type="button" data-cmp="${c.id}">Comparar</button><button type="button" data-share="${c.id}">Copiar código</button><button type="button" data-del="${c.id}">Excluir</button></div></article>`).join(""):`<p class="empty2">Nenhum personagem salvo ainda.</p>`;
  render();listRoster();if(typeof bRender==="function"&&document.getElementById("bfa").innerHTML)bRender();
 }
