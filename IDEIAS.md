@@ -4,7 +4,7 @@
 4. **Escolher técnicas na batalha**: modo em que você controla um dos lados, turno a turno.
 5. **Fontes sem depender do Google**: incluir as fontes no projeto para o site ficar igual em qualquer rede (a do trampo bloqueia o Google Fonts).
 6. **Mais técnicas por personagem**: chegar perto de 30 por personagem, começando pelos protagonistas.
-7. **Celular**: revisar o menu e as páginas de Batalha, Técnicas, Torneio e Ranking em tela pequena.
+7. **Celular**: revisar Técnicas e Ranking em tela pequena (menu, Batalha e Campeonato já revisados).
 
 
 ## Outras pendências do sistema
@@ -14,4 +14,4 @@
 - Ajustar custos e potências das técnicas depois de mais testes.
 
 ## Já feito
-Gerador gacha · simulador de batalha · catálogo de técnicas · personagens de Sonic · perfil de cada personagem · torneio · ranking geral.
+Gerador gacha por etapas · tela do sistema (Tellus, Aether, Hexis) · ícones de condições e Leis · arena visual na batalha · chave do campeonato com arrastar e zoom · simulador de batalha · catálogo de técnicas · personagens de Sonic · perfil de cada personagem · torneio · ranking geral.

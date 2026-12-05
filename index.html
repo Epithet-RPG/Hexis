@@ -133,6 +133,24 @@ button.btn{cursor:pointer;color:inherit}
 button.btn.pri{color:#0a0a0c}
 .gstat{min-height:1.4em;margin:4px 0 0;font-size:13px;color:var(--mute)}
 .gres{position:sticky;top:76px}
+/* ===== gacha por etapas ===== */
+.gr8{border:1px solid var(--line2);border-radius:22px;padding:20px;background:radial-gradient(520px 240px at 50% -20%,color-mix(in srgb,var(--sc) 20%,transparent),transparent 70%),var(--s1);--sc:var(--t);transition:--sc .3s}
+.gr8 .gh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.gr8 .gh h3{margin:0;font:700 20px Geist,sans-serif}.gr8 .gh .cap{display:block;margin-top:2px}
+.gsteps{display:flex;gap:6px}.gsteps i{width:26px;height:5px;border-radius:5px;background:rgba(255,255,255,.08)}.gsteps i.on{background:var(--sc)}.gsteps i.done{background:color-mix(in srgb,var(--sc) 45%,#444)}
+.gst{display:flex;align-items:center;gap:10px;margin:16px 0 10px}.gst svg{width:24px;height:24px;color:var(--sc)}.gst b{font:600 15px Geist,sans-serif}.gst span{margin-left:auto;font:400 26px/1 VT323,monospace;color:var(--sc)}
+.gslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gslot{position:relative;display:grid;gap:4px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);min-height:78px;transition:border-color .2s,background .2s,transform .2s}
+.gslot .n{display:flex;align-items:center;gap:7px;font:500 12.5px Geist,sans-serif;color:var(--mute)}.gslot.txt .v{font:600 16px/1.3 Geist,sans-serif;color:var(--ink)}.gslot{align-content:start}.gslot .n svg{width:16px;height:16px;color:var(--sc);flex:none}
+.gslot .v{font:400 34px/1 VT323,monospace;color:var(--dim)}.gslot.wide{grid-column:1/-1}.gslot.wide .v{font:600 15px/1.35 Geist,sans-serif;color:var(--ink)}
+.gslot.next{border-color:color-mix(in srgb,var(--sc) 60%,transparent);background:color-mix(in srgb,var(--sc) 8%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--sc) 35%,transparent)}
+.gslot.spin .v{color:var(--ink);filter:blur(.6px)}
+.gslot.got .v{color:var(--vc,var(--ink))}.gslot.got{animation:gpop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes gpop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:none}}
+.gslot .tags{margin-top:4px}
+.gr8 .gbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.gr8 .gbtns .pri{flex:1;min-width:180px}
+@media(max-width:520px){.gslots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .gempty{border:1px dashed var(--line2);border-radius:20px;padding:40px 24px;text-align:center;display:grid;justify-items:center;gap:8px;color:var(--mute)}
 .gempty svg{width:120px;height:120px}
 .gempty p{margin:0;color:var(--ink);font-weight:600}
@@ -178,8 +196,8 @@ button.btn.pri{color:#0a0a0c}
 .oc{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
 .ocm{display:grid;gap:12px;min-width:0}
 .ocn{grid-template-columns:repeat(3,minmax(0,1fr))}
-.vmini{display:flex;flex-direction:column;justify-content:center;gap:6px}
-.vm{position:relative;width:44px;height:40px;padding:0;display:grid;place-items:center;justify-items:center}
+.vmini{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.vm{position:relative;width:44px;height:40px;padding:0;margin:0!important;display:grid;place-items:center;justify-items:center;vertical-align:baseline}
 .vb .vi{display:grid;place-items:center;width:100%;height:100%}.vb .vi svg{width:20px;height:20px;color:var(--vc);display:block}
 .vm[data-tip]:hover::after,.vm[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#0b0b0e;border:1px solid color-mix(in srgb,var(--vc) 55%,transparent);color:var(--ink);font:500 12px Geist,sans-serif;z-index:20;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .vm[disabled]{opacity:.45}.vm.mine{opacity:1}
@@ -246,6 +264,15 @@ select option,select optgroup{background:var(--s1);font-size:15px}
 .pill svg{width:12px;height:12px}
 .pill:hover{border-color:currentColor;color:var(--ink)}
 .pill.law{color:var(--gold);border-color:rgba(231,194,90,.35)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{--tc:var(--gold);display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 7px;border-radius:9px;border:1px solid color-mix(in srgb,var(--tc) 32%,transparent);background:color-mix(in srgb,var(--tc) 9%,transparent);color:var(--ink);font:500 12px/1 Geist,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.tag svg{width:16px;height:16px;color:var(--tc);flex:none}
+.tag:hover,.tag:focus-visible{background:color-mix(in srgb,var(--tc) 18%,transparent);border-color:color-mix(in srgb,var(--tc) 60%,transparent);transform:translateY(-1px);outline:none}
+.tag.cond{--tc:#ff9bd2}.tag.c-forma{--tc:#e7c25a}.tag.c-feito{--tc:#7ff3ff}.tag.c-comico{--tc:#ffd166}.tag.c-publico{--tc:#9aa6b8}
+#pop .big{margin:12px 0 0;font:700 20px/1.2 Geist,sans-serif;color:var(--ink)}
+#pop .chip2{display:inline-flex;margin-top:10px;padding:5px 9px;border-radius:8px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font:500 12px "Geist Mono",monospace}
+#pop .feat{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13.5px;line-height:1.55;color:#cfcfd8}
+
 .pill.nar{color:#ff9bd2;border-color:rgba(255,155,210,.35)}
 .swap{align-self:center;justify-self:center;width:46px;height:46px;border-radius:999px;border:1px solid var(--line2);background:linear-gradient(180deg,#1a1a20,#111114);color:var(--ink);font-size:18px;cursor:pointer}
 .swap:hover{border-color:var(--p);color:var(--p)}
@@ -341,6 +368,49 @@ svg text{font-family:Geist,sans-serif}
 .cmp div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-top:2px solid var(--fc)}
 .cmp span{font-size:12px;font-weight:500;color:var(--mute)}
 .cmp b{display:block;font:400 30px/1 VT323,monospace;margin-top:4px}
+
+/* ===== tela do sistema (Tellus · Aether · Hexis) ===== */
+#lore{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px}
+#lore.on{display:flex}
+#lore .sh{position:absolute;inset:0;background:rgba(4,4,6,.72);backdrop-filter:blur(8px)}
+.lw{--c:var(--t);position:relative;width:min(1040px,100%);max-height:calc(100vh - 48px);display:grid;grid-template-columns:200px minmax(0,1fr);border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#141419,#0b0b0e);box-shadow:0 40px 120px rgba(0,0,0,.8);animation:lwIn .35s cubic-bezier(.2,.9,.3,1)}
+.lw::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 55%);pointer-events:none;transition:background .4s}
+@keyframes lwIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.lnav{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 14px;border-right:1px solid var(--line);background:rgba(0,0,0,.25)}
+.lnav .lk{font:500 10.5px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:0 10px 10px}
+.lnav button{--tc:var(--t);display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid transparent;background:none;color:var(--mute);font:600 15px Geist,sans-serif;cursor:pointer;text-align:left;transition:background .2s,color .2s}
+.lnav button svg{width:26px;height:26px;color:var(--tc);flex:none}
+.lnav button small{display:block;font:400 11.5px Geist,sans-serif;color:var(--dim);margin-top:2px}
+.lnav button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+.lnav button[aria-selected="true"]{background:color-mix(in srgb,var(--tc) 12%,transparent);border-color:color-mix(in srgb,var(--tc) 35%,transparent);color:var(--ink)}
+.lbody{position:relative;overflow:auto;padding:34px 38px 38px}
+.lx{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.4);color:var(--ink);font-size:20px;cursor:pointer}
+.lhero{display:flex;gap:20px;align-items:center;margin-bottom:26px}
+.lhero>svg{width:74px;height:74px;color:var(--c);flex:none;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 60%,transparent))}
+.lhero .k{font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.lhero h2{margin:6px 0 6px;font:700 clamp(26px,3.4vw,38px)/1.05 Geist,sans-serif;letter-spacing:-.02em}
+.lhero p{margin:0;color:#c9c9d2;font-size:15.5px;line-height:1.55;max-width:560px}
+.lsec{margin-top:26px}.lsec>h3{margin:0 0 12px;font:500 11px "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lcard{padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);display:grid;gap:6px;align-content:start}
+.lcard .h{display:flex;align-items:center;gap:9px;font:600 14.5px Geist,sans-serif}.lcard .h svg{width:20px;height:20px;color:var(--c);flex:none}
+.lcard p{margin:0;font-size:13px;line-height:1.5;color:var(--mute)}
+.lcard .mirr{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute)}.lcard .mirr svg{width:16px;height:16px}
+.lduo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.lbig{padding:20px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%);display:grid;gap:8px;align-content:start}
+.lbig svg{width:38px;height:38px}.lbig h4{margin:0;font:700 22px Geist,sans-serif}.lbig .t{font:500 11px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.lbig p{margin:0;font-size:14px;line-height:1.55;color:#c9c9d2}.lbig code{font:500 12.5px "Geist Mono",monospace;color:var(--ink);background:rgba(255,255,255,.06);padding:3px 7px;border-radius:6px;justify-self:start}
+.larrow{display:grid;place-items:center;align-content:center;gap:4px;color:var(--mute);font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.1em}.larrow svg{width:26px;height:26px;color:var(--c)}
+.lrule{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,#3a0d12,#ff4757 30%,#f2cf3a 55%,#2ee88a 75%,#7ff3ff 90%,#fff);margin:8px 0 56px}
+.lrule span{position:absolute;top:16px;translate:-50% 0;width:64px;font-size:11px;color:var(--mute);text-align:center;line-height:1.2}.lrule span:first-child{translate:0 0;text-align:left}.lrule span:last-child{translate:-100% 0;text-align:right}.lrule span:first-child::before{left:0}.lrule span:last-child::before{left:auto;right:0}.lrule span b{display:block;font:400 17px/1 VT323,monospace;color:var(--ink)}
+.lrule span::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:8px;background:var(--line2)}
+.lflow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 15px Geist,sans-serif}
+.lflow .n{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}.lflow .n svg{width:20px;height:20px}
+.lflow .op{color:var(--dim);font:400 22px VT323,monospace}
+.ltiers{display:flex;flex-wrap:wrap;gap:6px}.ltiers span{--tc:#888;padding:6px 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);color:var(--tc);font:500 12px "Geist Mono",monospace}
+.pill3{cursor:pointer}.pill3 .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:500 12.5px Geist,sans-serif;color:var(--c)}
+@media(max-width:820px){#lore{padding:0}.lw{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);border-radius:0;max-height:100vh;height:100vh}.lnav{flex-direction:row;padding:10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.lnav .lk{display:none}.lnav button{padding:8px 12px}.lnav button small{display:none}.lbody{padding:24px 18px 30px}.lgrid{grid-template-columns:1fr 1fr}.lduo{grid-template-columns:1fr}.larrow{display:flex;justify-content:center;gap:8px}.larrow svg{rotate:90deg}.lhero>svg{width:52px;height:52px}}
+@media(max-width:480px){.lgrid{grid-template-columns:1fr}}
 #gl{position:fixed;inset:0;z-index:45;display:none}
 #gl.on{display:block}
 #gl .sh{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
@@ -371,6 +441,29 @@ svg text{font-family:Geist,sans-serif}
 .fc.b .bb{grid-template-columns:3em minmax(0,1fr) 4.2em}
 .fc.b .bb span{order:3;text-align:left}.fc.b .bb b{order:0;text-align:left}.fc.b .bt{order:1;transform:scaleX(-1)}
 .bctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.arena{position:relative;margin-top:16px;padding:26px 22px 18px;display:grid;grid-template-columns:1fr minmax(0,1.6fr) 1fr;align-items:center;gap:12px;min-height:220px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(197,139,255,.10),transparent 60%),var(--s1)}
+.arena::after{content:"";position:absolute;left:6%;right:6%;bottom:46px;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.arf{--fc:#888;position:relative;display:grid;justify-items:center;gap:10px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .4s,filter .4s;z-index:1}
+.arf .av{width:84px;height:84px;font-size:52px;border-radius:22px;transition:box-shadow .3s}
+.arf .arn{font:600 13px Geist,sans-serif;color:var(--fc);max-width:140px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arhp{width:120px;height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}.arhp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1f7a4a,#2ee88a);transition:width .5s ease}
+.arhp.low i{background:linear-gradient(90deg,#6b1a22,var(--t))}
+.arf.atk.arL{transform:translateX(46px) scale(1.06)}.arf.atk.arR{transform:translateX(-46px) scale(1.06)}
+.arf.hurt{animation:arHurt .45s}.arf.hurt .av{box-shadow:0 0 0 2px #ff4757,0 0 30px -4px #ff4757}
+.arf.dodge.arL{transform:translateX(-26px) translateY(-8px)}.arf.dodge.arR{transform:translateX(26px) translateY(-8px)}
+.arf.pw .av{box-shadow:0 0 0 2px var(--fc),0 0 42px 2px var(--fc)}.arf.heal .av{box-shadow:0 0 0 2px #2ee88a,0 0 34px #2ee88a}
+.arf.win{transform:translateY(-8px) scale(1.08)}.arf.lose{opacity:.35;filter:grayscale(1)}
+@keyframes arHurt{0%,100%{translate:0}20%{translate:-7px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
+.arfx{position:absolute;top:-6px;left:50%;translate:-50% 0;font:400 30px/1 VT323,monospace;pointer-events:none;animation:arUp 1.1s ease-out forwards;text-shadow:0 2px 0 #000;white-space:nowrap}
+.arfx.dmg{color:#ff6b78}.arfx.crit{color:var(--gold);font-size:40px}.arfx.heal{color:#2ee88a}.arfx.miss{color:var(--mute);font-size:22px}
+@keyframes arUp{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-34px)}}
+.armid{text-align:center;display:grid;gap:8px;justify-items:center;z-index:1}
+.armid .tn{font:500 11px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.armid p{margin:0;font-size:15px;line-height:1.45;min-height:3em;max-width:420px}.armid p .cap{display:none}
+.speed{margin-left:auto}
+@media(max-width:700px){.arena{grid-template-columns:1fr 1fr;padding:18px 12px}.armid{grid-column:1/-1;order:-1}.arf .av{width:64px;height:64px;font-size:40px}.arhp{width:90px}.arf.atk.arL{transform:translateX(20px)}.arf.atk.arR{transform:translateX(-20px)}.speed{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.arf,.arhp i{transition:none}.arf.hurt,.arfx{animation:none}}
+
 .bstats{margin-top:16px}
 .bres{padding:16px 18px;display:grid;gap:10px}
 .bwin{font:600 20px Geist,sans-serif;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -503,6 +596,16 @@ svg text{font-family:Geist,sans-serif}
 .tpick select option,.tpick select optgroup{background:#111}
 .wc{display:flex;gap:10px;margin-top:18px;padding:6px 2px 14px;align-items:stretch}.wc.k16{gap:8px}.wc.k32{gap:6px}.wc.k32 .ws{padding:4px 5px;gap:5px;min-height:32px}.wc.k32 .wn small,.wc.k16 .wn small{display:none}.wc.k32 .ws .mini{width:20px;height:20px;font-size:10px}.wc.k32 .wn b{font-size:11px}.wc.k32 .ws .wh{display:none}.wc.k32 .wrt{font-size:9px;letter-spacing:.04em}
 .wcol{display:flex;flex-direction:column;min-width:0;flex:1 1 0}
+.tview{position:relative;margin-top:14px;height:min(78vh,820px);min-height:440px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(197,139,255,.06),transparent 60%),repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.025) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.025) 31px 32px),var(--bg);cursor:grab;touch-action:none;user-select:none}
+.tview.drag{cursor:grabbing}
+.tview #brk{position:absolute;left:0;top:0;transform-origin:0 0;width:var(--bw,1100px);padding:10px 20px}
+.tview #brk .wc{margin-top:0}
+.tzoom{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,10,13,.85);backdrop-filter:blur(6px);z-index:3}
+.tzoom button{min-width:34px;height:32px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 15px Geist,sans-serif;cursor:pointer}.tzoom button:hover{background:rgba(255,255,255,.07)}
+.tzoom span{min-width:46px;text-align:center;font:500 12px "Geist Mono",monospace;color:var(--mute)}
+.thint{font-size:12px;color:var(--dim);padding:0 8px 0 6px;min-width:0!important;text-align:left!important}
+@media(max-width:700px){.thint{display:none}.tview{height:70vh}}
+
 .wcol.c{flex:1.25 1 0}
 .wrt{text-align:center;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;margin-bottom:8px}
 .wcm{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:8px}
@@ -536,11 +639,47 @@ svg text{font-family:Geist,sans-serif}
 .wtro.off svg{color:var(--dim);filter:none}
 .gask{display:grid;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.3)}
 .gask textarea{font:12px "Geist Mono",monospace;resize:vertical}
+@media(max-width:900px){.topin{gap:10px}.nav{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}.gbtn{flex:none}}
+@media(max-width:560px){.bctl{gap:8px}.bctl .btn{flex:1 1 auto;white-space:nowrap;padding-left:14px;padding-right:14px;font-size:14px}.bctl .seg{flex:none}.speed{width:100%;justify-content:center}.speed button{flex:1;justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="iT" viewBox="0 0 32 32"><path d="M4 7h24L16 28Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 15h15" stroke="currentColor" stroke-width="2.2"/></symbol>
+ <symbol id="c-forma" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13l6-6 6 6M6 19l6-6 6 6M12 2v2"/></g></symbol>
+<symbol id="c-feito" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5.5"/><path d="M3.5 15.5c-1.6 2.2 4 1.8 9.3-1.3s8.8-7 7.3-8.7c-.7-.8-2.6-.5-4.9.4"/></g></symbol>
+<symbol id="c-comico" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 2 2.4 3 4 3s3-1 4-3M7.5 10.5 9 9l1.5 1.5M13.5 10.5 15 9l1.5 1.5"/></g></symbol>
+<symbol id="c-cartoon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="18" rx="6.5" ry="2.6"/><path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/></g></symbol>
+<symbol id="c-prota" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></g></symbol>
+<symbol id="c-vilao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4c0 4.5 2 7 4.5 7.5M20 4c0 4.5-2 7-4.5 7.5"/><circle cx="12" cy="14.5" r="5.5"/><path d="M10 14h.01M14 14h.01"/></g></symbol>
+<symbol id="c-amizade" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="15.5" cy="8" r="3"/><path d="M3 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M10 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6"/></g></symbol>
+<symbol id="c-vontade" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.8.3 1.6 1 2.6 2.1 3.1C11 8.6 11.3 5.6 12 3z"/></g></symbol>
+<symbol id="c-publico" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-8M10 20V6M15 20v-9M20 20V9"/></g></symbol>
+<symbol id="c-multi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l8 8M16 8l-8 8"/><circle cx="12" cy="12" r="9"/></g></symbol>
+<symbol id="c-despertar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12.8 8.5 10.8 12h3l-2 3.5"/></g></symbol>
+<symbol id="c-apice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2l1.2-2.2 2 4.2 1.3-2h2.5"/></g></symbol>
+<symbol id="c-revest" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 9.5h6M9 13h6"/></g></symbol>
+<symbol id="c-imune" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+<symbol id="c-molda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 7-7 11-7-11z"/><path d="M5 10h14M9 10l3 11 3-11"/></g></symbol>
+<symbol id="c-fluxo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 10 5 20 5c0 10-6 15-14 15"/><path d="M5 19l8-8"/></g></symbol>
+<symbol id="c-elemento" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/><path d="M12 11c1.2 1.6 2 2.6 2 3.6a2 2 0 0 1-4 0c0-1 .8-2 2-3.6z"/></g></symbol>
+<symbol id="c-projecao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10a6 6 0 0 1 12 0v10l-2-1.5L14 20l-2-1.5L10 20l-2-1.5z"/><path d="M10 10h.01M14 10h.01"/></g></symbol>
+<symbol id="c-distrib" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></g></symbol>
+<symbol id="c-selo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2M12 15v2"/></g></symbol>
+<symbol id="c-pressao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M12 3v10M17 3v8M4 20h16M5 9l2 2 2-2M10 11l2 2 2-2M15 9l2 2 2-2"/></g></symbol>
+<symbol id="c-restricao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 1 0-5.6l2-2a4 4 0 0 1 5.6 5.6l-1 1M14 10a4 4 0 0 1 0 5.6l-2 2a4 4 0 0 1-5.6-5.6l1-1"/></g></symbol>
+<symbol id="c-territorio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 19a7 7 0 0 1 14 0"/><path d="M12 9V5M9 6l3-3 3 3"/></g></symbol>
+<symbol id="c-polaridade" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g></symbol>
+<symbol id="c-respira" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h16M3 16h10a3 3 0 1 1-3 3"/></g></symbol>
+<symbol id="c-dom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9M9 6.5h6M9 17.5h6"/></g></symbol>
+<symbol id="c-sobrecarga" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21.5 10v4M12 9l-2 3h3l-2 3"/></g></symbol>
+<symbol id="c-setimo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v2M5 4l1.2 1.6M19 4l-1.2 1.6"/></g></symbol>
+<symbol id="c-regen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5v7M8.5 12h7"/><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4"/></g></symbol>
+<symbol id="c-troca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 7h14M8 20h8M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></g></symbol>
+<symbol id="c-limitador" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5M6.5 17h.01M17.5 17h.01M12 9v.01"/></g></symbol>
+<symbol id="c-psique" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4zM14.5 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/></g></symbol>
+<symbol id="c-escalada" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a3 3 0 1 1 0-6c3 0 7 6 10 6a3 3 0 1 0 0-6c-3 0-7 6-10 6"/></g></symbol>
+<symbol id="c-leis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M8 21h8M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></g></symbol>
+<symbol id="iT" viewBox="0 0 32 32"><path d="M4 7h24L16 28Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 15h15" stroke="currentColor" stroke-width="2.2"/></symbol>
  <symbol id="iA" viewBox="0 0 32 32"><path d="M4 25h24L16 4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 17h15" stroke="currentColor" stroke-width="2.2"/></symbol>
  <linearGradient id="gPx" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="26" y2="7"><stop offset="0" stop-color="#7ff3ff"/><stop offset=".4" stop-color="#6c8cff"/><stop offset=".7" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient><linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff3ff"/><stop offset=".4" stop-color="#6c8cff"/><stop offset=".7" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient><symbol id="iP" viewBox="0 0 32 32"><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#gP)" stroke-width="2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#gP)" stroke-width="2" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#gP)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></symbol>
  <symbol id="iHy" viewBox="0 0 24 24"><path d="M12 2 22.5 20.5h-21z" fill="none" stroke="#4c7dff" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.9 10.5h2.2M9.6 13h4.8M8.3 15.5h7.4M7 18h10" stroke="#4c7dff" stroke-width="1.3" stroke-linecap="round"/></symbol>
@@ -580,9 +719,9 @@ svg text{font-family:Geist,sans-serif}
     <div class="hfig"><canvas id="heroC" aria-hidden="true"></canvas><svg class="hsig" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="url(#hgM)" stroke-width="4.4" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="url(#hgM)" stroke-width="4.4" stroke-linejoin="round"/><path class="flr" d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="5.2" stroke-linejoin="round"/><path class="fll" d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="5.2" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="url(#hgM)"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg></div>
   </section>
   <section class="three">
-    <article class="card pill3" style="--c:var(--t)" data-info="Tellus" tabindex="0" role="button"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como máquina. Força, velocidade, resistência e reflexos, medidos sem nenhuma energia.</p></article>
-    <article class="card pill3" style="--c:var(--a)" data-info="Aether" tabindex="0" role="button"><svg><use href="#iA"/></svg><h3>Aether</h3><p>A energia, seja ela qual for na obra. Uma moeda única para medir quanto o personagem tem e como a usa.</p></article>
-    <article class="card pill3 pot" style="--c:var(--p)" data-info="Hexis" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Hexis</h3><p>Corpo e energia juntos, somados a Leis e condições. O tamanho real do personagem na arena.</p></article>
+    <article class="card pill3" style="--c:var(--t)" data-lore="t" tabindex="0" role="button"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como receptáculo. Uma máquina de carne, medida sem nenhuma energia.</p><span class="go">Abrir →</span></article>
+    <article class="card pill3" style="--c:var(--a)" data-lore="a" tabindex="0" role="button"><svg><use href="#iA"/></svg><h3>Aether</h3><p>O combustível de magias e poderes. Ki, chakra, haki ou nen, tudo vira uma moeda só.</p><span class="go">Abrir →</span></article>
+    <article class="card pill3 pot" style="--c:var(--p)" data-lore="h" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Hexis</h3><p>Corpo e energia juntos, mais as condições. O tamanho real do personagem na arena.</p><span class="go">Abrir →</span></article>
   </section>
   <section class="how">
     <h2 class="sec">Como funciona</h2>
@@ -624,7 +763,7 @@ svg text{font-family:Geist,sans-serif}
   <div class="bctl"><div class="seg" id="tsize" role="group" aria-label="Tamanho"><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button></div><div class="seg" id="tmode" role="group" aria-label="Modo"><button type="button" data-m="livre">Livre</button><button type="button" data-m="tier">Por tier</button><button type="button" data-m="niv">Nivelador</button></div><select id="ttier" class="gin tsel" aria-label="Tier do campeonato" hidden></select><button type="button" class="btn" id="tdraw">Sortear tudo</button><button type="button" class="btn" id="tfillr">Preencher vagas livres</button><button type="button" class="btn" id="tclear">Limpar</button><button type="button" class="btn pri" id="trun">Começar campeonato</button></div>
   <p class="cap" id="tpart" style="margin-top:12px"></p>
   <div class="tpick" id="tpick" hidden></div>
-  <div id="brk"></div>
+  <div class="tview" id="tview"><div id="brk"></div><div class="tzoom" role="group" aria-label="Zoom da chave"><span class="thint">Arraste para mover</span><button type="button" data-z="-" aria-label="Diminuir">−</button><span id="tzv">100%</span><button type="button" data-z="+" aria-label="Aumentar">+</button><button type="button" data-z="fit">Ver tudo</button></div></div>
 </main>
 
 <main class="wrap page" data-page="ranking">
@@ -652,30 +791,30 @@ svg text{font-family:Geist,sans-serif}
     <span class="bvs">VS</span>
     <div class="card fc b bf" id="bfb"></div>
   </div>
-  <div class="bctl"><button type="button" class="btn pri" id="bgo">Simular luta</button><button type="button" class="btn" id="bskip" disabled>Pular para o fim</button><button type="button" class="btn" id="b100">Simular 100 lutas</button></div>
+  <div class="card arena" id="arena"><div class="arf arL" id="arA"></div><div class="armid"><span class="tn" id="arT">Arena</span><p id="arTx">Aperte “Simular luta”.</p></div><div class="arf arR" id="arB"></div></div>
+  <div class="bctl"><button type="button" class="btn pri" id="bgo">Simular luta</button><button type="button" class="btn" id="bskip" disabled>Pular para o fim</button><button type="button" class="btn" id="b100">Simular 100 lutas</button><div class="seg speed" id="bspd" role="group" aria-label="Velocidade"><button type="button" data-v="1700">Lento</button><button type="button" data-v="1050">Normal</button><button type="button" data-v="550">Rápido</button></div></div>
   <div class="bstats" id="bstats"></div>
   <div class="card blog"><div class="blh"><b>Registro do combate</b><span class="cap" id="bturn"></span></div><ol id="blog"><li class="cap">Aperte “Simular luta” para começar.</li></ol></div>
   <details class="card brules"><summary>Como a simulação calcula</summary>
     <ul>
-      <li><b>Vida</b> = 100 + Durabilidade × 1,5 + Aura + Hyper. <b>Energia</b> = Hypo; cada técnica gasta no máximo o Fôlego por turno.</li>
-      <li><b>Iniciativa</b>: Velocidade e Ímpeto, mais sorte. Quem é mais rápido às vezes age duas vezes.</li>
-      <li><b>Acerto</b>: 60% + (Capacidade + Velocidade − Instinto − Ressonância do alvo) ÷ 4, entre 15% e 95%. <b>Crítico</b>: 5% + Capacidade ÷ 20.</li>
-      <li><b>Dano</b>: golpe físico usa Força e Impacto; técnica usa Domínio e Impacto e cresce com a energia gasta. A defesa (Durabilidade e Aura) reduz até 40%.</li>
-      <li><b>Leis e condições</b> ativam efeitos próprios, como multiplicadores em crise, regeneração, escalada por turno e sobreviver a um golpe fatal uma vez.</li>
-      <li>Após 40 turnos, vence quem tiver mais vida em proporção.</li>
+      <li><b>O Hexis manda.</b> Cada ponto de Hexis a mais vira mais dano e mais acerto. Os atributos dizem onde o lutador é bom, não o tamanho dele.</li>
+      <li><b>Forma</b>: sem se transformar, luta um pouco abaixo do ápice; ao se transformar, chega ao Hexis completo. Forma gasta energia a cada turno.</li>
+      <li><b>Vida</b> vem do Hyper e da defesa (Durabilidade e Aura). <b>Energia</b> vem do Hypo; cada técnica gasta uma parte do Fôlego.</li>
+      <li><b>Leis e condições</b> têm efeitos próprios: crise, regeneração, escalada, protagonista que se recusa a cair. Quem é de fogo não queima.</li>
+      <li>Cada luta tem sorte (dia bom, dia ruim, críticos). Após 40 turnos, vence quem tiver mais vida em proporção.</li>
     </ul>
   </details>
 </main>
 
 <main class="wrap page" data-page="criar">
   <h1 class="pt">Criar personagem</h1>
-  <p class="lead">Dê um nome, responda cinco perguntas do seu jeito e role o destino. Suas respostas puxam o resultado em cerca de 12%; o resto fica com a sorte.</p>
+  <p class="lead">Dê um nome, responda cinco perguntas e role o destino ponta por ponta: primeiro o corpo, depois a energia, por fim a essência. As respostas pesam cerca de 12%.</p>
   <div class="gwrap">
     <form class="card gform" id="gform" autocomplete="off">
       <label class="glab" for="gname">Nome do lutador</label>
       <input id="gname" class="gin" maxlength="28" placeholder="Como ele se chama?">
       <div id="gqs"></div>
-      <div class="grow"><button type="button" class="btn" id="gshuf">Trocar perguntas</button><button type="submit" class="btn pri" id="ggo">Gerar personagem</button></div>
+      <div class="grow"><button type="button" class="btn" id="gshuf">Trocar perguntas</button><button type="submit" class="btn pri" id="ggo">Começar a rolar</button></div>
       <p class="gstat" id="gstat" role="status"></p>
     </form>
     <div class="gres" id="gres"></div>
@@ -715,6 +854,7 @@ svg text{font-family:Geist,sans-serif}
   <div class="gauges" id="gs"></div>
   <p class="note">Valores calibrados por estimativa, sujeitos a revisão por obra. Termos com <span style="color:var(--gold)">*</span> abrem a explicação; o glossário completo abre com a tecla /.</p>
 </main>
+<div id="lore" role="dialog" aria-modal="true" aria-label="O sistema Hexis"><div class="sh" data-lclose></div><div class="lw" id="lw"></div></div>
 <div id="tip" role="tooltip"></div>
 <div id="pop" role="dialog" aria-labelledby="popT"></div>
 <div id="gl" role="dialog" aria-label="Glossário"><div class="sh" data-close></div><div class="dr"><div class="dh"><div class="ph"><svg style="color:var(--gold)"><use href="#iP"/></svg><div><div class="k">Termos do sistema</div><h3>Glossário</h3></div><button class="x" type="button" data-close aria-label="Fechar">×</button></div><input id="q" type="search" placeholder="Buscar termo" autocomplete="off"></div><ul id="gll"></ul></div></div>
@@ -1389,6 +1529,36 @@ function sPot(c){if(HX.has(c))return HX.get(c);const L=conds(c),b=sBase(c);
  const aj=L.find(x=>x.g==="Ajuste do público");if(aj)v=aj.h>0?v+(100-v)*aj.h/100:v*(1+aj.h/100);
  v=r1(v);HX.set(c,v);return v}
 const condPills=c=>conds(c).map(x=>`<span class="pill nar" data-info="${esc(x.g)}" tabindex="0" title="${x.h>0?"+":""}${fmt(r1(x.h))}% no Hexis"><svg><use href="#iN"/></svg>${esc(x.n.replace("Efeito ",""))}</span>`).join("");
+/* ===== condições e leis com ícone próprio ===== */
+const LAWI={"Multiplicador":["multi","Multiplicador"],"Despertar por Crise":["despertar","Despertar"],"Ápice Emocional":["apice","Ápice emocional"],"Revestimento":["revest","Revestimento"],"Natureza Imune":["imune","Imune"],"Moldagem":["molda","Moldagem"],"Fluxo Mundano":["fluxo","Fluxo"],"Elemento":["elemento","Elemento"],"Projeção":["projecao","Projeção"],"Distribuição":["distrib","Distribuição"],"Liberação Selada":["selo","Selo"],"Pressão":["pressao","Pressão"],"Restrição":["restricao","Restrição"],"Território":["territorio","Território"],"Polaridade Reversa":["polaridade","Polaridade"],"Respiração":["respira","Respiração"],"Dom Corporal":["dom","Dom corporal"],"Sobrecarga Vital":["sobrecarga","Sobrecarga"],"Sétimo Sentido":["setimo","7º sentido"],"Regeneração":["regen","Regeneração"],"Troca Equivalente":["troca","Troca"],"Limitador":["limitador","Limitador"],"Psique":["psique","Psique"],"Escalada Sem Teto":["escalada","Escalada"]};
+const COND={
+ "Forma":{ic:"c-forma",c:"#e7c25a",l:"Forma",s:"A transformação mais forte que ele mostra na obra."},
+ "Feitos":{ic:"c-feito",c:"#7ff3ff",l:"Feitos",s:"A maior escala de destruição ou proteção que ele já mostrou."},
+ "Cômico":{ic:"c-comico",c:"#ffd166",l:"Cômico",s:"A obra é comédia: a física se curva à piada."},
+ "Cartoon":{ic:"c-cartoon",c:"#ff9bd2",l:"Cartoon",s:"Corpo de desenho: amassa, estica e volta ao normal."},
+ "Protagonista":{ic:"c-prota",c:"#ff9bd2",l:"Protagonista",s:"A história gira em torno dele. Uma vez por luta, se recusa a cair."},
+ "Vilão":{ic:"c-vilao",c:"#ff6b78",l:"Vilão final",s:"O chefe final da obra. Bate um pouco mais forte."},
+ "Amizade":{ic:"c-amizade",c:"#ff9bd2",l:"Amizade",s:"Perto de cair, lembra dos amigos e se recupera."},
+ "Vontade":{ic:"c-vontade",c:"#ff9f5a",l:"Vontade",s:"Cada golpe recebido aumenta o dano dele, até +50%."},
+ "Público":{ic:"c-publico",c:"#9aa6b8",l:"Público",s:"Ajuste aprovado a partir dos votos do público."},
+ "Leis":{ic:"c-leis",c:"#e7c25a",l:"Leis",s:"Regras próprias do universo dele: Limitador, Ápice emocional, Território…"}};
+const NARK={p:"Protagonista",c:"Cartoon",k:"Cômico",v:"Vilão",a:"Amizade",s:"Vontade"};
+const FEATX={"1":["destruiu (ou salvou) uma cidade inteira","de cidade"],"2":["abalou um continente","continental"],"3":["conseguiu destruir um planeta","planetário"],"4":["afetou estrelas, galáxias ou o próprio cosmo","cósmico"]};
+function condList(c){const L=[];conds(c).forEach(x=>{let k=x.g;if(k==="Forma")k="Forma";else if(/^Feito/.test(x.n))k="Feitos";else if(k==="Ajuste do público")k="Público";else{const e=Object.entries(NAR).find(([,v])=>v.k===x.g);k=e&&NARK[e[0]]||x.g}L.push({k,h:x.h,n:x.n})});return L}
+function tagPills(c){const id=esc(c.id);
+ return `<div class="tags">${c.l.map(l=>{const [ic,lb]=LAWI[l]||["leis",l];return `<button type="button" class="tag" data-tag="law" data-k="${esc(l)}" data-cid="${id}" title="${esc(l)}"><svg><use href="#c-${ic}"/></svg>${esc(lb)}</button>`}).join("")}${condList(c).map(x=>{const o=COND[x.k]||COND.Protagonista;return `<button type="button" class="tag cond ${o.ic}" data-tag="cond" data-k="${esc(x.k)}" data-cid="${id}" title="${esc(x.n)}"><svg><use href="#${o.ic}"/></svg>${esc(o.l)}</button>`}).join("")}</div>`}
+function openTag(el){const c=P[el.dataset.cid];if(!c)return;const k=el.dataset.k,key=el.dataset.cid+"|"+k;if(popKey===key){closePop();return}popKey=key;
+ let col,ic,kick,title,body="";
+ if(el.dataset.tag==="law"){const [i]=LAWI[k]||["leis"];col="var(--gold)";ic="c-"+i;kick="Lei de "+c.n;title=k;body=`<p>${esc(LAWD[k]||"")}</p>`}
+ else{const o=COND[k]||COND.Protagonista,x=condList(c).find(y=>y.k===k);col=o.c;ic=o.ic;kick="Condição de "+c.n;title=o.l;const plus=x&&x.h?`<span class="chip2">${x.h>0?"+":""}${fmt(r1(x.h))}% do que falta até 100</span>`:"";
+  if(k==="Forma"){const f=formOf(c);body=`<div class="big">${esc(f?f.n:"—")}</div><p>${o.s} Ao se transformar, ele luta no Hexis completo.</p>${f?`<span class="chip2">+${f.p}% de poder</span>`:""}`}
+  else if(k==="Feitos"){const lv=(c.x.match(/[1-4]/)||[FEATS[c.id]||"1"])[0],fx=FEATX[lv];body=`<div class="big">Nível ${fx[1]}</div><div class="feat">Dentro do universo de <b>${esc(c.w)}</b>, ${esc(c.n)} ${fx[0]}. Se aquele universo e o nosso seguirem as mesmas leis da física e da matemática, isso significa feitos de <b>nível ${fx[1]}</b>.</div>${plus}`}
+  else body=`<p>${o.s}</p>${plus}`}
+ pop.style.setProperty("--c",col);
+ pop.innerHTML=`<div class="ph"><svg style="color:${col}"><use href="#${ic}"/></svg><div><div class="k">${esc(kick)}</div><h3 id="popT" style="color:${col}">${esc(title)}</h3></div><button class="x" type="button" aria-label="Fechar">×</button></div>${body}`;
+ pop.querySelector(".x").addEventListener("click",closePop);pop.classList.add("on");tip.classList.remove("on");
+ const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let x=Math.min(innerWidth-pw-16,Math.max(16,r.left+r.width/2-pw/2)),y=r.bottom+10;if(y+ph>innerHeight-16)y=Math.max(16,r.top-ph-10);pop.style.left=x+"px";pop.style.top=y+"px"}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-tag]");if(el){e.stopPropagation();e.preventDefault();openTag(el)}},true);
 /* ===== tiers por Hexis ===== */
 const TIERS=[["SS",88,"#ff7ac8"],["S",85,"#c58bff"],["A",81,"#6c8cff"],["B",77,"#7ff3ff"],["C",73,"#7fe0a8"],["D",66,"#f2cf3a"],["E",56,"#ff9f5a"],["F",-1,"#ff4757"]];
 const tierOf=c=>TIERS.find(t=>sPot(c)>=t[1]);
@@ -1451,7 +1621,7 @@ function fighter(id,side,k){
  el.style.setProperty("--fc",c.c);
  el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span><i>${side}</i></div>
  <div><div class="cap">Lado ${side} · ${esc(c.w)}</div><select aria-label="Lutador ${side}">${opts(k)}</select>
- <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div></div>`;
+ <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${tagPills(c)}</div></div>`;
  el.querySelector("select").addEventListener("change",e=>{st.sel[side==="A"?0:1]=e.target.value;render()});
 }
 
@@ -1643,8 +1813,8 @@ const loop=t=>{if(t-last>90){frame(t);last=t}requestAnimationFrame(loop)};
 const pages=["inicio","comparar","personagens","criar","batalha","tecnicas","torneio","ranking","opiniao","perfil"];
 function route(){let p=decodeURIComponent(location.hash.slice(1));if(p.startsWith("perfil/")){profId=p.slice(7);p="perfil"}if(!pages.includes(p))p="inicio";
  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.page===p));
- document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
- closePop();if(p==="comparar")hexPanel();if(p==="perfil")renderProfile();if(p==="ranking")drawRank();scrollTo(0,0)}
+ document.querySelectorAll("#nav a").forEach(a=>{a.classList.toggle("on",a.dataset.p===p);if(a.dataset.p===p&&innerWidth<900)a.scrollIntoView({block:"nearest",inline:"center"})});
+ closePop();if(p==="comparar")hexPanel();if(p==="perfil")renderProfile();if(p==="ranking")drawRank();if(p==="torneio"&&typeof tzStart==="function"&&TZ.size!==tSize)requestAnimationFrame(()=>{TZ.size=tSize;tzStart()});scrollTo(0,0)}
 addEventListener("hashchange",route);
 const go=p=>{if(location.hash==="#"+p)route();else location.hash=p};
 
@@ -1673,7 +1843,7 @@ function listRoster(){const f=norm(rq.value.trim());
  grid.innerHTML=ids.length?TIERS.map(T=>{const g=ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]));return g.length?tierHead(T,g.length)+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
- <div class="pills" style="margin:0">${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div>
+ <div class="pills" style="margin:0">${tagPills(c)}</div>
  <div class="act"><button type="button" data-prof="${id}">Perfil</button><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):""}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
  pickbar()}
 let pickStep=0,pickA=null;
@@ -1786,6 +1956,33 @@ document.getElementById("gshuf").addEventListener("click",shuffleQ);
 const LOCKS=[["corpo","Tellus"],["energia","Aether"],["origem","Raça e obra"],["leis","Leis e efeitos"],["aura","Elemento"],["arsenal","Técnicas"]];
 function emptyRes(){gres.innerHTML=`<div class="gempty"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2" stroke-linejoin="round" opacity=".6"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2" stroke-linejoin="round" opacity=".6"/></g><path d="M100 86 112.12 107H87.88Z" fill="#c58bff"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Seu lutador aparece aqui.</p><span class="cap">Raridades: C, B, A, S e SS. Você tem 10 rolagens extras por personagem e pode travar o que gostou antes de rolar de novo.</span></div>`}
 emptyRes();
+
+/* gacha por etapas: Tellus ponta a ponta, depois Aether, depois a essência */
+const GSTG=[["Tellus","O corpo","var(--t)","iT"],["Aether","A energia","var(--a)","iA"],["Essência","Hyper, Hypo, Refino, Leis","var(--p)","iP"]];
+const GSTEPS=[...T.map((n,i)=>({g:0,k:"t",i,n,ic:"t"+i})),...A.map((n,i)=>({g:1,k:"a",i,n,ic:"a"+i})),{g:2,k:"h",n:"Hyper",ic:"iHy"},{g:2,k:"w",n:"Obra · Refino",ic:"iR",txt:1},{g:2,k:"hypo",n:"Hypo",ic:"iHo"},{g:2,k:"l",n:"Leis",ic:"c-leis",wide:1},{g:2,k:"x",n:"Condições",ic:"iN",wide:1}];
+let gStep=0,gBusy=false,gHold=-1;
+const vcol=v=>v>=90?"#ff7ac8":v>=80?"#c58bff":v>=70?"#7ff3ff":v>=55?"#7fe0a8":v>=40?"#f2cf3a":"#ff6b78";
+function gVal(st){const c=cur;if(st.k==="t")return c.t[st.i];if(st.k==="a")return c.a[st.i];if(st.k==="h")return c.h;if(st.k==="w")return `${c.w} · ${fmt(c.r)}×`;if(st.k==="hypo")return fmt(r1(hypo(c)));return null}
+function gShow(st){const c=cur;if(st.k==="l")return c.l.length?`<div class="tags">${c.l.map(l=>{const [ic,lb]=LAWI[l]||["leis",l];return `<span class="tag" title="${esc(l)}"><svg><use href="#c-${ic}"/></svg>${esc(lb)}</span>`}).join("")}</div>`:"Nenhuma lei";
+ if(st.k==="x"){const L=condList(c).filter(x=>x.k!=="Forma");return L.length?`<div class="tags">${L.map(x=>{const o=COND[x.k]||COND.Protagonista;return `<span class="tag cond ${o.ic}"><svg><use href="#${o.ic}"/></svg>${esc(o.l)}</span>`}).join("")}</div>`:"Nenhuma condição"}
+ return esc(String(gVal(st)))}
+function gRitual(){const st=GSTEPS[Math.min(gStep,GSTEPS.length-1)],g=gHold>=0?gHold:gStep>=GSTEPS.length?2:st.g,S=GSTG[g],list=GSTEPS.filter(x=>x.g===g);
+ const avg=g<2&&list.every(x=>GSTEPS.indexOf(x)<gStep)?fmt(g?sAet({...cur}):sTel(cur)):"";
+ const done=gStep>=GSTEPS.length;
+ gres.innerHTML=`<div class="gr8" style="--sc:${S[2]}"><div class="gh"><div><h3>${esc(cur.n)}</h3><span class="cap">Etapa ${g+1} de 3 · ${S[1]}</span></div><div class="gsteps">${GSTG.map((_,i)=>`<i class="${i<g||done?"done":i===g?"on":""}"></i>`).join("")}</div></div>
+ <div class="gst"><svg><use href="#${S[3]}"/></svg><b>${S[0]}</b><span>${avg}</span></div>
+ <div class="gslots">${list.map(x=>{const k=GSTEPS.indexOf(x),got=k<gStep,v=got?gVal(x):null;return `<div class="gslot${x.wide?" wide":""}${x.txt?" txt":""}${got?" got":""}${k===gStep?" next":""}" data-gs="${k}"${got&&typeof v==="number"?` style="--vc:${vcol(v)}"`:""}><div class="n"><svg><use href="#${x.ic}"/></svg>${x.n}</div><div class="v">${got?gShow(x):"??"}</div></div>`}).join("")}</div>
+ <div class="gbtns">${gHold>=0?`<button type="button" class="btn pri" id="gnext">Seguir para ${GSTG[gHold+1][0]} →</button>`:done?`<button type="button" class="btn pri" id="gfin">Revelar personagem</button>`:`<button type="button" class="btn pri" id="groll">Rolar ${esc(st.n)}</button><button type="button" class="btn" id="gstage">Rolar ${g<2?"o resto do "+S[0]:"o resto"}</button>`}</div></div>`;
+ gres.querySelectorAll(".gslot.got").forEach(el=>{if(+el.dataset.gs!==gStep-1)el.style.animation="none"})}
+function gRollOne(then){if(gBusy||gStep>=GSTEPS.length)return;const st=GSTEPS[gStep],el=gres.querySelector(`[data-gs="${gStep}"]`);
+ const fin=()=>{gStep++;gBusy=false;if(GSTEPS[gStep]&&GSTEPS[gStep].g!==st.g)gHold=st.g;gRitual();then&&then()};
+ if(still||!el){fin();return}
+ gBusy=true;el.classList.add("spin");const v=el.querySelector(".v");let n=0;const iv=setInterval(()=>{n++;v.textContent=typeof gVal(st)==="number"||st.k==="hypo"?String(Math.floor(Math.random()*99)+1):st.k==="w"?rnd(Object.keys(RF)):rnd(st.k==="l"?LAWS:["Protagonista","Cômico","Feitos","Vontade","Cartoon","…"]);if(n>=(then?5:11)){clearInterval(iv);fin()}},55)}
+gres.addEventListener("click",e=>{
+ if(e.target.closest("#groll")){gRollOne();return}
+ if(e.target.closest("#gstage")){const g=GSTEPS[gStep].g;const loop=()=>{if(gHold<0&&gStep<GSTEPS.length&&GSTEPS[gStep].g===g)gRollOne(loop)};loop();return}
+ if(e.target.closest("#gnext")){gHold=-1;gRitual();return}
+ if(e.target.closest("#gfin")){showCard(true)}});
 function showCard(anim){
  const c=cur,p=sPot(c);
  gres.innerHTML=`<article class="gcard r${c.rar}${anim?" rev":""}" style="--fc:${c.c}">
@@ -1793,7 +1990,7 @@ function showCard(anim){
  <div class="gid"><div class="av gav"><span>${esc(c.n[0]||"?")}</span></div><div><h3>${esc(c.n)}</h3><p class="ep">${esc(c.ep)}</p></div></div>
  <div class="gfigs"><div><span class="cap" style="color:var(--t)">Tellus</span><div class="fig gf"><svg id="gT"></svg></div></div><div><span class="cap" style="color:var(--a)">Aether</span><div class="fig gf"><svg id="gA"></svg></div></div></div>
  <div class="nums gnums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span><span>Nível<b>${lvl(c).toLocaleString("pt-BR")}</b></span></div>
- <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div>
+ <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${tagPills(c)}</div>
  <div class="gkit"><span class="cap">Arsenal · afinidade ${esc(c.el)}</span><div class="kchips">${kitOf(c,c.id).map(kchip).join("")}</div></div>
  <div class="gcol"><span class="gsw${c.crare?" rare":""}" style="background:${c.c}"></span><span><b>${c.crare?"✦ ":""}${esc(c.ck||"Cor")}</b><small class="cap">${c.c.toUpperCase()}</small></span><button type="button" class="btn" id="gcolr"${crolls<=0?" disabled":""}>Mudar cor · ${crolls}</button></div>
  <div class="glocks"><span class="cap">Travar antes de rolar:</span>${LOCKS.map(([k,l])=>`<button type="button" class="chip" data-lock="${k}" aria-pressed="${locks.has(k)}">${locks.has(k)?"🔒 ":""}${l}</button>`).join("")}</div>
@@ -1804,7 +2001,7 @@ function showCard(anim){
 gres.addEventListener("click",e=>{
  const lk=e.target.closest("[data-lock]");if(lk){const k=lk.dataset.lock;locks.has(k)?locks.delete(k):locks.add(k);showCard(false);return}
  if(e.target.closest("#gcolr")&&crolls>0){crolls--;const k=rollColor();cur={...cur,c:k.c,ck:k.k,crare:k.rare};if(saved)upsert(cur);showCard(false);return}
- if(e.target.closest("#greroll")&&rolls>0){rolls--;cur=rollChar(cur.n,curW,cur,locks);if(saved){upsert(cur)}showCard(true);return}
+ if(e.target.closest("#greroll")&&rolls>0){rolls--;cur=rollChar(cur.n,curW,cur,locks);if(saved){upsert(cur)}gStep=locks.has("corpo")?(locks.has("energia")?12:6):0;gHold=-1;gBusy=false;gRitual();return}
  if(e.target.closest("#gsave")){upsert(cur);saved=true;showCard(false);showAsk();gstat.textContent="Salvo neste navegador. Ele já aparece em Personagens e no comparador."}
 });
 function upsert(c){const cc=clean(c);const i=CUSTOM.findIndex(x=>x.id===cc.id);if(i>=0)CUSTOM[i]=cc;else CUSTOM.unshift(cc);P[cc.id]=cc;if(!saveChars())gstat.textContent="Não foi possível salvar neste navegador.";refreshCustom()}
@@ -1815,7 +2012,7 @@ document.getElementById("gform").addEventListener("submit",async e=>{
  const btn=document.getElementById("ggo");btn.disabled=true;gstat.textContent="Interpretando suas respostas…";
  gres.innerHTML=`<div class="gempty spin"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="#c58bff"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg><p>Rolando o destino…</p></div>`;
  curW=ans.some(Boolean)?await interpret(name,curQ,ans):{src:"none",t:[0,0,0,0,0,0],a:[0,0,0,0,0,0],h:0,laws:[],el:null,color:null,ep:null,race:null};
- locks.clear();rolls=10;crolls=5;saved=false;cur=rollChar(name,curW,null,locks);showCard(true);btn.disabled=false;
+ locks.clear();rolls=10;crolls=5;saved=false;cur=rollChar(name,curW,null,locks);gStep=0;gBusy=false;gHold=-1;gRitual();btn.disabled=false;
  gstat.textContent=curW.src==="ia"?"Respostas interpretadas por uma IA gratuita (Pollinations). Elas pesam cerca de 12% no resultado.":curW.src==="local"?"A IA gratuita não respondeu; as respostas foram lidas por palavras-chave.":"Sem respostas: resultado pura sorte.";
 });
 /* compartilhar */
@@ -1844,24 +2041,32 @@ if(!Array.isArray(st.bsel)||st.bsel.length!==2)st.bsel=st.sel.slice();
 const bget=i=>P[st.bsel[i]]||P.goku;
 const ri=(a,b)=>a+Math.random()*(b-a);
 const nm=f=>`<b style="color:${f.c.c}">${esc(f.c.n)}</b>`;
+/* Força em luta ancorada no Hexis: os atributos definem o estilo (onde o lutador é bom),
+   o Hexis define o tamanho. Sem forma, luta no Hexis sem a forma; ao se transformar, sobe até o ápice. */
+function potNoForm(c){const L=conds(c).filter(x=>x.h>0&&x.g!=="Forma"&&x.g!=="Ajuste do público"),b=sBase(c);return b+(100-b)*(1-L.reduce((m,x)=>m*(1-x.h/100),1))}
 function mkF(c,side){const [dur,fr,vel,ins,fol,cap]=c.t,[aura,imp,ime,res,flu,dom]=c.a;
- const hp=Math.round(100+dur*1.5+aura+c.h);
- return {c,side,kit:kitOf(c,c.id),L:new Set(c.l),x:c.x,dur,fr,vel,ins,fol,cap,aura,imp,ime,res,flu,dom,hp,mhp:hp,en:Math.round(hypo(c)),men:Math.max(1,Math.round(hypo(c))),teto:Math.max(5,fol),pot:sPot(c),saved:false,awake:false,sev:false,terr:c.l.includes("Território"),
-  tm:1,tp:0,tn:"",tdr:0,will:0,fr:false,guard:0,evade:0,stun:0,weak:0,extra:0,buff:0,dot:[],hits:0,miss:0,crit:0,dmg:0,tech:0,used:{}}}
+ const m=Math.max(1,(mean(c.t)+mean(c.a))/2),n=v=>v/m,bal=(window.HX_BAL||BAL)[c.id]||0,full=sPot(c)+bal,nf=full-.4*Math.max(0,sPot(c)-potNoForm(c)),fm=formOf(c);
+ const hp=Math.round(170+c.h*.6+60*n((dur+aura)/2));
+ const en=Math.round(90+hypo(c)/4);
+ return {c,side,kit:kitOf(c,c.id),L:new Set(c.l),x:c.x,dur,fr,vel,ins,fol,cap,aura,imp,ime,res,flu,dom,m,n,hp,mhp:hp,en,men:en,teto:Math.max(5,fol),pot:full,pw:nf,day:ri(.88,1.12),fire:kitOf(c,c.id).filter(x=>x.tg.includes("fogo")).length>=2,pw0:nf,fmax:fm?fm.p:100,saved:false,awake:false,sev:false,terr:c.l.includes("Território"),
+  tm:1,tp:0,tn:"",tdr:0,will:0,fr2:false,guard:0,evade:0,stun:0,weak:0,extra:0,buff:0,dot:[],hits:0,miss:0,crit:0,dmg:0,tech:0,used:{}}}
+const HXK=window.HXK_T||28;
+/* calibragem do simulador: corrige vícios de arsenal para a luta seguir o Hexis (pontos de Hexis, gerado por round-robin) */
+const BAL={"goku":-2.1,"gohan":1.5,"freeza":3.8,"zoro":1.5,"sanji":-0.5,"naruto":0.5,"sasuke":1.4,"kakashi":3.9,"ichigo":0.4,"aizen":0.7,"gon":6.3,"killua":-0.6,"kurapika":5.1,"yuji":1.5,"sukuna":-0.9,"tanjiro":1.8,"rengoku":0.4,"deku":3.4,"allmight":-1.8,"seiya":2.6,"jotaro":1.1,"dio":-3.8,"edward":2.4,"yusuke":0.6,"kenshiro":0.9,"saitama":-6.1,"saiki":-2.9,"sonic":-1.3,"shadow":-2,"knuckles":2.1,"tails":4.6,"silver":4.6,"simon":-2.7,"kamina":0.3,"shinra":0.5,"benimaru":0.7,"maka":0.5,"kid":1,"denji":-5.2,"makima":-0.6,"power":0.3,"mob":-0.8,"asta":-3.6,"yuno":0.6,"inuyasha":0.4,"sesshomaru":-6.7,"natsu":-3.9,"rimuru":-6.2,"eren":-4.3};
 const BLAW=new Set(["Multiplicador","Despertar por Crise","Regeneração","Natureza Imune","Revestimento","Sétimo Sentido","Escalada Sem Teto","Limitador","Pressão","Ápice Emocional","Sobrecarga Vital","Território","Respiração","Fluxo Mundano"]);
 function simulate(ca,cb,keep){
  const F=[mkF(ca,0),mkF(cb,1)],log=[];
  const snap=()=>F.map(f=>[Math.max(0,f.hp),f.mhp,Math.max(0,f.en),f.men]);
- const say=(t,h,k)=>{if(keep)log.push({t,h,k:k||"",s:snap()})};
+ const say=(t,h,k)=>{if(keep)log.push({t,h,k:k||"",s:snap(),a:h.startsWith(nm(F[0]))?0:h.startsWith(nm(F[1]))?1:-1})};
  const pct=f=>f.hp/f.mhp;
  const tq=x=>`<b class="tq" style="--kc:${KCOL[x.k]}">${esc(x.n)}</b>`;
  const costOf=(a,x)=>Math.round(a.teto*x.c/100*(a.L.has("Multiplicador")&&pct(a)<.5?1.5:1));
  const wpick=list=>{const tot=list.reduce((s,x)=>s+x.p+20,0);let r=Math.random()*tot;for(const x of list){r-=x.p+20;if(r<=0)return x}return list[0]};
  function choose(a,t){
   const can=x=>costOf(a,x)<=a.en,k=a.kit;
-  const tr=k.filter(x=>x.k==="t"&&x.p>a.tp&&can(x)).sort((p,q)=>p.p-q.p);
-  if(tr.length&&(t>=2||pct(a)<.7)&&Math.random()<.5)return tr[0];
-  if(pct(a)<.4){const h=k.filter(x=>x.k==="c"&&can(x));if(h.length&&Math.random()<.5)return rnd(h)}
+  const tr=k.filter(x=>x.k==="t"&&x.p>a.tp&&can(x)).sort((p,q)=>q.p-p.p);
+  if(tr.length&&(t>=2||pct(a)<.7)&&Math.random()<(a.tp?.35:.6))return tr[0];
+  if(pct(a)<.4){const h=k.filter(x=>x.k==="c"&&can(x));if(h.length&&(a.used.heal||0)<2&&Math.random()<.5){a.used.heal=(a.used.heal||0)+1;return rnd(h)}}
   if(!a.guard){const d=k.filter(x=>x.k==="d"&&can(x));if(d.length&&Math.random()<.12)return rnd(d)}
   const u=k.filter(x=>x.k==="u"&&can(x)&&!(x.fx==="buff"&&a.buff)&&!(x.fx==="dodge"&&a.evade));if(u.length&&Math.random()<.18)return rnd(u);
   const at=k.filter(x=>(x.k==="f"||x.k==="k")&&can(x));
@@ -1869,7 +2074,7 @@ function simulate(ca,cb,keep){
   if(a.L.has("Sobrecarga Vital")&&pct(a)>.3&&Math.random()<.4){const big=k.filter(x=>x.k==="k").sort((p,q)=>q.p-p.p)[0];if(big){const burn=Math.round(a.mhp*.1);a.hp-=burn;a.en+=costOf(a,big);say(t,`${nm(a)} queima ${burn} de vida para gerar energia.`,"law");return big}}
   return BASIC;
  }
- const hitChance=(a,d,x)=>{let h=60+((a.cap+(x.k==="k"?a.dom:x.k==="u"?a.res:a.vel))-(d.ins+d.res))/4+x.a+(a.sev?10:0);
+ const hitChance=(a,d,x)=>{let h=66+(a.n((a.cap+(x.k==="k"?a.dom:x.k==="u"?a.res:a.vel))/2)-d.n((d.ins+d.res)/2))*40+(a.pw-d.pw)*1.2+x.a+(a.sev?10:0);
   if(d.L.has("Pressão")&&d.pot>a.pot+5)h-=8;if(d.x.includes("k"))h-=10;h-=d.evade;return clamp(h,10,95)};
  function act(a,d,t){
   if(a.hp<=0||d.hp<=0)return;
@@ -1883,8 +2088,7 @@ function simulate(ca,cb,keep){
   if(a.awake)mult*=1.15;
   if(a.L.has("Ápice Emocional")&&pct(a)<.4)mult*=1.25;
   if(a.L.has("Sétimo Sentido")&&pct(a)<.3&&!a.sev){a.sev=true;a.en+=20;say(t,`${nm(a)} desperta o Sétimo Sentido: +20 de energia.`,"law")}
-  if(a.x.includes("k"))mult*=1.15;
-  if(a.x.includes("v"))mult*=1.1;
+  if(a.x.includes("v"))mult*=1.05;
   mult*=1+a.will;
   a.c.l.forEach(l=>{if(!BLAW.has(l))mult*=1.05});
   if(a.weak>0)mult*=.8;
@@ -1892,7 +2096,7 @@ function simulate(ca,cb,keep){
   a.en-=Math.min(a.en,spend);
   if(x!==BASIC)a.tech++;
   /* ações sem dano */
-  if(x.k==="t"){a.tm=1+x.p/100;a.tp=x.p;a.tn=x.n;a.tdr=Math.max(1,Math.round(spend/5));say(t,`${nm(a)} se transforma: ${tq(x)} <span class="cap">+${x.p}% de poder</span>`,"law");return}
+  if(x.k==="t"){a.tm=1+x.p/400;a.tp=x.p;a.tn=x.n;a.pw=a.pw0+(a.pot-a.pw0)*Math.min(1,x.p/a.fmax);a.tdr=Math.max(1,Math.round(spend/12));say(t,`${nm(a)} se transforma: ${tq(x)} <span class="cap">+${x.p}% de poder</span>`,"law");return}
   if(x.k==="c"){const h=Math.min(a.mhp-a.hp,Math.round(a.mhp*x.p/400));a.hp+=h;say(t,`${nm(a)} usa ${tq(x)} e recupera <b>+${h}</b>.`,"heal");return}
   if(x.k==="d"){a.guard=Math.min(.7,x.p/100);say(t,`${nm(a)} se protege com ${tq(x)} <span class="cap">−${Math.round(a.guard*100)}% no próximo dano</span>`,"law");return}
   if(x.k==="u"&&["dodge","buff","fast"].includes(x.fx)){
@@ -1911,24 +2115,24 @@ function simulate(ca,cb,keep){
    else{a.extra=1;say(t,`${nm(a)} usa ${tq(x)} e ganha uma ação extra.`,"law")}
    return}
   /* dano */
-  let dmg=x.k==="k"?(a.dom+a.imp)/2*(x.p/60)*.6*(1+spend/200):(a.fr+a.imp)/2*(x.p/60)*.55;
-  dmg*=ri(.8,1.2)*mult;
+  let dmg=24*(x.p/60)*(x.k==="k"?a.n((a.dom+a.imp)/2)*(1+spend/250):a.n((a.fr+a.imp)/2))*Math.exp((a.pw-d.pw)/HXK);
+  dmg*=ri(.6,1.4)*mult*a.day;
   if(a.buff){dmg*=1+a.buff;a.buff=0}
   let n=1;if(x.fx==="multi"){n=2+Math.floor(Math.random()*2);dmg*=n*.45}
-  const crit=Math.random()*100<5+a.cap/20;if(crit)dmg*=1.5;
-  let mit=x.fx==="pierce"?0:Math.min(.4,(d.dur+d.aura)/2/250);
+  const crit=Math.random()*100<5+a.cap/20;if(crit)dmg*=1.75;
+  let mit=x.fx==="pierce"?0:clamp(.12+(d.n((d.dur+d.aura)/2)-1)*.5,0,.3);
   if(x.k==="f"&&a.L.has("Revestimento"))mit*=.85;
   dmg*=1-mit;
   if(d.L.has("Revestimento"))dmg*=.9;
   if(x.k==="f"&&d.L.has("Natureza Imune"))dmg*=.8;
   if(d.guard){dmg*=1-d.guard;d.guard=0}
   let note="";
-  if(d.x.includes("c")&&Math.random()<.15){dmg/=2;note+=` ${nm(d)} amassa feito desenho e sofre metade.`}
+  if(d.x.includes("c")&&Math.random()<.08){dmg/=2;note+=` ${nm(d)} amassa feito desenho e sofre metade.`}
   dmg=Math.max(1,Math.round(dmg));
   d.hp-=dmg;a.hits++;a.dmg+=dmg;if(crit)a.crit++;
   if(d.x.includes("s")&&d.hp>0&&d.will<.5){d.will=Math.min(.5,d.will+.05);if(d.will===.25||d.will===.5)note+=` A vontade de ${nm(d)} cresce (+${Math.round(d.will*100)}%).`}
   if(x.fx==="drain"){const h=Math.min(a.mhp-a.hp,Math.round(dmg*.35));if(h>0){a.hp+=h;note+=` Rouba <b>+${h}</b>.`}}
-  if((x.fx==="burn"||x.fx==="poison")&&d.hp>0){d.dot.push({v:Math.max(1,Math.round(dmg*.2)),n:2,k:x.fx==="burn"?"queima":"veneno"});note+=x.fx==="burn"?" O alvo pega fogo.":" O alvo é envenenado."}
+  if((x.fx==="burn"||x.fx==="poison")&&d.hp>0){if(x.fx==="burn"&&d.fire){if(!d.used.fireN){d.used.fireN=1;note+=` ${nm(d)} também é de fogo e não queima.`}}else{d.dot.push({v:Math.max(1,Math.round(dmg*.12)),n:2,k:x.fx==="burn"?"queima":"veneno"});note+=x.fx==="burn"?" O alvo pega fogo.":" O alvo é envenenado."}}
   if(x.fx==="stun"&&d.hp>0&&Math.random()<.35){d.stun=1;note+=` ${nm(d)} fica atordoado.`}
   if(x.fx==="freeze"&&d.hp>0&&Math.random()<.3){d.stun=1;note+=` ${nm(d)} congela.`}
   if(x.fx==="weaken")d.weak=2;
@@ -1949,8 +2153,8 @@ function simulate(ca,cb,keep){
    f.dot=f.dot.filter(o=>{f.hp-=o.v;say(t,`${nm(f)} sofre <b>−${o.v}</b> de ${o.k}.`,"miss");return --o.n>0});
    if(f.weak>0)f.weak--;
    let g=f.flu/12;if(f.L.has("Respiração"))g+=8;if(f.L.has("Fluxo Mundano"))g+=f.flu/10;f.en=Math.min(f.men+20,Math.round(f.en+g-f.tdr));
-   if(f.tdr&&f.en<=0){f.en=0;say(t,`${nm(f)} esgota a energia e perde a forma ${esc(f.tn)}.`,"law");f.tm=1;f.tp=0;f.tdr=0}
-   if(f.x.includes("a")&&!f.fr&&f.hp>0&&f.hp/f.mhp<.2){f.fr=true;const h=Math.round(f.mhp*.15);f.hp+=h;say(t,`${nm(f)} lembra dos amigos e recupera <b>+${h}</b> (Poder da Amizade).`,"heal")}
+   if(f.tdr&&f.en<=0){f.en=0;say(t,`${nm(f)} esgota a energia e perde a forma ${esc(f.tn)}.`,"law");f.tm=1;f.tp=0;f.tdr=0;f.pw=f.pw0}
+   if(f.x.includes("a")&&!f.fr2&&f.hp>0&&f.hp/f.mhp<.2){f.fr2=true;const h=Math.round(f.mhp*.1);f.hp+=h;say(t,`${nm(f)} lembra dos amigos e recupera <b>+${h}</b> (Poder da Amizade).`,"heal")}
    if(f.L.has("Regeneração")&&f.hp>0&&f.hp<f.mhp){const h=Math.min(f.mhp-f.hp,Math.round(f.mhp*.04));if(h>0){f.hp+=h;say(t,`${nm(f)} regenera <b>+${h}</b>.`,"heal")}}});
   if(F.some(f=>f.hp<=0))break;
  }
@@ -1974,19 +2178,43 @@ function bCard(el,i){const c=bget(i),side=i?"B":"A",f=mkF(c,i);
 function bBars(s){[bfa,bfb].forEach((el,i)=>{const [hp,mhp,en,men]=s[i],h=el.querySelector(".hp"),n=el.querySelector(".en");
  h.querySelector(".bfil").style.width=Math.max(0,hp/mhp*100)+"%";h.querySelector("b").textContent=Math.max(0,hp);h.classList.toggle("low",hp/mhp<.25);
  n.querySelector(".bfil").style.width=Math.min(100,en/men*100)+"%";n.querySelector("b").textContent=en})}
-function bRender(){if(bTimer)return;bCard(bfa,0);bCard(bfb,1)}
+const arA=document.getElementById("arA"),arB=document.getElementById("arB"),arT=document.getElementById("arT"),arTx=document.getElementById("arTx");
+let bSpd=+(localStorage.getItem("hxSpd")||1050),arPrev=null;
+function arDraw(){[arA,arB].forEach((el,i)=>{const c=bget(i);el.style.setProperty("--fc",c.c);el.className="arf "+(i?"arR":"arL");
+ el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span></div><div class="arn">${esc(c.n)}</div><div class="arhp"><i></i></div>`});arPrev=null;arT.textContent="Arena";arTx.textContent="Aperte “Simular luta”."}
+function arFx(el,txt,cls){const s=document.createElement("span");s.className="arfx "+cls;s.textContent=txt;el.appendChild(s);setTimeout(()=>s.remove(),1200)}
+function arStep(e,instant){const E=[arA,arB];
+ E.forEach((el,i)=>{const [hp,mhp]=e.s[i],b=el.querySelector(".arhp");if(!b)return;b.querySelector("i").style.width=Math.max(0,hp/mhp*100)+"%";b.classList.toggle("low",hp/mhp<.25);el.classList.remove("atk","hurt","dodge","pw","heal")});
+ arT.textContent=e.t?`Turno ${e.t}`:"Início";arTx.innerHTML=e.h;
+ if(instant){arPrev=e;return}
+ const a=e.a,d=a<0?-1:1-a,prev=arPrev?arPrev.s:e.s;arPrev=e;
+ const delta=i=>e.s[i][0]-prev[i][0];
+ void arA.offsetWidth;
+ if(["hit","tech","crit"].includes(e.k)&&a>=0){E[a].classList.add("atk");setTimeout(()=>{E[d].classList.add("hurt");const v=delta(d);if(v<0)arFx(E[d],(e.k==="crit"?"CRÍTICO ":"")+v,e.k==="crit"?"crit":"dmg")},160);setTimeout(()=>E[a].classList.remove("atk"),Math.min(520,bSpd*.5))}
+ else if(e.k==="miss"&&a>=0&&/esquiva/.test(e.h)){E[a].classList.add("atk");E[d].classList.add("dodge");arFx(E[d],"esquiva","miss");setTimeout(()=>{E[a].classList.remove("atk");E[d].classList.remove("dodge")},Math.min(520,bSpd*.5))}
+ else if(e.k==="miss"&&a>=0){const v=delta(a);if(v<0)arFx(E[a],String(v),"dmg");E[a].classList.add("hurt")}
+ else if(e.k==="heal"&&a>=0){E[a].classList.add("heal");const v=delta(a);if(v>0)arFx(E[a],"+"+v,"heal")}
+ else if(e.k==="law"&&a>=0){E[a].classList.add("pw")}
+ else if(e.k==="end"){const r=bRun;if(r&&r.win>=0){E[r.win].classList.add("win");E[1-r.win].classList.add("lose")}}
+}
+function bRender(){if(bTimer)return;bCard(bfa,0);bCard(bfb,1);arDraw()}
+const bspd=document.getElementById("bspd");const spdSync=()=>bspd.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===bSpd));spdSync();
+bspd.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bSpd=+b.dataset.v;try{localStorage.setItem("hxSpd",bSpd)}catch(x){}spdSync();if(bTimer)bPlay()});
 function bStop(){clearInterval(bTimer);bTimer=null;bskip.disabled=true;bgo.disabled=false;b100.disabled=false}
 const bLi=e=>`<li class="${e.k}">${e.t?`<span class="tn">T${e.t}</span>`:`<span class="tn">—</span>`}<span>${e.h}</span></li>`;
 function bSummary(r){const row=f=>`<div class="bs" style="--fc:${f.c.c}"><b style="color:${f.c.c}">${esc(f.c.n)}</b><span>Acertos <b>${f.hits}</b></span><span>Erros <b>${f.miss}</b></span><span>Críticos <b>${f.crit}</b></span><span>Técnicas <b>${f.tech}</b></span><span>Dano total <b>${f.dmg}</b></span></div>`;
  const w=r.win<0?"Empate":`${esc(r.F[r.win].c.n)} vence`;
  bstats.innerHTML=`<div class="card bres"><div class="bwin"${r.win>=0?` style="color:${r.F[r.win].c.c}"`:""}>${w}<span class="cap">${r.ko?"por nocaute":"por pontos"} · ${r.turns} turnos</span></div>${row(r.F[0])}${row(r.F[1])}</div>`}
-function bFinish(){const r=bRun;blog.innerHTML=r.log.map(bLi).join("");bBars(r.log[r.log.length-1].s);bturn.textContent=`${r.turns} turnos`;bSummary(r);bStop();blog.scrollTop=blog.scrollHeight}
-bgo.addEventListener("click",()=>{bStop();bRender();bRun=simulate(bget(0),bget(1),true);logFight(bget(0).id,bget(1).id,bRun.win<0?"d":bRun.win?"l":"w","Batalha");blog.innerHTML="";bstats.innerHTML="";let k=0;
+function bFinish(){const r=bRun;blog.innerHTML=r.log.map(bLi).join("");arStep(r.log[r.log.length-1],true);arStep(r.log[r.log.length-1]);bBars(r.log[r.log.length-1].s);bturn.textContent=`${r.turns} turnos`;bSummary(r);bStop();blog.scrollTop=blog.scrollHeight}
+let bK=0;
+function bTick(){const e=bRun.log[bK++];if(!e){bFinish();return}
+ blog.insertAdjacentHTML("beforeend",bLi(e));bBars(e.s);arStep(e);bturn.textContent=e.t?`Turno ${e.t}`:"";blog.scrollTop=blog.scrollHeight;
+ if(bK>=bRun.log.length)bFinish()}
+function bPlay(){clearInterval(bTimer);bTimer=setInterval(bTick,bSpd)}
+bgo.addEventListener("click",()=>{bStop();bRender();bRun=simulate(bget(0),bget(1),true);logFight(bget(0).id,bget(1).id,bRun.win<0?"d":bRun.win?"l":"w","Batalha");blog.innerHTML="";bstats.innerHTML="";bK=0;
  bgo.disabled=true;b100.disabled=true;bskip.disabled=false;
  if(still){bFinish();return}
- bTimer=setInterval(()=>{const e=bRun.log[k++];if(!e){bFinish();return}
-  blog.insertAdjacentHTML("beforeend",bLi(e));bBars(e.s);bturn.textContent=e.t?`Turno ${e.t}`:"";blog.scrollTop=blog.scrollHeight;
-  if(k>=bRun.log.length)bFinish()},520)});
+ bTick();bPlay();document.getElementById("arena").scrollIntoView({behavior:"smooth",block:"nearest"})});
 bskip.addEventListener("click",()=>{if(bRun)bFinish()});
 b100.addEventListener("click",()=>{bStop();bRender();const ca=bget(0),cb=bget(1),w=[0,0,0];let tt=0,ko=0;
  for(let i=0;i<100;i++){const r=simulate(ca,cb,false);w[r.win<0?2:r.win]++;tt+=r.turns;if(r.ko)ko++}
@@ -2047,7 +2275,7 @@ function renderProfile(){const c=P[profId]||P.goku,id=c.id,h=HIST[id],kit=kitOf(
  const rk=RANK?RANK.rows.findIndex(r=>r.id===id):-1;
  prof.innerHTML=`<div class="card pfh" style="--fc:${c.c}"><div class="av pfav"><span>${esc(c.n[0]||"?")}</span></div>
  <div class="pfi"><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div><h1 class="pt" style="margin:2px 0 0">${esc(c.n)}</h1>${c.ep?`<p class="ep">${esc(c.ep)}</p>`:""}
- <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${c.l.map(l=>`<span class="pill law" data-info="${esc(l)}" tabindex="0">${esc(l)}</span>`).join("")}${condPills(c)}</div></div>
+ <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${tagPills(c)}</div></div>
  <div class="pfact"><button type="button" class="btn" data-pcmp="${id}">Comparar</button><button type="button" class="btn pri" data-pbat="${id}">Batalhar</button></div></div>
  <div class="pfn"><div class="card" data-info="Tellus"><span style="color:var(--t)">Tellus</span><b>${fmt(sTel(c))}</b></div><div class="card" data-info="Aether"><span style="color:var(--a)">Aether</span><b>${fmt(sAet(c))}</b></div><div class="card" data-info="Hexis"><span class="pg">Hexis</span><b class="pg">${fmt(sPot(c))}</b></div><div class="card" data-info="Nível de poder"><span>Nível de poder</span><b>${lvl(c).toLocaleString("pt-BR")}</b></div><div class="card"><span>Ranking</span><b>${rk>=0?rk+1+"º":"-"}</b></div></div>
  <div class="figs two pff"><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--t)"><use href="#iT"/></svg><span style="color:var(--t)">Tellus</span></div><div class="fig"><svg id="pfT"></svg></div></div><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--a)"><use href="#iA"/></svg><span style="color:var(--a)">Aether</span></div><div class="fig"><svg id="pfA"></svg></div></div></div>
@@ -2098,7 +2326,7 @@ function tDraw(){tLV=lvMap();document.querySelectorAll("#tmode button").forEach(
  const champ=fd?tRes.rounds[R][0]:null;
  const center=`<div class="wcol c"><div class="cap wrt">Final</div><div class="wcm"><div class="wfinal">${champ?`<div class="wtro" style="--fc:${P[champ].c}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v6a7 7 0 0 1-14 0zM9 8H5a4 4 0 0 0 4 5M23 8h4a4 4 0 0 1-4 5M16 18v5M11 27h10l-1-4h-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="cap">Campeão</span><b>${esc(P[champ].n)}</b><button type="button" class="btn" data-prof="${champ}">Ver perfil</button></div>`:`<div class="wtro off"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v6a7 7 0 0 1-14 0zM9 8H5a4 4 0 0 0 4 5M23 8h4a4 4 0 0 1-4 5M16 18v5M11 27h10l-1-4h-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>`}
   <div class="wpair fin${fd?" done":""}">${[0,1].map(s=>wslot(R===1?tSlots[s]:occ(fin,s),fin,s,{sel:R===1&&tSel===s,lock:R>1||!!tRes,score:fd?fres.w[s]:null,st:fd?(fres.win===s?"win":"lose"):""})).join("")}</div></div></div></div>`;
- brk.innerHTML=`<div class="wc${tSize>8?" k"+tSize:""}">${L}${center}${Rr}</div>`;
+ brk.style.setProperty("--bw",({8:1100,16:1500,32:2050})[tSize]+"px");brk.innerHTML=`<div class="wc">${L}${center}${Rr}</div>`;if(TZ.size!==tSize&&tview.clientWidth){TZ.size=tSize;tzStart()}
  /* escolha da vaga */
  if(tSel>=0&&!tRes){tpick.hidden=false;tpick.innerHTML=`<span class="cap">Vaga ${tSel+1}:</span><select id="tpsel" class="gin" aria-label="Lutador da vaga">${tSlots[tSel]?"":`<option value="">Escolha um lutador</option>`}${opts(tSlots[tSel])}</select><button type="button" class="btn" id="tpclr">Esvaziar vaga</button><span class="cap">Clique em outra vaga para trocar as duas de lugar.</span>`}
  else{tpick.hidden=true;tpick.innerHTML=""}
@@ -2106,6 +2334,24 @@ function tDraw(){tLV=lvMap();document.querySelectorAll("#tmode button").forEach(
  document.getElementById("trun").textContent=tRes?"Novo campeonato":"Começar campeonato";
  tpart.textContent=tRes?"":(full?"Chave completa. Troque vagas de lugar ou comece o campeonato.":`${tSlots.filter(Boolean).length} de ${tSize} vagas preenchidas.`)+(tMode==="niv"?" Nivelador ligado: quem está abaixo da mediana do campeonato é fortalecido até ela.":tMode==="tier"?` Sorteio só com lutadores do tier ${tTier}; se faltar gente, entram os mais próximos.`:"");
 }
+
+/* chave arrastável com zoom */
+const tview=document.getElementById("tview"),tzv=document.getElementById("tzv");
+const TZ={s:1,x:0,y:0,size:0};
+function tzApply(){brk.style.transform=`translate(${TZ.x}px,${TZ.y}px) scale(${TZ.s})`;tzv.textContent=Math.round(TZ.s*100)+"%"}
+function tzFit(){const W=tview.clientWidth,H=tview.clientHeight,bw=brk.offsetWidth,bh=brk.offsetHeight;if(!W||!bw)return;TZ.s=Math.min(1.4,Math.max(.25,Math.min(W/bw,H/bh)*.96));TZ.x=(W-bw*TZ.s)/2;TZ.y=(H-bh*TZ.s)/2;tzApply()}
+function tzStart(){const W=tview.clientWidth,H=tview.clientHeight,bw=brk.offsetWidth,bh=brk.offsetHeight;if(!W||!bw)return;const fit=Math.min(W/bw,H/bh)*.96;if(fit>=.85){tzFit();return}TZ.s=Math.max(fit,Math.min(1.1,(H-20)/bh));TZ.y=Math.max(10,(H-bh*TZ.s)/2);TZ.x=bw*TZ.s<W?(W-bw*TZ.s)/2:12;tzApply()}
+function tzZoom(f,cx,cy){const r=tview.getBoundingClientRect();cx=cx==null?r.width/2:cx-r.left;cy=cy==null?r.height/2:cy-r.top;const ns=Math.min(2.2,Math.max(.25,TZ.s*f));TZ.x=cx-(cx-TZ.x)*ns/TZ.s;TZ.y=cy-(cy-TZ.y)*ns/TZ.s;TZ.s=ns;tzApply()}
+tview.querySelector(".tzoom").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();const z=b.dataset.z;if(z==="fit")tzFit();else tzZoom(z==="+"?1.2:1/1.2)});
+tview.addEventListener("wheel",e=>{e.preventDefault();tzZoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX,e.clientY)},{passive:false});
+const ptrs=new Map();let tzMoved=0,pinch=0;
+tview.addEventListener("pointerdown",e=>{if(e.target.closest(".tzoom"))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});tzMoved=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+ if(ptrs.size===2){p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){tzZoom(d/pinch,(a.x+b.x)/2,(a.y+b.y)/2)}pinch=d;tzMoved=99;return}
+ tzMoved+=Math.abs(dx)+Math.abs(dy);if(tzMoved>6){tview.classList.add("drag");TZ.x+=dx;TZ.y+=dy;tzApply()}p.x=e.clientX;p.y=e.clientY});
+const tzEnd=e=>{ptrs.delete(e.pointerId);if(!ptrs.size){tview.classList.remove("drag");pinch=0}};
+addEventListener("pointerup",tzEnd);addEventListener("pointercancel",tzEnd);
+tview.addEventListener("click",e=>{if(tzMoved>6){e.stopPropagation();e.preventDefault();tzMoved=0}},true);
 brk.addEventListener("click",e=>{const b=e.target.closest(".ws");if(!b||tRes||b.disabled)return;const i=+b.dataset.i;
  if(tSel<0)tSel=i;else if(tSel===i)tSel=-1;else{[tSlots[tSel],tSlots[i]]=[tSlots[i],tSlots[tSel]];tSel=-1}tDraw()});
 tpick.addEventListener("change",e=>{if(e.target.id==="tpsel"&&e.target.value){tSlots[tSel]=e.target.value;tSel=-1;tDraw()}});
@@ -2162,7 +2408,7 @@ const MYS=(()=>{try{return JSON.parse(localStorage.getItem("hxSugs")||"[]")}catc
 /* sugestão de ajuste: direção dos votos × confiança (cheia com 30 votos) × 15% */
 const pubSug=id=>{const v=VOTES[id];if(!v)return null;const t=v.mais+v.ok+v.menos;if(t<5)return null;return Math.round((v.mais-v.menos)/t*Math.min(1,t/30)*15)};
 const votable=id=>DBOK&&/^(db_\d+|[a-z0-9]+)$/.test(id)&&P[id]&&!P[id].mine;
-const VL={"1":["up","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 11V4.5a1.5 1.5 0 0 1 3 0V11\"/><path d=\"M8 11h8a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-3a2 2 0 0 1 2-2Z\"/><path d=\"M10 14.5h4\"/></svg>","Deveria ser mais forte"],"0":["ok","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/></svg>","Está equilibrado"],"-1":["dn","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"transform:rotate(180deg)\"><path d=\"M10.5 11V4.5a1.5 1.5 0 0 1 3 0V11\"/><path d=\"M8 11h8a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-3a2 2 0 0 1 2-2Z\"/><path d=\"M10 14.5h4\"/></svg>","Deveria ser mais fraco"]};
+const VL={"1":["up","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 9.5V4a2 2 0 0 0-4 0v10\"/><path d=\"M14 10V9a2 2 0 0 0-4 0v1\"/><path d=\"M18 11v-1a2 2 0 0 0-4 0\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>","Deveria ser mais forte"],"0":["ok","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/></svg>","Está equilibrado"],"-1":["dn","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"transform:rotate(180deg)\"><path d=\"M10 9.5V4a2 2 0 0 0-4 0v10\"/><path d=\"M14 10V9a2 2 0 0 0-4 0v1\"/><path d=\"M18 11v-1a2 2 0 0 0-4 0\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>","Deveria ser mais fraco"]};
 function voteBox(id){if(!votable(id))return "";const v=VOTES[id]||{mais:0,ok:0,menos:0},tot=v.mais+v.ok+v.menos,mine=MYV[id];
  const pc=n=>tot?Math.round(n/tot*100):0;
  return `<div class="vbox" data-vid="${esc(id)}"><div class="vbs">${["1","0","-1"].map(k=>{const [cl,ic,lb]=VL[k],n=k==="1"?v.mais:k==="0"?v.ok:v.menos;return `<button type="button" class="vb ${cl}${mine===+k?" mine":""}" data-v="${k}"${mine!=null||!VOK?" disabled":""}><span class="vi" aria-hidden="true">${ic}</span><b>${lb}</b><em>${n}</em></button>`}).join("")}</div>
@@ -2210,6 +2456,37 @@ function opLists(){const os=document.getElementById("osug"),ov=document.getEleme
 opRender();vLoad();sLoad();
 render();route();refreshCustom();bRender();listTech();pixelize();
 if(still){frame(0);heroFrame(0)}else{requestAnimationFrame(loop);requestAnimationFrame(loop2)}
+
+
+/* ===== tela do sistema ===== */
+const lore=document.getElementById("lore"),lw=document.getElementById("lw");let loreK="t";
+const RULE=[[0,"morto"],[30,"adulto comum"],[50,"atleta"],[70,"elite"],[80,"limite humano"],[90,"sobre-humano"],[100,"perfeição"]];
+const SHORT_T=["Quanto a carne aguenta antes de ceder.","Potência muscular bruta.","Agilidade, aceleração e deslocamento.","Os cinco sentidos e a resposta a eles.","Economia do corpo. Define quanto ele entrega por turno.","Reação, aprendizado e maestria."];
+const SHORT_A=["Envolve e endurece o corpo.","Dá peso e destruição ao golpe.","Impulso que acelera o corpo.","Sente presença, intenção e fluxos.","Puxa energia do ambiente.","Molda a energia em técnicas."];
+const LORE={
+ t:()=>`<div class="lhero"><svg><use href="#iT"/></svg><div><div class="k">Terra · o corpo</div><h2>O corpo é o receptáculo.</h2><p>Antes de qualquer poder existe a carne. O Tellus vê o corpo como uma máquina que carrega a pessoa, e avalia só essa máquina, sem nenhuma energia.</p></div></div>
+ <div class="lsec"><h3>Aptidões corporais</h3><div class="lgrid">${T.map((n,i)=>`<div class="lcard"><div class="h"><svg><use href="#t${i}"/></svg>${n}</div><p>${SHORT_T[i]}</p></div>`).join("")}</div></div>
+ <div class="lsec"><h3>A régua humana</h3><p class="cap" style="margin:0 0 10px">Todo corpo, de qualquer raça ou obra, é medido como se fosse uma aptidão humana.</p><div class="lrule">${RULE.map(([v,l])=>`<span style="left:${v}%"><b>${v}</b>${l}</span>`).join("")}</div></div>`,
+ a:()=>`<div class="lhero"><svg><use href="#iA"/></svg><div><div class="k">Céu · a energia</div><h2>O combustível do poder.</h2><p>Ki, chakra, haki, nen, reiatsu, cosmo. Toda energia vira uma moeda só, o Aether, que alimenta magias, técnicas e poderes.</p></div></div>
+ <div class="lsec"><h3>Dividido em dois</h3><div class="lduo">
+  <div class="lbig"><svg><use href="#iHy"/></svg><span class="t">Hyper</span><h4>A essência da vida</h4><p>A energia especial e vital da pessoa: saúde, vontade, vigor. É ela que mantém o corpo de pé.</p><code>Hyper 0 = morte</code></div>
+  <div class="larrow"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Refino</div>
+  <div class="lbig"><svg><use href="#iHo"/></svg><span class="t">Hypo</span><h4>A energia que vira poder</h4><p>A parte refinada, usada para materializar poderes e ataques. Cada obra refina de um jeito.</p><code>Hypo = Hyper × Refino</code></div>
+ </div></div>
+ <div class="lsec"><h3>Cada ponta do corpo tem uma gêmea</h3><div class="lgrid">${A.map((n,i)=>`<div class="lcard"><div class="h"><svg><use href="#a${i}"/></svg>${n}</div><p>${SHORT_A[i]}</p><div class="mirr"><svg style="color:var(--t)"><use href="#t${i}"/></svg>amplifica ${T[i]}</div></div>`).join("")}</div></div>`,
+ h:()=>`<div class="lhero"><svg><use href="#iP"/></svg><div><div class="k">Hexis · o todo</div><h2>O personagem inteiro.</h2><p>Corpo e energia na mesma régua, mais as condições que a obra dá a ele. Um número só para todos.</p></div></div>
+ <div class="lsec"><h3>A conta</h3><div class="lflow"><span class="n"><svg style="color:var(--t)"><use href="#iT"/></svg>Tellus</span><span class="op">+</span><span class="n"><svg style="color:var(--a)"><use href="#iA"/></svg>Aether</span><span class="op">÷2 +</span><span class="n"><svg style="color:var(--gold)"><use href="#iN"/></svg>Condições</span><span class="op">=</span><span class="n"><svg style="color:var(--p)"><use href="#iP"/></svg>Hexis</span></div></div>
+ <div class="lsec"><h3>Condições</h3><div class="lgrid">${["Forma","Feitos","Cômico","Protagonista","Vontade","Leis"].map(k=>{const o=COND[k];return `<div class="lcard" style="--c:${o.c}"><div class="h"><svg><use href="#${o.ic}"/></svg>${k}</div><p>${o.s}</p></div>`}).join("")}</div></div>
+ <div class="lsec"><h3>Tiers</h3><div class="ltiers">${TIERS.map(t=>`<span style="--tc:${t[2]}">${t[0]} · ${tierRange(t)}</span>`).join("")}</div></div>`};
+function openLore(k){loreK=k||"t";const c={t:"var(--t)",a:"var(--a)",h:"var(--p)"}[loreK];lw.style.setProperty("--c",c);
+ lw.innerHTML=`<nav class="lnav" role="tablist"><div class="lk">O sistema</div>${[["t","Tellus","O corpo","iT","var(--t)"],["a","Aether","A energia","iA","var(--a)"],["h","Hexis","O todo","iP","var(--p)"]].map(([k,n,sub,ic,cc])=>`<button type="button" role="tab" data-lk="${k}" aria-selected="${k===loreK}" style="--tc:${cc}"><svg><use href="#${ic}"/></svg><span>${n}<small>${sub}</small></span></button>`).join("")}</nav>
+ <div class="lbody"><button class="lx" type="button" data-lclose aria-label="Fechar">×</button>${LORE[loreK]()}</div>`;
+ lore.classList.add("on");document.body.style.overflow="hidden";closePop()}
+function closeLore(){lore.classList.remove("on");document.body.style.overflow=""}
+lore.addEventListener("click",e=>{if(e.target.closest("[data-lclose]")){closeLore();return}const b=e.target.closest("[data-lk]");if(b)openLore(b.dataset.lk)});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-lore]");if(el)openLore(el.dataset.lore)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lore.classList.contains("on"))closeLore();const el=e.target.closest&&e.target.closest("[data-lore]");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLore(el.dataset.lore)}});
+window.HX_DEBUG={P,simulate,sPot,sBase,conds,mkF};
 }
 </script>
 </body>
