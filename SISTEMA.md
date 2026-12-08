@@ -90,18 +90,32 @@ Cada personagem tem **no máximo 2 Leis**; muitos funcionam bem com 1.
 
 **Lei do Ferro** *(a definir em números)*: energia só é contida por energia; a Capacidade/maestria decide quem "arranha sem ser arranhado".
 
-## 6. Condições narrativas
+## 6. Condições
 
-| Condição | Bônus no Nível de poder |
+Cada condição soma uma fatia do que falta até 100 no Hexis: Hexis = base + (100 − base) × (1 − Π(1 − h/100)).
+
+| Condição | h |
 |---|---|
-| Efeito Protagonista | +3 |
-| Efeito Cartoon | +4 |
-| Efeito Cômico (Saitama, Saiki) | +12 |
-| Vilão Final (Makima) | +3; na luta, +10% de dano |
-| Poder da Amizade (Natsu, Maka) | +2; uma vez abaixo de 20% de vida, recupera 15% |
-| Vontade Inabalável (Simon, Asta, Kamina) | +5; cada golpe recebido soma +5% de dano, até 50% |
+| Forma (transformação mais forte da obra) | potência da forma ÷ 2 |
+| Efeito Protagonista | 8 |
+| Efeito Cartoon | 10 |
+| Efeito Cômico (Saitama, Saiki) | 30 |
+| Vilão Final | 8; na luta, +10% de dano |
+| Poder da Amizade | 5; uma vez abaixo de 20% de vida, recupera 15% |
+| Vontade Inabalável | 12; cada golpe recebido soma +5% de dano, até 50% |
+| Ajuste do público | −15 a +15, só com aprovação |
 
-Além disso, cada personagem pode ter um **Traço Narrativo** curto (estratégia, personalidade) fora dos números.
+**Feitos** são uma categoria de condição: a maior escala que o personagem mostrou na obra, cada nível com ícone próprio.
+
+| Feito | h |
+|---|---|
+| Cidade | 6 |
+| Continental | 12 |
+| Planetário | 18 |
+| Estelar | 25 |
+| Dimensional | 32 |
+
+**Batalha pura:** na página Batalha, o modo "Pura" ignora Leis e Condições (sem forma, sem feitos, sem efeitos de luta). Só atributos e técnicas. Lutas puras não entram no histórico.
 
 ## 7. Gerador de personagem (gacha)
 
@@ -114,20 +128,20 @@ Sorteia: raridade (C, B, A, S, SS) · raça (16) · obra de origem (Refino) · 6
 Chave eliminatória estilo copa com 8, 16 ou 32 lutadores, metade de cada lado e a final no centro. Cada confronto é melhor de três. As vagas podem ser escolhidas e trocadas de lugar, sorteadas por completo ou só preenchidas onde estão livres.
 Ao salvar um personagem criado, o site pergunta se ele vai para o banco de personagens do site (Supabase, plano gratuito). Se não, gera só o código. Personagens publicados aparecem em Personagens › Comunidade e podem entrar nos campeonatos.
 
-## 9. Tiers (pelo ápice)
+## 9. Tiers (pelo Hexis)
 
-O tier usa o **Hexis no ápice**: o Hexis base sobe em direção a 100 conforme a forma mais forte que o personagem tem na obra (Ultra Instinto, Gear Fifth, Super Tengen Toppa, Modo Sério…). Conta: ápice = Hexis + (100 − Hexis) × potência da forma ÷ 200. Quem não tem transformação fica no próprio Hexis base.
+O tier usa o Hexis completo, com todas as condições.
 
-| Tier | Ápice |
+| Tier | Hexis |
 |---|---|
-| SS | 85 ou mais |
-| S | 81 a 85 |
-| A | 77 a 81 |
-| B | 73 a 77 |
-| C | 69 a 73 |
-| D | 63 a 69 |
-| E | 53 a 63 |
-| F | abaixo de 53 |
+| SS | 88 ou mais |
+| S | 85 a 88 |
+| A | 81 a 85 |
+| B | 77 a 81 |
+| C | 73 a 77 |
+| D | 66 a 73 |
+| E | 56 a 66 |
+| F | abaixo de 56 |
 
 O campeonato tem três modos: livre, por tier (sorteio só do tier escolhido) e nivelador (quem está abaixo da mediana do Hexis do campeonato é fortalecido até ela).
 
