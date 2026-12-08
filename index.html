@@ -171,6 +171,8 @@ button.btn.pri{color:#0a0a0c}
 .gfigs>div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:8px 8px 0;text-align:center}
 .fig.gf{height:210px}
 .tierb{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;margin-left:7px;border-radius:6px;font:700 11px/1 Geist,sans-serif;color:#0a0a0c;background:var(--tc);vertical-align:3px;box-shadow:0 0 12px -3px var(--tc)}
+.sortv{margin-left:auto;align-self:flex-start;font:400 20px/1 VT323,monospace;color:var(--ink);padding:4px 8px;border-radius:8px;border:1px solid var(--line2);background:rgba(0,0,0,.3);white-space:nowrap}
+.gcount{grid-column:1/-1;margin:0}
 .tierh{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:22px 0 0;padding-bottom:10px;font:600 19px/1 Geist,sans-serif;letter-spacing:-.01em;border-bottom:1px solid color-mix(in srgb,var(--tc) 35%,transparent)}
 .grid>.tierh:first-child{margin-top:0}
 .tierh .tierb{margin:0;height:28px;min-width:34px;font-size:14px;border-radius:8px;vertical-align:0}
@@ -743,7 +745,7 @@ svg text{font-family:Geist,sans-serif}
   <h1 class="pt">Personagens</h1>
   <p class="lead">Busque por nome, obra ou Lei. Escolha primeiro o Lado A e depois o Lado B.</p>
   <div class="pickbar" id="pickbar"></div>
-  <div class="filt"><input id="rq" type="search" placeholder="Buscar personagem, obra ou Lei" autocomplete="off"><div class="chips" id="wchips"></div><div class="chips" id="tchips"></div></div>
+  <div class="filt"><input id="rq" type="search" placeholder="Busque por nome, obra, Lei, condição ou tier. Ex.: naruto, tier ss, comunidade" autocomplete="off"><div class="chips" id="schips" role="group" aria-label="Ordenar"></div></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -863,13 +865,20 @@ svg text{font-family:Geist,sans-serif}
 const T=["Durabilidade","Força","Velocidade","Instinto","Fôlego","Capacidade"];
 const A=["Aura","Impacto","Ímpeto","Ressonância","Fluxo","Domínio"];
 /* Refino por universo */
-const RF={"Dragon Ball":4,"One Piece":1.5,"Naruto":3,"Bleach":5,"Hunter x Hunter":5,"Jujutsu Kaisen":4,"Kimetsu no Yaiba":5,"Boku no Hero":.5,"Saint Seiya":2,"JoJo":2,"Fullmetal Alchemist":2,"One Punch Man":1,"Saiki Kusuo":3,"Yu Yu Hakusho":3,"Hokuto no Ken":2,"Sonic":2.5,"Gurren Lagann":4,"Fire Force":2,"Soul Eater":3,"Chainsaw Man":1,"Mob Psycho 100":4,"Black Clover":3,"Inuyasha":2,"Fairy Tail":3,"Nanatsu no Taizai":3,"Tensei Slime":5,"Attack on Titan":1};
+const RF={"Kung Fu Panda":3,"Dragon Ball":4,"One Piece":1.5,"Naruto":3,"Bleach":5,"Hunter x Hunter":5,"Jujutsu Kaisen":4,"Kimetsu no Yaiba":5,"Boku no Hero":.5,"Saint Seiya":2,"JoJo":2,"Fullmetal Alchemist":2,"One Punch Man":1,"Saiki Kusuo":3,"Yu Yu Hakusho":3,"Hokuto no Ken":2,"Sonic":2.5,"Gurren Lagann":4,"Fire Force":2,"Soul Eater":3,"Chainsaw Man":1,"Mob Psycho 100":4,"Black Clover":3,"Inuyasha":2,"Fairy Tail":3,"Nanatsu no Taizai":3,"Tensei Slime":5,"Attack on Titan":1};
 /* n, w(universo), c(cor), t(Tellus), a(Aether), h(Hyper), l(Leis), x(condições: p protagonista, c cartoon, k cômico) */
 const ROSTER=[
  ["goku","Goku","Dragon Ball","#ff8a1f",[86,92,93,84,85,95],[84,94,95,80,68,90],90,["Multiplicador","Despertar por Crise"],"p"],
  ["vegeta","Vegeta","Dragon Ball","#3f63e0",[85,91,90,82,80,92],[82,93,90,78,60,86],86,["Multiplicador","Despertar por Crise"],""],
  ["gohan","Gohan","Dragon Ball","#8d5cf6",[80,86,84,82,74,82],[78,92,84,82,60,80],82,["Ápice Emocional"],""],
  ["freeza","Freeza","Dragon Ball","#c9a0ff",[84,86,90,80,78,85],[86,92,88,76,62,84],84,["Multiplicador"],""],
+ ["po","Po","Kung Fu Panda","#2f2f36",[86,80,72,82,74,84],[78,80,70,84,82,86],84,["Fluxo Mundano","Ápice Emocional"],"pc"],
+ ["tigresa","Tigresa","Kung Fu Panda","#e8742a",[84,86,88,86,84,80],[60,72,70,62,58,60],74,["Dom Corporal"],""],
+ ["shifu","Shifu","Kung Fu Panda","#c9a36a",[68,72,92,92,80,80],[72,76,82,86,82,84],80,["Concentração Total"],""],
+ ["tailung","Tai Lung","Kung Fu Panda","#9aa3b5",[88,90,88,84,82,74],[62,78,74,64,60,62],82,["Dom Corporal","Pressão"],""],
+ ["oogway","Mestre Oogway","Kung Fu Panda","#6fae6a",[60,56,70,96,70,94],[92,82,78,98,96,98],92,["Sétimo Sentido","Fluxo Mundano"],""],
+ ["kai","Kai","Kung Fu Panda","#3fd18b",[88,92,78,80,86,76],[90,90,76,78,74,88],90,["Devoração"],"v"],
+ ["chopper","Chopper","One Piece","#e9849b",[70,72,64,76,70,90],[56,62,52,60,40,46],62,["Multiplicador","Dom Corporal"],"c"],
  ["luffy","Luffy","One Piece","#b3232b",[92,90,84,88,90,80],[92,93,80,86,40,70],86,["Revestimento","Natureza Imune"],"pc"],
  ["zoro","Zoro","One Piece","#2f9e5a",[90,90,84,86,88,92],[90,91,82,82,30,80],82,["Revestimento"],""],
  ["sanji","Sanji","One Piece","#e9cf5a",[82,84,90,86,84,88],[80,86,88,82,40,74],78,["Revestimento","Elemento"],"c"],
@@ -924,7 +933,7 @@ const ROSTER=[
 const P={};
 ROSTER.forEach(([id,n,w,c,t,a,h,l,x])=>P[id]={id,n,w,c,t,a,h,r:RF[w],l,x});
 /* feitos vistos na obra: a maior escala que cada um já mostrou (1 cidade · 2 continente · 3 planeta · 4 cósmica) */
-const FEATS={simon:"4",saitama:"4",shinra:"4",goku:"3",vegeta:"3",gohan:"3",freeza:"3",saiki:"3",rimuru:"3",sonic:"3",shadow:"3",eren:"3",naruto:"2",sasuke:"2",meliodas:"2",seiya:"2",denji:"2",silver:"2",gojo:"1",sukuna:"1",aizen:"1",ichigo:"1",luffy:"1",zoro:"1",gon:"1",natsu:"1",asta:"1",yuno:"1",sesshomaru:"1",inuyasha:"1",yusuke:"1",deku:"1",allmight:"1",mob:"1",kid:"1",benimaru:"1",kamina:"1",makima:"1",kakashi:"1"};
+const FEATS={po:"1",kai:"1",simon:"4",saitama:"4",shinra:"4",goku:"3",vegeta:"3",gohan:"3",freeza:"3",saiki:"3",rimuru:"3",sonic:"3",shadow:"3",eren:"3",naruto:"2",sasuke:"2",meliodas:"2",seiya:"2",denji:"2",silver:"2",gojo:"1",sukuna:"1",aizen:"1",ichigo:"1",luffy:"1",zoro:"1",gon:"1",natsu:"1",asta:"1",yuno:"1",sesshomaru:"1",inuyasha:"1",yusuke:"1",deku:"1",allmight:"1",mob:"1",kid:"1",benimaru:"1",kamina:"1",makima:"1",kakashi:"1"};
 Object.entries(FEATS).forEach(([id,f])=>{if(P[id])P[id].x+=f});
 /* técnicas: [nome, tipo, potência, custo (% do Fôlego), precisão, temas, efeito, usuários (* = toda a obra, vazio = genérica)] */
 const TQ=[
@@ -960,6 +969,15 @@ const TQ=[
 ["Zanzoken","u",30,10,0,"velocidade ki","dodge","*"],
 ["Voo","u",15,5,0,"ki vento","dodge","*"]]],
 ["One Piece",[
+["Rumble Ball: Heavy Point","t",25,15,0,"corpo animal","","chopper"],
+["Rumble Ball: Kung Fu Point","t",35,25,0,"corpo velocidade animal","","chopper"],
+["Monster Point","t",60,50,0,"corpo animal","","chopper"],
+["Kokutei Roseo Metel","f",62,20,0,"corpo animal","stun","chopper"],
+["Arm Point: Kokutei Palme","f",55,12,5,"corpo","multi","chopper"],
+["Horn Point: Kokutei Cross","f",58,15,0,"corpo animal","pierce","chopper"],
+["Guard Point","d",55,15,0,"corpo animal","","chopper"],
+["Tratamento de Campo","c",50,25,0,"cura","","chopper"],
+["Faro de Rena","d",45,8,0,"animal mente","dodge","chopper"],
 ["Gomu Gomu no Pistol","f",55,5,5,"corpo","","luffy"],
 ["Gomu Gomu no Gatling","f",65,15,0,"corpo","multi","luffy"],
 ["Gomu Gomu no Bazooka","f",70,15,0,"corpo vento","stun","luffy"],
@@ -1424,6 +1442,28 @@ const TQ=[
 ["Lâminas Duplas","f",55,0,5,"lâmina","","levi"],
 ["Lança-Trovão","f",75,0,0,"explosão","pierce","levi eren"],
 ["Manobra 3D","u",40,0,0,"velocidade vento","dodge","*"]]],
+["Kung Fu Panda",[
+["Barriga de Ferro","d",55,10,0,"corpo","","po"],
+["Estilo do Panda","f",55,10,0,"corpo","multi","po"],
+["Skadoosh: Wuxi Finger Hold","f",95,60,10,"corpo mente","stun","po shifu oogway"],
+["Chi do Guerreiro Dragão","t",75,70,0,"luz natureza","","po"],
+["Paz Interior","c",50,25,0,"mente cura","","po shifu oogway"],
+["Estilo do Tigre","f",65,12,5,"corpo animal","multi","tigresa"],
+["Garras do Tigre","f",60,10,0,"lâmina animal","pierce","tigresa"],
+["Postura de Ferro","d",50,8,0,"corpo","","tigresa"],
+["Golpe de Pressão Nervosa","f",50,15,5,"corpo","stun","tailung shifu"],
+["Relâmpago de Shifu","f",55,12,10,"corpo velocidade","fast","shifu"],
+["Bastão do Mestre","d",55,10,0,"natureza","dodge","shifu oogway"],
+["Chi de Oogway","k",80,40,0,"luz natureza","","oogway"],
+["Leitura do Destino","d",60,20,0,"mente","dodge","oogway"],
+["Pétalas do Pessegueiro","k",50,20,5,"natureza vento","","oogway"],
+["Estilo do Leopardo das Neves","f",72,15,0,"corpo animal","multi","tailung"],
+["Quebra-Prisão","f",65,10,0,"corpo","pierce","tailung"],
+["Roubar o Chi","k",85,50,0,"natureza sombra","drain","kai"],
+["Lâminas de Jade","f",70,20,0,"lâmina","multi","kai"],
+["Exército de Jade","k",65,40,0,"natureza","multi","kai"],
+["Guerreiro Espiritual Pleno","t",70,60,0,"natureza sombra","","kai"],
+]],
 ["Genérico",[
 ["Golpe Rápido","f",40,0,5,"corpo","",""],
 ["Investida","f",55,5,0,"corpo velocidade","stun",""],
@@ -1831,16 +1871,20 @@ mus.innerHTML=MU.map(([a,b])=>{const ca=P[a],cb=P[b];return `<button type="butto
 mus.addEventListener("click",e=>{const b=e.target.closest(".mu");if(b){st.sel=[b.dataset.a,b.dataset.b];render();go("comparar")}});
 
 /* elenco */
-const rq=document.getElementById("rq"),grid=document.getElementById("grid"),wchips=document.getElementById("wchips");
-let wsel="",tsel="";
-wchips.innerHTML=[["","Todas"],["__mine","Criados por você"],["__db","Comunidade"],...worlds.map(w=>[w,w])].map(([v,l])=>`<button type="button" class="chip" data-w="${esc(v)}" aria-pressed="${v===wsel}">${esc(l)}</button>`).join("");
-const tchips=document.getElementById("tchips");
-tchips.innerHTML=[["","Todos os tiers"],...TIERS.map(t=>[t[0],"Tier "+t[0]])].map(([v,l])=>`<button type="button" class="chip" data-t="${v}" aria-pressed="${v===tsel}">${l}</button>`).join("");
-tchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;tsel=b.dataset.t;tchips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===tsel));listRoster()});
-wchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;wsel=b.dataset.w;wchips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.w===wsel));listRoster()});
-function listRoster(){const f=norm(rq.value.trim());
- const ids=[...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])].filter(id=>{const c=P[id];return(!tsel||tierOf(c)[0]===tsel)&&(!wsel||(wsel==="__mine"?c.mine:wsel==="__db"?c.db:c.w===wsel))&&(!f||norm(c.n+" "+c.w+" "+c.l.join(" ")).includes(f))});
- grid.innerHTML=ids.length?TIERS.map(T=>{const g=ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]));return g.length?tierHead(T,g.length)+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div></div>
+const rq=document.getElementById("rq"),grid=document.getElementById("grid"),schips=document.getElementById("schips");
+const SORTS=[["tier","Por tier"],["hexis","Maior Hexis"],["tellus","Maior Tellus"],["aether","Maior Aether"],["hyper","Maior Hyper"],["hypo","Maior Hypo"],["nome","Nome A–Z"]];
+const SKEY={hexis:c=>sPot(c),tellus:c=>sTel(c),aether:c=>sAet(c),hyper:c=>c.h,hypo:c=>hypo(c)};
+let ssort="tier";
+schips.innerHTML=SORTS.map(([v,l])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${v===ssort}">${l}</button>`).join("");
+schips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ssort=b.dataset.s;schips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===ssort));listRoster()});
+/* busca: todas as palavras precisam aparecer em nome, obra, Leis, condições, tier ou origem; "tier ss" filtra o tier */
+function rosterMatch(q){let t=norm(q).trim(),tier="";t=t.replace(/\btier\s*(ss|s|a|b|c|d|e|f)\b/,(m,x)=>{tier=x.toUpperCase();return " "}).trim();const words=t.split(/\s+/).filter(Boolean);
+ return c=>{if(tier&&tierOf(c)[0]!==tier)return false;if(!words.length)return true;const hay=norm([c.n,c.w,c.l.join(" "),conds(c).map(x=>x.n).join(" "),c.ep||"",c.race||"",c.mine?"criados por voce meus":"",c.db?"comunidade":""].join(" "));return words.every(w=>hay.includes(w))}}
+function listRoster(){const ok=rosterMatch(rq.value);
+ const ids=[...new Set([...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])])].filter(id=>P[id]&&ok(P[id]));
+ const groups=ssort==="tier"?TIERS.map(T=>[T,ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]))]):[[null,ids.slice().sort(ssort==="nome"?(x,y)=>P[x].n.localeCompare(P[y].n,"pt"):(x,y)=>SKEY[ssort](P[y])-SKEY[ssort](P[x]))]];
+ const sv=c=>ssort==="hyper"?`<span class="sortv">Hyper ${c.h}</span>`:ssort==="hypo"?`<span class="sortv">Hypo ${fmt(r1(hypo(c)))}</span>`:"";
+ grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?tierHead(T,g.length):"")+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
  <div class="pills" style="margin:0">${tagPills(c)}</div>
@@ -2179,7 +2223,7 @@ function bBars(s){[bfa,bfb].forEach((el,i)=>{const [hp,mhp,en,men]=s[i],h=el.que
  h.querySelector(".bfil").style.width=Math.max(0,hp/mhp*100)+"%";h.querySelector("b").textContent=Math.max(0,hp);h.classList.toggle("low",hp/mhp<.25);
  n.querySelector(".bfil").style.width=Math.min(100,en/men*100)+"%";n.querySelector("b").textContent=en})}
 const arA=document.getElementById("arA"),arB=document.getElementById("arB"),arT=document.getElementById("arT"),arTx=document.getElementById("arTx");
-let bSpd=+(localStorage.getItem("hxSpd")||1050),arPrev=null;
+let bSpd=1050,arPrev=null;try{bSpd=+(localStorage.getItem("hxSpd")||1050)||1050}catch(e){}
 function arDraw(){[arA,arB].forEach((el,i)=>{const c=bget(i);el.style.setProperty("--fc",c.c);el.className="arf "+(i?"arR":"arL");
  el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span></div><div class="arn">${esc(c.n)}</div><div class="arhp"><i></i></div>`});arPrev=null;arT.textContent="Arena";arTx.textContent="Aperte “Simular luta”."}
 function arFx(el,txt,cls){const s=document.createElement("span");s.className="arfx "+cls;s.textContent=txt;el.appendChild(s);setTimeout(()=>s.remove(),1200)}

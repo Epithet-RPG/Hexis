@@ -15,3 +15,7 @@
 
 ## Já feito
 Gerador gacha por etapas · tela do sistema (Tellus, Aether, Hexis) · ícones de condições e Leis · arena visual na batalha · chave do campeonato com arrastar e zoom · simulador de batalha · catálogo de técnicas · personagens de Sonic · perfil de cada personagem · torneio · ranking geral.
+
+## Em espera: sugestões com implementação alpha por IA
+
+Uma seção onde o público sugere franquias, personagens e técnicas, e uma IA gratuita gera uma versão "alpha" (atributos, Leis, condições e técnicas no formato do site). A alpha fica marcada como provisória; depois o Claude avalia, corrige o balanceamento e coloca no sistema de verdade.
