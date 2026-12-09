@@ -819,6 +819,18 @@ body.opopen{overflow:hidden}
 .pkc{display:grid;justify-items:center;gap:4px;padding:14px 8px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);cursor:pointer;font:inherit;text-align:center}.pkc:hover{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 8%,transparent)}.pkc.on{border-color:var(--fc);box-shadow:inset 0 0 0 1px var(--fc)}
 .pkc .av{width:56px;height:56px;font-size:34px;border-radius:15px;margin-bottom:4px}.pkc b{font:600 13px Geist,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkc small{font-size:11px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:860px){.bgrid{grid-template-columns:1fr 1fr;gap:10px}.bgrid>.arena{grid-column:1/-1;order:3;min-height:280px}.bf2{padding:14px 10px 10px;gap:9px}.bav .av{width:64px;height:64px;font-size:40px;border-radius:18px}}
+/* ficha compacta: barras grossas com o número dentro */
+.bgrid{align-items:stretch}.bgrid>.arena.np{min-height:0;height:100%}
+.bf2{gap:10px;padding:18px 14px 12px;align-content:start}.bav .av{width:76px;height:76px;font-size:48px}
+.bid{gap:1px}.bhx{gap:8px}.bhv{font-size:19px;color:var(--ink)}.bhv .px{fill:url(#gPx)}
+.bmon{gap:6px;margin-top:4px}.bml{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center}.bml .cvb{width:28px;height:28px;border-radius:8px}
+.bbx{position:relative;height:28px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden}.bbx>i{position:absolute;inset:0 auto 0 0;border-radius:inherit;transition:width .35s ease}
+.bml.hp .bbx>i{background:linear-gradient(90deg,#16683f,#2ee88a)}.bml.hp.low .bbx>i{background:linear-gradient(90deg,#6b1a22,#ff5a6a)}.bml.en .bbx>i{background:linear-gradient(90deg,#1f6f7d,#46e3ee)}
+.bbx>span{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;gap:3px;padding:0 9px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.85)) drop-shadow(0 0 4px rgba(0,0,0,.45))}
+.bml .bmv{font:400 22px/1 Geist,sans-serif;color:#fff}.bml.hp .bmv,.bml.en .bmv{color:#fff}.bbx small{font:500 11px Geist,sans-serif;color:rgba(255,255,255,.75)}
+.bst b{font-size:18px}.bmore summary{padding:2px}
+.arena.np{padding:24px 18px 18px}
+@media(max-width:860px){.bml .bmv{font-size:18px}.bbx{height:24px}.bml{grid-template-columns:24px minmax(0,1fr)}.bml .cvb{width:24px;height:24px}.bgrid>.arena.np{min-height:280px;height:auto}}
 </style>
 </head>
 <body>
@@ -2668,18 +2680,25 @@ function openConv(el){const i=+el.dataset.i,k=el.dataset.conv,c=bget(i),f=mkF(c,
  pop.querySelector(".x").addEventListener("click",closePop);pop.classList.add("on");tip.classList.remove("on");
  const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let x=Math.min(innerWidth-pw-16,Math.max(16,r.left+r.width/2-pw/2)),y=r.bottom+10;if(y+ph>innerHeight-16)y=Math.max(16,r.top-ph-10);pop.style.left=x+"px";pop.style.top=y+"px"}
 document.addEventListener("click",e=>{const b=e.target.closest(".cvb");if(b){e.stopPropagation();openConv(b)}});
-function bCard(el,i){const c=bget(i),f=mkF(c,i);
- el.style.setProperty("--fc",c.c);
- el.innerHTML=`<button type="button" class="bav" data-pick="${i}" aria-label="Trocar ${esc(c.n)}" title="Trocar lutador"><div class="av"><span>${esc(c.n[0])}</span></div><svg class="bsw"><use href="#i-swap"/></svg></button>
- <div class="bid"><b class="bnm">${esc(c.n)}</b><span class="cap">${esc(c.w)}</span><span class="bhx">Hexis <b>${fmt(sPot(c))}</b> ${tierB(c)}</span></div>
- <div class="bmon"><div class="bml hp"><button type="button" class="cvb" data-conv="hp" data-i="${i}" aria-label="De onde vem a Vida" style="--cc:#2ee88a"><svg><use href="#i-vida"/></svg></button><span class="bmv" data-v>${f.hp}</span><small>/${f.hp}</small></div><div class="bt"><i style="width:100%"></i></div>
- <div class="bml en"><button type="button" class="cvb" data-conv="en" data-i="${i}" aria-label="De onde vem a Energia" style="--cc:#7ff3ff"><svg><use href="#i-energia"/></svg></button><span class="bmv" data-v>${f.en}</span><small>/${f.men}</small></div><div class="bt en"><i style="width:100%"></i></div></div>
- <details class="bmore"><summary>Detalhes<svg><use href="#i-chev"/></svg></summary><div class="bst"><span>Recebido<b data-s="tk">0</b></span><span>Causado<b data-s="cd">0</b></span><span>Acertos<b data-s="hit">0</b></span><span>Esquivas<b data-s="dg">0</b></span></div><div class="bfm" hidden></div><div class="kchips">${f.kit.map(kchip).join("")}</div></details>`;
-}
-function bLive(e,S){[bfa,bfb].forEach((el,i)=>{if(!el.querySelector(".bmon"))return;const [hp,mhp,en,men]=e.s[i],v=el.querySelectorAll("[data-v]"),t=el.querySelectorAll(".bt i"),hpP=Math.max(0,hp/mhp*100);
-  v[0].textContent=Math.max(0,hp);v[1].textContent=Math.max(0,en);t[0].style.width=hpP+"%";t[1].style.width=Math.min(100,Math.max(0,en/men*100))+"%";el.querySelector(".bt").classList.toggle("low",hpP<25);
-  const s=S?S[i]:{tk:0,hit:0,dg:0,fm:""},set=(k,x)=>{const b=el.querySelector(`[data-s="${k}"]`);if(b)b.textContent=x};set("tk",s.tk);set("cd",S?S[1-i].tk:0);set("hit",s.hit);set("dg",s.dg);
+/* ficha de lutador: mesma peça na Batalha, no Campeonato e na Relâmpago */
+function ficha(c,i,pick){const h=fichaH(c,i,pick);return pick?h:h.replace(/<button type="button" class="cvb"[^>]*>/g,'<span class="cvb">').split("</button><div class=\"bbx\"").join('</span><div class="bbx"')}
+function fichaH(c,i,pick){const f=mkF(c,i);
+ return `<${pick?`button type="button" class="bav" data-pick="${i}" aria-label="Trocar ${esc(c.n)}" title="Trocar lutador"`:'div class="bav"'}><div class="av"><span>${esc(c.n[0])}</span></div>${pick?'<svg class="bsw"><use href="#i-swap"/></svg>':""}</${pick?"button":"div"}>
+ <div class="bid"><b class="bnm">${esc(c.n)}</b><span class="cap">${esc(c.w)}</span><span class="bhx">Hexis <b class="bhv">${fmt(sPot(c))}</b>${tierB(c)}</span></div>
+ <div class="bmon"><div class="bml hp"><button type="button" class="cvb" data-conv="hp" data-i="${i}" aria-label="De onde vem a Vida" style="--cc:#2ee88a"><svg><use href="#i-vida"/></svg></button><div class="bbx"><i style="width:100%"></i><span><b class="bmv">${f.hp}</b><small>/${f.hp}</small></span></div></div>
+ <div class="bml en"><button type="button" class="cvb" data-conv="en" data-i="${i}" aria-label="De onde vem a Energia" style="--cc:#7ff3ff"><svg><use href="#i-energia"/></svg></button><div class="bbx"><i style="width:100%"></i><span><b class="bmv">${f.en}</b><small>/${f.men}</small></span></div></div></div>
+ <details class="bmore"><summary>Detalhes<svg><use href="#i-chev"/></svg></summary><div class="bst"><span>Recebido<b data-s="tk">0</b></span><span>Causado<b data-s="cd">0</b></span><span>Acertos<b data-s="hit">0</b></span><span>Esquivas<b data-s="dg">0</b></span></div><div class="bfm" hidden></div><div class="kchips">${f.kit.map(kchip).join("")}</div></details>`}
+const pxSet=(el,v)=>{if(!el)return;v=String(v);if(el.dataset.v===v)return;el.dataset.v=v;el.innerHTML=pxSvg(v)||esc(v);el.dataset.px=el.textContent};
+function fLive(els,e,S){els.forEach((el,i)=>{if(!el||!el.querySelector(".bmon"))return;const [hp,mhp,en,men]=e.s[i],v=el.querySelectorAll(".bmv"),t=el.querySelectorAll(".bbx i"),hpP=Math.max(0,hp/mhp*100);
+  pxSet(v[0],Math.max(0,hp));pxSet(v[1],Math.max(0,en));t[0].style.width=hpP+"%";t[1].style.width=Math.min(100,Math.max(0,en/men*100))+"%";el.querySelector(".bml.hp").classList.toggle("low",hpP<25);
+  const s=S?S[i]:{tk:0,hit:0,dg:0,fm:""},set=(k,x)=>pxSet(el.querySelector(`[data-s="${k}"]`),x);set("tk",s.tk);set("cd",S?S[1-i].tk:0);set("hit",s.hit);set("dg",s.dg);
   const fm=el.querySelector(".bfm");fm.hidden=!s.fm;fm.textContent=s.fm?"Forma: "+s.fm:""})}
+function bCard(el,i){const c=bget(i);el.style.setProperty("--fc",c.c);el.innerHTML=ficha(c,i,true)}
+function bLive(e,S){fLive([bfa,bfb],e,S)}
+/* palco completo (fichas + arena) para Campeonato e Relâmpago */
+function mkFight(root){root.innerHTML=`<div class="bgrid"><div class="card bf2"></div><div class="card arena np"></div><div class="card bf2"></div></div>`;
+ const [fa,ar,fb]=root.querySelector(".bgrid").children,A=mkArena(ar,(e,S)=>fLive([fa,fb],e,S));
+ return {label:t=>A.label(t),step:(...x)=>A.step(...x),draw(ca,cb,msg){[[fa,ca,0],[fb,cb,1]].forEach(([el,c,i])=>{el.style.setProperty("--fc",c.c);el.innerHTML=ficha(c,i,false)});A.draw(ca,cb,msg)}}}
 /* seleção de personagem */
 const pickD=document.createElement("dialog");pickD.className="pickd";pickD.innerHTML=`<div class="pkh"><b id="pkT">Escolher lutador</b><input type="search" id="pkQ" placeholder="Buscar por nome ou obra" aria-label="Buscar personagem"><button type="button" class="ax" data-x aria-label="Fechar">×</button></div><div class="pkg" id="pkG"></div>`;document.body.append(pickD);
 let pkSide=0;
@@ -2802,7 +2821,7 @@ const PXS={",":[2,"00000000110110"],".":[1,"0000001"],"·":[1,"0001000"],"-":[3,
 function pxSvg(str){let x=0,rc="";str=str.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();for(const ch of str){let w=5,b=PXF[ch];if(!b){const sp=PXS[ch];if(!sp)return null;[w,b]=sp}
   for(let i=0;i<b.length;i++)if(b[i]==="1")rc+=`<rect x="${x+i%w}" y="${Math.floor(i/w)}" width=".88" height=".88"/>`;x+=w+1}
  return `<svg class="px" viewBox="0 0 ${Math.max(1,x-1)} 7" style="width:${(Math.max(1,x-1)/7*.72).toFixed(3)}em" aria-hidden="true">${rc}</svg><span class="sr">${esc(str)}</span>`}
-const PXSEL=".bvs,.rlvs,.vs,.rlc h3>.pxn,.rlres .pxn,.twvs,.twc h3>.pxn,.twwin b,.twsc em,.arfx,.arko b,.apn b,.apk b,.apb b,.twn b,.arf .arn,.ocn b,.ws .wh,.gr .top b,.lvl b,.cavg,.pc .nums b,.cmp b,.gnums b,.pfn b,.rkr .rv,.bmr b";
+const PXSEL=".bmv,.bhv,.bst b,.bvs,.rlvs,.vs,.rlc h3>.pxn,.rlres .pxn,.twvs,.twc h3>.pxn,.twwin b,.twsc em,.arfx,.arko b,.apn b,.apk b,.apb b,.twn b,.arf .arn,.ocn b,.ws .wh,.gr .top b,.lvl b,.cavg,.pc .nums b,.cmp b,.gnums b,.pfn b,.rkr .rv,.bmr b";
 function pixelize(){document.querySelectorAll(PXSEL).forEach(el=>{if(el.dataset.px===el.textContent)return;
   [...el.childNodes].forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim()){const h=pxSvg(n.nodeValue.trim());if(h){const sp=document.createElement("span");sp.className="pxw";sp.innerHTML=h;n.replaceWith(sp)}}});
   el.dataset.px=el.textContent})}
@@ -2933,8 +2952,8 @@ async function twMatch(idx,tok){const [r,m]=tRes.order[idx].split(":").map(Numbe
  twExhibit(r,m,P[a],P[b]);if(!await twWait(still?600:2600,tok))return false;
  const sc=[0,0];
  for(let g=0;g<s.games.length;g++){const {r:run,sw}=s.games[g],F0=run.F[0].c,F1=run.F[1].c;
-  sb(sc[0],sc[1],`luta ${g+1}`);twSt.innerHTML=`<div class="twg"><div class="card arena" id="twA"></div></div>`;
-  TA=mkArena(document.getElementById("twA"));TA.label(`Luta ${g+1}`);TA.draw(F0,F1,"Prepare-se…");if(!await twWait(700,tok))return false;
+  sb(sc[0],sc[1],`luta ${g+1}`);twSt.innerHTML=`<div class="twg" id="twA"></div>`;
+  TA=mkFight(document.getElementById("twA"));TA.label(`Luta ${g+1}`);TA.draw(F0,F1,"Prepare-se…");if(!await twWait(700,tok))return false;
   const sp=SPD1;window.bSpdNow=sp;
   for(let k=0;k<run.log.length;k++){TA.step(run.log[k],run.log,k,false,run.win);if(!await twWait(run.log[k].k==="end"?1900:sp,tok))return false}
   const w=run.win<0?-1:sw?1-run.win:run.win;if(w>=0)sc[w]++}
@@ -3259,9 +3278,9 @@ function rlPrevDraw(){const pr=RL.prev;if(!rlPrev||!pr||!P[pr.a]||!P[pr.b]){if(r
  <div class="rlres" style="--fc:${W.c}"><div class="av"><span>${esc(W.n[0])}</span></div><div><b><span class="pxn">${esc(W.n)}</span></b><span class="cap">venceu · tinha ${Math.round(ex.pw*100)}% de chance · ${esc(A.n)} ${String(pr.odd_a).replace(".",",")}× · ${esc(B.n)} ${String(pr.odd_b).replace(".",",")}×</span></div><button type="button" class="btn" id="rlWatch">Assistir a luta</button></div>
  <p class="rlwhy">${ex.txt}</p>
  <div class="rlfac">${ex.F.map(f=>`<div><span>${f.n}</span><b style="color:${f.s<0?"var(--mute)":(f.s?B:A).c}">${f.s<0?"Empate":esc((f.s?B:A).n)}</b></div>`).join("")}</div>
- <div class="card arena" id="rlArena" hidden></div>`}
+ <div id="rlArena" hidden></div>`}
 rlPrev&&rlPrev.addEventListener("click",async e=>{if(!e.target.closest("#rlWatch"))return;const pr=RL.prev,run=RL.replay,box=document.getElementById("rlArena");box.hidden=false;e.target.disabled=true;
- const AR=mkArena(box);AR.draw(P[pr.a],P[pr.b],"Prepare-se…");window.bSpdNow=SPD1;await new Promise(r=>setTimeout(r,600));
+ const AR=mkFight(box);AR.draw(P[pr.a],P[pr.b],"Prepare-se…");window.bSpdNow=SPD1;await new Promise(r=>setTimeout(r,600));
  for(let k=0;k<run.log.length;k++){if(!document.body.contains(box))return;AR.step(run.log[k],run.log,k,false,run.win);await new Promise(r=>setTimeout(r,still?60:run.log[k].k==="end"?0:SPD1))}
  const bt=document.getElementById("rlWatch");if(bt)bt.disabled=false});
 function rlHistDraw(m){if(!rlHist)return;if(!m||!m.length){rlHist.innerHTML=`<p class="cap">Seus palpites aparecem aqui.</p>`;return}
