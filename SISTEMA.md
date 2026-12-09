@@ -154,6 +154,19 @@ O tier usa o Hexis completo, com todas as condições.
 | E | 56 a 66 |
 | F | abaixo de 56 |
 
+**Tiers da leitura pura (só Tellus e Aether).** Os cortes são outros porque o Hexis puro é mais baixo (não soma Leis, formas, feitos nem Condições). A conta: cada tier puro guarda a mesma fatia do elenco que tem na leitura completa (casamento de quantis sobre os 110 personagens oficiais, arredondado).
+
+| Tier | Hexis puro |
+|---|---|
+| SS | 75,5 ou mais |
+| S | 73 a 75,5 |
+| A | 71 a 73 |
+| B | 66,5 a 71 |
+| C | 62 a 66,5 |
+| D | 50 a 62 |
+| E | 40 a 50 |
+| F | abaixo de 40 |
+
 O campeonato tem três modos: livre, por tier (sorteio só do tier escolhido) e nivelador (quem está abaixo da mediana do Hexis do campeonato é fortalecido até ela).
 
 ## 10. Pendências

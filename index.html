@@ -2156,19 +2156,23 @@ let ssort="tier",rPure=true;try{rPure=localStorage.getItem("hxPure")!=="0"}catch
 const rmode=document.getElementById("rmode"),RMD={1:["Pura","Só Tellus e Aether. A régua do Hexis: corpo e energia medidos do mesmo jeito para todos."],0:["Completa","Tellus e Aether com Leis, formas, feitos e Condições somados no Hexis."]};
 const rSync=()=>{rmode.setAttribute("aria-checked",rPure);const [t,d]=RMD[+rPure];document.getElementById("rmodeT").textContent=t;document.getElementById("rmodeD").textContent=d};rSync();
 rmode.addEventListener("click",()=>{rPure=!rPure;try{localStorage.setItem("hxPure",rPure?"1":"0")}catch(e){}rSync();listRoster()});
-const tierPure=c=>{const v=sBase(c);return TIERS.find(t=>v>=t[1])};
+/* cortes da leitura pura: cada tier guarda a mesma fatia do elenco que tem na leitura completa
+   (casamento de quantis sobre o Hexis puro dos 110 personagens oficiais, arredondado) */
+const TIERP={SS:75.5,S:73,A:71,B:66.5,C:62,D:50,E:40,F:-1};
+const tierPure=c=>{const v=sBase(c);return TIERS.find(t=>v>=TIERP[t[0]])};
+const tierRangeP=T=>{const i=TIERS.indexOf(T),v=TIERP[T[0]],up=i?TIERP[TIERS[i-1][0]]:0;return i===0?`${fmt(v)} ou mais`:v<0?`abaixo de ${fmt(up)}`:`${fmt(v)} a ${fmt(up)}`};
 schips.innerHTML=SORTS.map(([v,l])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${v===ssort}">${l}</button>`).join("");
 schips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ssort=b.dataset.s;schips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===ssort));listRoster()});
 /* busca: todas as palavras precisam aparecer em nome, obra, Leis, condições, tier ou origem; "tier ss" filtra o tier */
 function rosterMatch(q){let t=norm(q).trim(),tier="";t=t.replace(/\btier\s*(ss|s|a|b|c|d|e|f)\b/,(m,x)=>{tier=x.toUpperCase();return " "}).trim();const words=t.split(/\s+/).filter(Boolean);
- return c=>{if(tier&&tierOf(c)[0]!==tier)return false;if(!words.length)return true;const hay=norm([c.n,c.w,c.l.join(" "),conds(c).map(x=>x.n).join(" "),c.ep||"",c.race||"",c.mine?"criados por voce meus":"",c.db?"comunidade":""].join(" "));return words.every(w=>hay.includes(w))}}
+ return c=>{if(tier&&(rPure?tierPure(c):tierOf(c))[0]!==tier)return false;if(!words.length)return true;const hay=norm([c.n,c.w,c.l.join(" "),conds(c).map(x=>x.n).join(" "),c.ep||"",c.race||"",c.mine?"criados por voce meus":"",c.db?"comunidade":""].join(" "));return words.every(w=>hay.includes(w))}}
 function listRoster(){const ok=rosterMatch(rq.value);
  const ids=[...new Set([...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])])].filter(id=>P[id]&&ok(P[id]));
  const pure=rPure,hv=c=>pure?sBase(c):sPot(c),tf=c=>pure?tierPure(c):tierOf(c),sk=ssort==="hexis"?hv:SKEY[ssort];
  const groups=ssort==="tier"?TIERS.map(T=>[T,ids.filter(id=>tf(P[id])===T).sort((x,y)=>hv(P[y])-hv(P[x]))]):[[null,ids.slice().sort(ssort==="nome"?(x,y)=>P[x].n.localeCompare(P[y].n,"pt"):(x,y)=>sk(P[y])-sk(P[x]))]];
  const tb=c=>{if(!pure)return tierB(c);const t=tierPure(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier puro ${t[0]} · só Tellus e Aether, sem formas nem Condições">${t[0]}</span>`};
  const sv=c=>pure?"":ssort==="hyper"?`<span class="sortv">Hyper ${c.h}</span>`:ssort==="hypo"?`<span class="sortv">Hypo ${fmt(r1(hypo(c)))}</span>`:"";
- grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?(pure?tierHead(T,g.length).replace(" de Hexis"," de Hexis puro (só Tellus e Aether)"):tierHead(T,g.length)):"")+g.map(id=>{const c=P[id],p=hv(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tb(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
+ grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?(pure?tierHead(T,g.length).replace(tierRange(T)+" de Hexis",tierRangeP(T)+" de Hexis puro"):tierHead(T,g.length)):"")+g.map(id=>{const c=P[id],p=hv(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tb(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>${pure?"Hexis puro":"Hexis"}<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
  ${pure?"":`<div class="pills" style="margin:0">${tagPills(c)}</div>`}
@@ -2890,7 +2894,7 @@ const LORE={
  h:()=>`<div class="lhero"><svg><use href="#iP"/></svg><div><div class="k">Hexis · o todo</div><h2>O personagem inteiro.</h2><p>Corpo e energia na mesma régua, mais as condições que a obra dá a ele. Um número só para todos.</p></div></div>
  <div class="lsec"><h3>A conta</h3><div class="lflow"><span class="n"><svg style="color:var(--t)"><use href="#iT"/></svg>Tellus</span><span class="op">+</span><span class="n"><svg style="color:var(--a)"><use href="#iA"/></svg>Aether</span><span class="op">÷2 +</span><span class="n"><svg style="color:var(--gold)"><use href="#iN"/></svg>Condições</span><span class="op">=</span><span class="n"><svg style="color:var(--p)"><use href="#iP"/></svg>Hexis</span></div></div>
  <div class="lsec"><h3>Condições</h3><div class="lgrid">${["Forma","Feitos","Cômico","Protagonista","Vontade","Leis"].map(k=>{const o=COND[k];return `<div class="lcard" style="--c:${o.c}"><div class="h"><svg><use href="#${o.ic}"/></svg>${k}</div><p>${o.s}</p></div>`}).join("")}</div></div>
- <div class="lsec"><h3>Tiers</h3><div class="ltiers">${TIERS.map(t=>`<span style="--tc:${t[2]}">${t[0]} · ${tierRange(t)}</span>`).join("")}</div></div>`};
+ <div class="lsec"><h3>Tiers</h3><div class="ltiers">${TIERS.map(t=>`<span style="--tc:${t[2]}">${t[0]} · ${tierRange(t)}</span>`).join("")}</div><p class="cap" style="margin:8px 0 4px">Leitura pura (só Tellus e Aether):</p><div class="ltiers">${TIERS.map(t=>`<span style="--tc:${t[2]}">${t[0]} · ${tierRangeP(t)}</span>`).join("")}</div></div>`};
 function openLore(k){loreK=k||"t";const c={t:"var(--t)",a:"var(--a)",h:"var(--p)"}[loreK];lw.style.setProperty("--c",c);
  lw.innerHTML=`<nav class="lnav" role="tablist"><div class="lk">O sistema</div>${[["t","Tellus","O corpo","iT","var(--t)"],["a","Aether","A energia","iA","var(--a)"],["h","Hexis","O todo","iP","var(--p)"]].map(([k,n,sub,ic,cc])=>`<button type="button" role="tab" data-lk="${k}" aria-selected="${k===loreK}" style="--tc:${cc}"><svg><use href="#${ic}"/></svg><span>${n}<small>${sub}</small></span></button>`).join("")}</nav>
  <div class="lbody"><button class="lx" type="button" data-lclose aria-label="Fechar">×</button>${LORE[loreK]()}</div>`;
