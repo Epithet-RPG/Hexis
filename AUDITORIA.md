@@ -66,3 +66,9 @@ Espaçamento (E1, U5) → cor (C1, C2) → copy (U2, U3, U4) → tipografia (T1)
 - Pedido do cliente: o tipo de luta virou uma caixa própria e única (switch Pura/Completa com "?" que abre a explicação), igual em Comparar (ao lado de Tellus e Aether), Batalha e Personagens, com um estado só para o site todo. Isso resolve U1.
 - Copy: descrições de todas as páginas reduzidas a uma frase; o sublinhado pontilhado com asterisco saiu do texto corrido (o termo continua clicável, sublinha só no hover); a nota do Comparar aponta para o glossário. Resolve U2, U3, U4 e R5.
 - Pendentes: C1, C2 (cor), T1 (tipografia), D1 (detalhe), A1, A2 (acessibilidade), R2 e R4 (cartões compactos no celular).
+- Cor: C1 (cada condição volta a ter a própria cor) e C2 (`--dim` #7a7a86, cerca de 4,6:1) feitos.
+- Tipografia: T1 feito (39 tamanhos em meio-pixel arredondados para a escala).
+- Detalhe: D1 feito (17 raios soltos normalizados para 6, 10, 16 ou 20; o raio da arte do início ficou).
+- Acessibilidade: A1 (etiquetas com 36px no celular) e A2 (contorno de foco nas etiquetas) feitos.
+- Celular: R2 e R4 feitos. Lutadores compactos e etiquetas numa linha só. Na Batalha, os botões vêm logo abaixo dos lutadores (só abaixo de 620px), e "Simular luta" aparece na primeira tela. No Comparar, os hexágonos começam no fim da primeira tela, em vez da terceira.
+- Verificação: nenhum estouro horizontal em 360, 375, 768 e 1440 nas 9 páginas; o console só tem avisos da prévia local.

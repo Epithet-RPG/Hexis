@@ -128,6 +128,8 @@ Cada condição soma uma fatia do que falta até 100 no Hexis: Hexis = base + (1
 
 **Batalha pura:** na página Batalha, o modo "Pura" ignora Leis e Condições (sem forma, sem feitos, sem efeitos de luta). Só atributos e técnicas. Lutas puras não entram no histórico. Na página **Comparar** o mesmo botão (Completa/Pura) troca o Hexis e as Condições exibidas e mostra a chance de vitória em 200 lutas simuladas no modo escolhido. Na página **Personagens**, um switch alterna entre **Pura** (padrão: só Tellus e Aether, a média dos dois, com tiers puros) e **Completa** (Hexis com Leis, formas, feitos e Condições). A leitura pura é a régua de balanceamento do Hexis; a completa fica para a discussão de feitos.
 
+**Energia na luta.** Energia = 90 + Hypo ÷ 4. Todo turno o lutador recupera parte dela (6% da energia máxima mais o Fluxo). A recuperação cai conforme ele perde vida, a luta se alonga e o total gasto acumula. Saudável e no começo da luta, ele guarda uma reserva e não gasta tudo em técnicas; com pouca vida, vai com tudo. Transformar-se custa 60% do custo listado e mantém um gasto por turno. Na Batalha, os ícones ao lado de Vida (Tellus) e Energia (Aether) mostram a conta de cada lutador.
+
 ## 7. Gerador de personagem (gacha)
 
 Nome + 5 perguntas (de um banco de 100) respondidas livremente. Uma IA gratuita (Pollinations, sem chave) interpreta as respostas; se ela falhar, o site lê por palavras-chave. As respostas pesam ~12% no resultado.
