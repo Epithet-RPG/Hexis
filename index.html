@@ -667,6 +667,9 @@ body.opopen{overflow:hidden}
 .alpha{display:grid;gap:8px;padding:12px;border:1px dashed #c58bff88;border-radius:12px;background:#c58bff0d}.alb{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#c58bff}.alc{display:grid;gap:3px}
 #sgtipo{justify-self:start}
 @media(max-width:700px){.opmh{grid-template-columns:auto minmax(0,1fr)}.opmn{grid-column:1/-1}.opfig,.opg{grid-template-columns:1fr}.opmb{padding:18px}}
+.filt .rmode{justify-self:start}
+.pure2{display:grid;gap:8px}.pure2>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 10px;align-items:end;font-size:13.5px}.pure2 small{color:var(--mute);font-size:11.5px;margin-left:4px}
+.pure2 b{font:400 20px/1 VT323,monospace}.pure2 i{grid-column:1/-1;height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.pure2 em{display:block;height:100%}
 </style>
 </head>
 <body>
@@ -769,7 +772,7 @@ body.opopen{overflow:hidden}
   <h1 class="pt">Personagens</h1>
   <p class="lead">Busque por nome, obra ou Lei. Escolha primeiro o Lado A e depois o Lado B.</p>
   <div class="pickbar" id="pickbar"></div>
-  <div class="filt"><input id="rq" type="search" placeholder="Busque por nome, obra, Lei, condição ou tier. Ex.: naruto, tier ss, comunidade" autocomplete="off"><div class="chips" id="schips" role="group" aria-label="Ordenar"></div></div>
+  <div class="filt"><input id="rq" type="search" placeholder="Busque por nome, obra, Lei, condição ou tier. Ex.: naruto, tier ss, comunidade" autocomplete="off"><div class="seg rmode" id="rmode" role="group" aria-label="Leitura"><button type="button" data-m="0" aria-pressed="true" title="Hexis completo: Leis, formas, feitos e Condições">Completa</button><button type="button" data-m="1" aria-pressed="false" title="Só Tellus e Aether: corpo e energia, sem nada por cima">Só Tellus e Aether</button></div><div class="chips" id="schips" role="group" aria-label="Ordenar"></div></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -2145,9 +2148,11 @@ mus.addEventListener("click",e=>{const b=e.target.closest(".mu");if(b){st.sel=[b
 
 /* elenco */
 const rq=document.getElementById("rq"),grid=document.getElementById("grid"),schips=document.getElementById("schips");
-const SORTS=[["tier","Por tier"],["hexis","Maior Hexis"],["puro","Hexis puro"],["tellus","Maior Tellus"],["aether","Maior Aether"],["hyper","Maior Hyper"],["hypo","Maior Hypo"],["nome","Nome A–Z"]];
+const SORTS=[["tier","Por tier"],["hexis","Maior Hexis"],["tellus","Maior Tellus"],["aether","Maior Aether"],["hyper","Maior Hyper"],["hypo","Maior Hypo"],["nome","Nome A–Z"]];
 const SKEY={hexis:c=>sPot(c),puro:c=>sBase(c),tellus:c=>sTel(c),aether:c=>sAet(c),hyper:c=>c.h,hypo:c=>hypo(c)};
-let ssort="tier";
+let ssort="tier",rPure=false;
+const rmode=document.getElementById("rmode");rmode.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rPure=b.dataset.m==="1";rmode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));listRoster()});
+const tierPure=c=>{const v=sBase(c);return TIERS.find(t=>v>=t[1])};
 schips.innerHTML=SORTS.map(([v,l])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${v===ssort}">${l}</button>`).join("");
 schips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ssort=b.dataset.s;schips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===ssort));listRoster()});
 /* busca: todas as palavras precisam aparecer em nome, obra, Leis, condições, tier ou origem; "tier ss" filtra o tier */
@@ -2155,13 +2160,14 @@ function rosterMatch(q){let t=norm(q).trim(),tier="";t=t.replace(/\btier\s*(ss|s
  return c=>{if(tier&&tierOf(c)[0]!==tier)return false;if(!words.length)return true;const hay=norm([c.n,c.w,c.l.join(" "),conds(c).map(x=>x.n).join(" "),c.ep||"",c.race||"",c.mine?"criados por voce meus":"",c.db?"comunidade":""].join(" "));return words.every(w=>hay.includes(w))}}
 function listRoster(){const ok=rosterMatch(rq.value);
  const ids=[...new Set([...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])])].filter(id=>P[id]&&ok(P[id]));
- const groups=ssort==="tier"?TIERS.map(T=>[T,ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]))]):[[null,ids.slice().sort(ssort==="nome"?(x,y)=>P[x].n.localeCompare(P[y].n,"pt"):(x,y)=>SKEY[ssort](P[y])-SKEY[ssort](P[x]))]];
- const pure=ssort==="puro",hv=c=>pure?sBase(c):sPot(c),tb=c=>{if(!pure)return tierB(c);const v=sBase(c),t=TIERS.find(x=>v>=x[1]);return `<span class="tierb" style="--tc:${t[2]}" title="Tier puro ${t[0]} · só Tellus e Aether, sem formas nem Condições">${t[0]}</span>`};
+ const pure=rPure,hv=c=>pure?sBase(c):sPot(c),tf=c=>pure?tierPure(c):tierOf(c),sk=ssort==="hexis"?hv:SKEY[ssort];
+ const groups=ssort==="tier"?TIERS.map(T=>[T,ids.filter(id=>tf(P[id])===T).sort((x,y)=>hv(P[y])-hv(P[x]))]):[[null,ids.slice().sort(ssort==="nome"?(x,y)=>P[x].n.localeCompare(P[y].n,"pt"):(x,y)=>sk(P[y])-sk(P[x]))]];
+ const tb=c=>{if(!pure)return tierB(c);const t=tierPure(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier puro ${t[0]} · só Tellus e Aether, sem formas nem Condições">${t[0]}</span>`};
  const sv=c=>pure?`<span class="sortv" style="text-align:center" title="Hexis completo, com formas e Condições"><small style="display:block;font:500 9.5px/1.2 Geist,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)">completo</small>${fmt(sPot(c))}</span>`:ssort==="hyper"?`<span class="sortv">Hyper ${c.h}</span>`:ssort==="hypo"?`<span class="sortv">Hypo ${fmt(r1(hypo(c)))}</span>`:"";
- grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?tierHead(T,g.length):"")+g.map(id=>{const c=P[id],p=hv(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tb(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
+ grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?(pure?tierHead(T,g.length).replace(" de Hexis"," de Hexis puro (só Tellus e Aether)"):tierHead(T,g.length)):"")+g.map(id=>{const c=P[id],p=hv(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tb(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>${pure?"Hexis puro":"Hexis"}<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
- <div class="pills" style="margin:0">${pure?`<span class="cap">Sem Leis, formas nem Condições</span>`:tagPills(c)}</div>
+ ${pure?`<div class="pure2"><div><span>Corpo <small>condicionamento físico (Tellus)</small></span><i><em style="width:${sTel(c)}%;background:var(--t)"></em></i></div><div><span>Energia <small>o quanto guarda e solta (Aether)</small></span><i><em style="width:${sAet(c)}%;background:var(--a)"></em></i></div><span class="cap">Hyper ${c.h} · energia guardada (Hypo) ${fmt(r1(hypo(c)))} · sem Leis, formas nem Condições</span></div>`:`<div class="pills" style="margin:0">${tagPills(c)}</div>`}
  <div class="act"><button type="button" data-prof="${id}">Perfil</button><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):""}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
  pickbar()}
 let pickStep=0,pickA=null;
