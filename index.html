@@ -2688,7 +2688,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".cvb");if(b){e.s
 /* ficha de lutador: mesma peça na Batalha, no Campeonato e na Relâmpago */
 function ficha(c,i,pick){const h=fichaH(c,i,pick);return pick?h:h.replace(/<button type="button" class="cvb"[^>]*>/g,'<span class="cvb">').split("</button><div class=\"bbx\"").join('</span><div class="bbx"')}
 function fichaH(c,i,pick){const f=mkF(c,i);
- return `<${pick?`button type="button" class="bav" data-pick="${i}" aria-label="Trocar ${esc(c.n)}" title="Trocar lutador"`:'div class="bav"'}><div class="av"><span>${esc(c.n[0])}</span></div>${pick?'<svg class="bsw"><use href="#i-swap"/></svg>':""}</${pick?"button":"div"}>
+ return `<${pick?`button type="button" class="bav" data-bpick="${i}" aria-label="Trocar ${esc(c.n)}" title="Trocar lutador"`:'div class="bav"'}><div class="av"><span>${esc(c.n[0])}</span></div>${pick?'<svg class="bsw"><use href="#i-swap"/></svg>':""}</${pick?"button":"div"}>
  <div class="bid"><b class="bnm">${esc(c.n)}</b><span class="cap">${esc(c.w)}</span><span class="bhx">Hexis <b class="bhv">${fmt(sPot(c))}</b>${tierB(c)}</span></div>
  <div class="bmon"><div class="bml hp"><button type="button" class="cvb" data-conv="hp" data-i="${i}" aria-label="De onde vem a Vida" style="--cc:#2ee88a"><svg><use href="#i-vida"/></svg></button><div class="bbx"><i style="width:100%"></i><span><b class="bmv">${f.hp}</b><small>/${f.hp}</small></span></div></div>
  <div class="bml en"><button type="button" class="cvb" data-conv="en" data-i="${i}" aria-label="De onde vem a Energia" style="--cc:#7ff3ff"><svg><use href="#i-energia"/></svg></button><div class="bbx"><i style="width:100%"></i><span><b class="bmv">${f.en}</b><small>/${f.men}</small></span></div></div></div>
@@ -2712,7 +2712,7 @@ function pickFill(q){q=q.trim().toLowerCase();const cur=st.bsel[pkSide],ids=allI
  document.getElementById("pkG").innerHTML=ids.map(id=>{const c=P[id];return `<button type="button" class="pkc${id===cur?" on":""}" data-id="${id}" style="--fc:${c.c}"><div class="av"><span>${esc(c.n[0])}</span></div><b>${esc(c.n)}</b><small>${esc(c.w)}</small>${tierB(c)}</button>`}).join("")||`<p class="cap">Nada encontrado.</p>`}
 pickD.addEventListener("input",e=>{if(e.target.id==="pkQ")pickFill(e.target.value)});
 pickD.addEventListener("click",e=>{if(e.target===pickD||e.target.closest("[data-x]")){pickD.close();return}const b=e.target.closest(".pkc");if(!b)return;st.bsel[pkSide]=b.dataset.id;save();pickD.close();bStop();bRender()});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b){bStop();pickOpen(+b.dataset.pick)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bpick]");if(b){bStop();pickOpen(+b.dataset.bpick)}});
 function bBars(s){[bfa,bfb].forEach((el,i)=>{const [hp,mhp,en,men]=s[i],h=el.querySelector(".hp"),n=el.querySelector(".en");
  h.querySelector(".bfil").style.width=Math.max(0,hp/mhp*100)+"%";h.querySelector("b").textContent=Math.max(0,hp);h.classList.toggle("low",hp/mhp<.25);
  n.querySelector(".bfil").style.width=Math.min(100,en/men*100)+"%";n.querySelector("b").textContent=en})}
