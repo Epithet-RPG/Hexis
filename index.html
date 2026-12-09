@@ -832,8 +832,9 @@ body.opopen{overflow:hidden}
 .bst b{font-size:18px}.bmore summary{padding:2px}
 .arena.np{padding:24px 18px 18px}
 @media(max-width:860px){.bml .bmv{font-size:18px}.bbx{height:24px}.bml{grid-template-columns:24px minmax(0,1fr)}.bml .cvb{width:24px;height:24px}.bgrid>.arena.np{min-height:280px;height:auto}}
-/* contraste dos números nas barras (todas as fichas) */
-.bml .bbx>span{filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}.bml.hp .bbx .bmv{color:#053d20}.bml.hp .bbx small{color:#0a5a30}.bml.en .bbx .bmv{color:#04323b}.bml.en .bbx small{color:#08505c}.bml.hp.low .bbx .bmv{color:#fff}.bml.hp.low .bbx small{color:#ffd0d4}.bml.hp.low .bbx>span{filter:drop-shadow(0 1px 0 rgba(0,0,0,.8))}
+/* contraste dos números nas barras (todas as fichas): barra escura, número na cor viva */
+.bml.hp .bbx>i{background:linear-gradient(90deg,#0b2e1c,#13633a)}.bml.en .bbx>i{background:linear-gradient(90deg,#0d2c33,#16606b)}.bml.hp.low .bbx>i{background:linear-gradient(90deg,#3a0d12,#7a1f2a)}
+.bml .bbx>span{filter:drop-shadow(0 0 6px rgba(0,0,0,.35))}.bml.hp .bbx .bmv{color:#4dffa0}.bml.hp .bbx small{color:#7fd9a8}.bml.en .bbx .bmv{color:#7ff3ff}.bml.en .bbx small{color:#8fd3dc}.bml.hp.low .bbx .bmv{color:#ff8a94}.bml.hp.low .bbx small{color:#e3a3aa}
 </style>
 </head>
 <body>
