@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hexis · 6 variações da tela de Batalha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0d;--s1:#141418;--s2:#1b1b21;--line:#ffffff12;--line2:#ffffff1f;--ink:#ececf1;--mute:#9a9aa6;--dim:#6a6a75;--gold:#e7c25a;--hp:#2ee88a;--en:#7ff3ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#1a1226,transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif}
+.wrap{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:28px 0 60px}
+h1{margin:0;font:700 40px/1.1 Geist,system-ui,sans-serif;letter-spacing:-.03em}.lead{margin:8px 0 22px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--s1);width:max-content;max-width:100%}
+.tabs button{font:500 14px Geist,system-ui,sans-serif;color:var(--mute);background:none;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.note{margin:0 0 22px;color:var(--mute);font-size:14px;max-width:760px}.note b{color:var(--ink)}
+.v{display:none}.v.on{display:block}
+.card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#141419,#0f0f13)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{font:600 14px Geist,system-ui,sans-serif;color:var(--ink);background:var(--s2);border:1px solid var(--line2);border-radius:99px;padding:11px 18px;cursor:pointer}.btn.pri{background:#ececf1;color:#0a0a0d;border-color:transparent}
+/* avatar */
+.av{--sz:64px;width:var(--sz);height:var(--sz);border-radius:calc(var(--sz)*.26);position:relative;display:grid;place-items:center;color:#fff;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line2),0 10px 30px -12px var(--fc);font:600 calc(var(--sz)*.5)/1 Geist,system-ui,sans-serif}
+.av::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,var(--fc),transparent 78%),var(--s2)}.av::after{content:"";position:absolute;inset:0;background:radial-gradient(#000 1px,transparent 1.4px) 0 0/4px 4px;opacity:.5}.av span{position:relative;z-index:1;text-shadow:0 1px 0 #000}
+.px{height:.72em;fill:currentColor;overflow:visible}.pxw{display:inline-flex;align-items:flex-end}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vs .px{fill:url(#gPx)}.vs{font-size:34px;line-height:1}
+.nm{font:600 16px Geist,system-ui,sans-serif;color:var(--fc)}.hx{font-size:12px;color:var(--mute)}.hx b{color:var(--ink);font-weight:600}
+/* barras */
+.bar{height:6px;border-radius:99px;background:#ffffff10;overflow:hidden}.bar i{display:block;height:100%;border-radius:inherit;transition:width .4s ease}.bar.hp i{background:linear-gradient(90deg,#1f7a4a,var(--hp))}.bar.hp.low i{background:linear-gradient(90deg,#7a1f2a,#ff5a6a)}.bar.en i{background:linear-gradient(90deg,#2b4a8f,var(--en))}
+.ic{width:14px;height:14px;flex:none}.ic.h{color:var(--hp)}.ic.e{color:var(--en)}
+.num{font-size:17px;color:var(--ink)}.num small{font:12px Geist,system-ui,sans-serif;color:var(--dim)}
+/* expansível */
+details.fx{border-radius:inherit}details.fx>summary{list-style:none;cursor:pointer}details.fx>summary::-webkit-details-marker{display:none}
+.more{display:grid;gap:10px;padding:14px 16px 16px;border-top:1px solid var(--line)}.more h4{margin:0;font:600 12px Geist,system-ui,sans-serif;color:var(--mute)}
+.kit{display:flex;flex-wrap:wrap;gap:5px}.kit span{font-size:12px;padding:4px 9px;border-radius:8px;background:#ffffff08}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.st span{display:grid;gap:3px;font-size:11px;color:var(--mute);padding:7px 9px;border-radius:9px;background:#ffffff06}.st b{font-size:18px;color:var(--ink);font-weight:400}
+.chev{width:16px;height:16px;color:var(--dim);transition:rotate .2s}details[open] .chev{rotate:180deg}
+/* palco */
+.stage{position:relative;overflow:hidden}.fx-layer{position:absolute;inset:0;pointer-events:none}
+.tx{font:500 16px/1.5 Geist,system-ui,sans-serif;text-align:center;min-height:3em;color:var(--ink)}.tx b{font-weight:600}.tx .t{color:var(--tc,#c58bff);font-weight:600}
+.turn{font:500 12px Geist,system-ui,sans-serif;color:var(--dim);text-align:center}
+.f{transition:transform .25s}.f.atk.L{transform:translateX(18px)}.f.atk.R{transform:translateX(-18px)}.f.hurt{animation:hurt .35s}.f.ko{filter:grayscale(1);opacity:.35}
+@keyframes hurt{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}80%{transform:translateX(-2px)}}
+.pop{position:absolute;font-size:30px;color:#ff8a94;pointer-events:none;animation:up 1.1s ease-out forwards;z-index:3;filter:drop-shadow(0 2px 0 #000)}.pop.cr{color:#ffd166;font-size:38px}.pop.mi{color:#c6d2ff;font-size:16px}
+@keyframes up{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}15%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-46px)}}
+.beam{position:absolute;height:5px;border-radius:99px;transform-origin:0 50%;background:linear-gradient(90deg,transparent,var(--c) 35%,#fff 90%);box-shadow:0 0 14px var(--c);animation:beam .5s ease-out forwards}
+@keyframes beam{0%{clip-path:inset(0 100% 0 0)}45%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 70%);opacity:0}}
+.burst{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,#fff 0 10%,var(--c) 24%,transparent 62%);animation:burst .45s ease-out forwards}@keyframes burst{0%{transform:scale(.2)}100%{transform:scale(1.3);opacity:0}}
+.ring{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 16px var(--c);animation:ring .8s ease-out forwards}@keyframes ring{to{transform:scale(4.5);opacity:0}}
+.banner{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:4;display:grid;gap:4px;text-align:center;padding:14px 26px;border-radius:14px;background:#0c0c12;border:1px solid var(--line2);box-shadow:0 18px 50px -20px var(--fc)}.banner small{font-size:12px;color:var(--mute)}.banner .pxw{font-size:28px;color:var(--fc)}
+.top,.hd,.g{align-items:start!important}
+/* ===== V1: clássica limpa ===== */
+.v1 .top{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.fc1{border-radius:18px}.fc1 summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px}
+.fc1 .id{display:grid;gap:2px}.fc1 .hp1{display:grid;justify-items:end;gap:5px;width:110px}.fc1 .hp1 div{display:flex;align-items:center;gap:6px}.fc1 .bar{width:100%}
+.fc1.R summary{grid-template-columns:auto minmax(0,1fr) auto}.fc1.R .id{text-align:right;order:2}.fc1.R .av{order:3}.fc1.R .hp1{order:1;justify-items:start}.fc1.R .hp1 div{flex-direction:row-reverse}
+.v1 .stage{margin-top:16px;padding:26px 24px 22px;display:grid;gap:14px}
+.v1 .row{display:flex;justify-content:space-around;align-items:center;min-height:150px}
+.mon{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mon .side{display:grid;gap:6px}.mon .ln{display:grid;grid-template-columns:auto minmax(0,1fr) 4.6em;gap:8px;align-items:center}.mon .ln .num{text-align:right;font-size:15px}
+.mon .side.R .ln{grid-template-columns:4.6em minmax(0,1fr) auto}.mon .side.R .ln .num{text-align:left;order:-1}.mon .side.R .bar{direction:rtl}
+/* ===== V2: palco único, cartões nos cantos ===== */
+.v2 .stage{padding:18px}.v2 .hd{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start}
+.fc2 summary{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px}.fc2 summary:hover{background:#ffffff06}.fc2.R summary{flex-direction:row-reverse;text-align:right}.fc2 .more{border:1px solid var(--line);border-radius:14px;margin-top:6px;background:#0c0c10}
+.v2 .arena{display:flex;justify-content:space-around;align-items:center;height:190px}.v2 .arena .av{--sz:96px}
+.v2 .mon{padding:12px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:12px}
+/* ===== V3: barras de luta segmentadas ===== */
+.v3 .top{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.fc3 summary{display:flex;align-items:center;gap:12px;padding:12px 14px}.fc3.R summary{flex-direction:row-reverse;text-align:right}.fc3 .id{display:grid;gap:2px}
+.v3 .stage{margin-top:14px;padding:22px}.v3 .row{display:flex;justify-content:space-between;align-items:center;padding:10px 10%;min-height:170px}.v3 .row .av{--sz:88px}
+.seg{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;height:10px}.seg i{border-radius:2px;background:#ffffff10}.seg.hp i.on{background:var(--hp)}.seg.hp.low i.on{background:#ff5a6a}.seg.en{height:5px}.seg.en i.on{background:var(--en)}
+.m3{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-bottom:14px}.m3 .side{display:grid;gap:5px}.m3 .side.R .seg{direction:rtl}.m3 .mid{font-size:12px;color:var(--dim)}
+.m3 .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.m3 .side.R .lab{flex-direction:row-reverse}
+/* ===== V4: colunas laterais ===== */
+.v4 .g{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;gap:14px;align-items:start}
+.fc4{padding:0}.fc4 summary{display:grid;justify-items:center;gap:6px;padding:18px 12px;text-align:center}.fc4 .av{--sz:72px}.fc4 .hpm{display:grid;gap:5px;width:100%;margin-top:6px}.fc4 .hpm div{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.v4 .stage{padding:20px;display:grid;gap:12px;min-height:330px;align-content:space-between}.v4 .row{display:flex;justify-content:space-around;align-items:center;min-height:170px}.v4 .row .av{--sz:84px}
+/* ===== V5: placar central ===== */
+.v5 .top{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fc5 summary{display:flex;align-items:center;gap:12px;padding:12px 14px}.fc5.R summary{flex-direction:row-reverse;text-align:right}.fc5 .id{display:grid;gap:1px;flex:1}
+.v5 .stage{margin-top:14px;padding:22px}.v5 .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;min-height:170px}.v5 .row .av{--sz:92px}
+.sb{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:4px auto 14px;width:min(560px,100%)}.sb .n{font-size:40px;line-height:1}.sb .n.L{text-align:right}.sb .c{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--dim)}
+.sb .sub{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute)}.sb .L .sub{justify-content:flex-end}
+.sb .side{display:grid;gap:6px}.sb .side.L{justify-items:end}
+/* ===== V6: compacto (mobile-first) ===== */
+.v6 .box{max-width:460px;margin:0 auto}
+.v6 .top{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc6 summary{display:flex;align-items:center;gap:10px;padding:10px}.fc6 .av{--sz:44px}.fc6 .id{display:grid;min-width:0}.fc6 .nm{font-size:14px}
+.v6 .stage{margin-top:8px;padding:16px}.v6 .row{display:flex;justify-content:space-around;align-items:center;height:150px}.v6 .row .av{--sz:72px}
+.v6 .mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}.v6 .mini .side{display:grid;gap:4px}.v6 .mini .l{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}.v6 .mini .num{font-size:14px}
+.v6 .tx{font-size:15px}
+@media(max-width:760px){.v1 .top,.v3 .top{grid-template-columns:1fr}.v1 .top .vs,.v3 .top .vs{justify-self:center;font-size:24px}.v4 .g{grid-template-columns:1fr 1fr}.v4 .stage{grid-column:1/-1;order:3}.v5 .top{grid-template-columns:1fr}.mon{gap:14px}.fc1 .hp1{width:80px}}
+@media(prefers-reduced-motion:reduce){.pop,.beam,.burst,.ring{animation-duration:.01s}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gPx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient>
+<symbol id="h" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="e" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="cv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
+<div class="wrap">
+<h1>Batalha</h1><p class="lead">Seis leituras da sua ideia. Clique num lutador para expandir; as lutas rodam sozinhas.</p>
+<div class="tabs" id="tabs"></div><p class="note" id="note"></p>
+<div id="views"></div>
+</div>
+<script>
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+const PXF={"A":"01110100011000111111100011000110001","B":"11110100011000111110100011000111110","C":"01110100011000010000100001000101110","D":"11110100011000110001100011000111110","E":"11111100001000011110100001000011111","F":"11111100001000011110100001000010000","G":"01110100011000010111100011000101111","H":"10001100011000111111100011000110001","I":"01110001000010000100001000010001110","J":"00111000100001000010000101001001100","K":"10001100101010011000101001001010001","L":"10000100001000010000100001000011111","M":"10001110111010110101100011000110001","N":"10001100011100110101100111000110001","O":"01110100011000110001100011000101110","P":"11110100011000111110100001000010000","Q":"01110100011000110001101011001001101","R":"11110100011000111110101001001010001","S":"01111100001000001110000010000111110","T":"11111001000010000100001000010000100","U":"10001100011000110001100011000101110","V":"10001100011000110001100010101000100","W":"10001100011000110101101011010101010","X":"10001100010101000100010101000110001","Y":"10001100010101000100001000010000100","Z":"11111000010001000100010001000011111","0":"01110100011001110101110011000101110","1":"00100011000010000100001000010001110","2":"01110100010000100010001000100011111","3":"11110000010000101110000010000111110","4":"00010001100101010010111110001000010","5":"11111100001111000001000011000101110","6":"00110010001000011110100011000101110","7":"11111000010001000100010000100001000","8":"01110100011000101110100011000101110","9":"01110100011000101111000010001001100"};
+const PXS={",":[2,"00000000110110"],".":[1,"0000001"],"·":[1,"0001000"],"-":[3,"000000000111000000000"],"+":[3,"000000010111010000000"],"!":[1,"1111101"],"'":[1,"1100000"],"/":[3,"001001010010100100100"],":":[1,"0100010"],"×":[3,"000000101010101000000"]," ":[2,"00000000000000"]};
+function pxSvg(str){let x=0,rc="";str=str.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();for(const ch of str){let w=5,b=PXF[ch];if(!b){const sp=PXS[ch];if(!sp)return null;[w,b]=sp}
+  for(let i=0;i<b.length;i++)if(b[i]==="1")rc+=`<rect x="${x+i%w}" y="${Math.floor(i/w)}" width=".88" height=".88"/>`;x+=w+1}
+ return `<svg class="px" viewBox="0 0 ${Math.max(1,x-1)} 7" style="width:${(Math.max(1,x-1)/7*.72).toFixed(3)}em" aria-hidden="true">${rc}</svg><span class="sr">${esc(str)}</span>`}
+
+const F=[{n:"Goku",w:"Dragon Ball",c:"#ff8a1f",hx:"79,8",mhp:283,men:180,kit:["Kamehameha","Genki Dama","Kaioken","Teleporte Instantâneo","Combo Saiyajin","Barreira de Ki"]},
+ {n:"Luffy",w:"One Piece",c:"#e0283c",hx:"73",mhp:289,men:122,kit:["Gomu Gomu no Gatling","Gear Second","Gear Third","Haki do Rei","Red Hawk"]}];
+const SCRIPT=[[0,"tech","Kamehameha",-38,-30],[1,"hit","Gomu Gomu no Gatling",-26,-8],[0,"miss","Combo Saiyajin",0,-6],[1,"law","Gear Second",0,-20],[1,"crit","Red Hawk",-52,-18],[0,"hit","Combo Saiyajin",-30,-6],[0,"tech","Kamehameha",-44,-30],[1,"hit","Gomu Gomu no Gatling",-24,-8],[0,"tech","Genki Dama",-120,-60],[0,"crit","Combo Saiyajin",-60,-6]];
+const NOTES=[
+ "<b>1 · Clássica limpa.</b> Cartões compactos (ícone, nome, Hexis, vida curta à direita) que expandem com arsenal e números. Palco abaixo: quadradinhos no alto, efeitos no meio, monitor de Vida/Energia e a narração embaixo.",
+ "<b>2 · Palco único.</b> Os cartões viram o cabeçalho do próprio palco, sem caixa separada em cima. Tudo numa peça só; clique no nome para abrir os detalhes.",
+ "<b>3 · Barras de luta.</b> Igual à 1, mas o monitor usa barras segmentadas em blocos, no espírito da fonte pixel do site.",
+ "<b>4 · Colunas laterais.</b> Os lutadores ficam em colunas fixas dos lados do palco, como fichas. O centro fica livre só para o combate.",
+ "<b>5 · Placar central.</b> A vida vira um placar grande em pixel no centro, entre os dois. Energia aparece pequena embaixo de cada número.",
+ "<b>6 · Compacto.</b> Pensada primeiro para o celular: cartões pequenos lado a lado, monitor em uma linha por lutador e narração curta."];
+const pxs=t=>pxSvg(String(t))||t;
+const AV=(c,sz)=>`<div class="av" style="--fc:${c.c}${sz?`;--sz:${sz}px`:""}"><span>${c.n[0]}</span></div>`;
+const CHEV=`<svg class="chev"><use href="#cv"/></svg>`;
+const MORE=(c,i)=>`<div class="more"><h4>Arsenal · ${c.kit.length} técnicas</h4><div class="kit">${c.kit.map(k=>`<span>${k}</span>`).join("")}</div><h4>Nesta luta</h4><div class="st" data-st="${i}"></div></div>`;
+const vb=(cls,p)=>`<div class="bar ${cls}"><i style="width:${p}%"></i></div>`;
+function views(){const [A,B]=F,V=[];
+ /* 1 */
+ const fc1=(c,i)=>`<details class="fx card fc1 ${i?"R":""}" style="--fc:${c.c}"><summary>${AV(c)}<div class="id"><span class="nm">${c.n}</span><span class="hx">Hexis <b>${c.hx}</b></span></div><div class="hp1"><div><svg class="ic h"><use href="#h"/></svg><span class="num" data-hpn="${i}">${pxs(c.mhp)}</span></div>${vb("hp",100).replace('class="bar hp"',`class="bar hp" data-hpb="${i}"`)}</div></summary>${MORE(c,i)}</details>`;
+ const mon=`<div class="mon">${[0,1].map(i=>`<div class="side ${i?"R":""}"><div class="ln"><svg class="ic h"><use href="#h"/></svg><div class="bar hp" data-hpb="${i}"><i></i></div><span class="num" data-hpn="${i}"></span></div><div class="ln"><svg class="ic e"><use href="#e"/></svg><div class="bar en" data-enb="${i}"><i></i></div><span class="num" data-enn="${i}"></span></div></div>`).join("")}</div>`;
+ V.push(`<div class="top">${fc1(A,0)}<div class="vs">${pxs("VS")}</div>${fc1(B,1)}</div><div class="card stage"><div class="row">${[0,1].map(i=>`<div class="f ${i?"R":"L"}" data-f="${i}">${AV(F[i],104)}</div>`).join("")}</div>${mon}<div class="turn" data-turn></div><div class="tx" data-tx></div><div class="fx-layer"></div></div>`);
+ /* 2 */
+ const fc2=(c,i)=>`<details class="fx fc2 ${i?"R":""}" style="--fc:${c.c}"><summary>${AV(c,40)}<div><div class="nm">${c.n}</div><div class="hx">Hexis <b>${c.hx}</b></div></div>${CHEV}</summary>${MORE(c,i)}</details>`;
+ V.push(`<div class="card stage"><div class="hd">${fc2(A,0)}<div class="vs" style="font-size:26px;padding-top:12px">${pxs("VS")}</div>${fc2(B,1)}</div><div class="arena">${[0,1].map(i=>`<div class="f ${i?"R":"L"}" data-f="${i}">${AV(F[i])}</div>`).join("")}</div>${mon}<div class="turn" data-turn></div><div class="tx" data-tx></div><div class="fx-layer"></div></div>`);
+ /* 3 */
+ const fc3=(c,i)=>`<details class="fx card fc3 ${i?"R":""}" style="--fc:${c.c}"><summary>${AV(c,52)}<div class="id"><span class="nm">${c.n}</span><span class="hx">Hexis <b>${c.hx}</b></span></div><span style="flex:1"></span>${CHEV}</summary>${MORE(c,i)}</details>`;
+ const segs=(k,i)=>`<div class="seg ${k}" data-seg="${k}${i}">${"<i></i>".repeat(20)}</div>`;
+ V.push(`<div class="top">${fc3(A,0)}<div class="vs">${pxs("VS")}</div>${fc3(B,1)}</div><div class="card stage"><div class="row">${[0,1].map(i=>`<div class="f ${i?"R":"L"}" data-f="${i}">${AV(F[i])}</div>`).join("")}</div><div class="m3">${[0,1].map(i=>`<div class="side ${i?"R":""}"><div class="lab"><span style="color:${F[i].c}">${F[i].n}</span><span class="num" data-hpn="${i}"></span></div>${segs("hp",i)}${segs("en",i)}</div>`).join('<div class="mid" data-turn></div>')}</div><div class="tx" data-tx></div><div class="fx-layer"></div></div>`);
+ /* 4 */
+ const fc4=(c,i)=>`<details class="fx card fc4" style="--fc:${c.c}"><summary>${AV(c)}<span class="nm">${c.n}</span><span class="hx">Hexis <b>${c.hx}</b></span><div class="hpm"><div><svg class="ic h"><use href="#h"/></svg><span class="num" data-hpn="${i}"></span></div><div class="bar hp" data-hpb="${i}"><i></i></div><div><svg class="ic e"><use href="#e"/></svg><span class="num" data-enn="${i}"></span></div><div class="bar en" data-enb="${i}"><i></i></div></div>${CHEV}</summary>${MORE(c,i).replace('class="st"','class="st" style="grid-template-columns:1fr 1fr"')}</details>`;
+ V.push(`<div class="g">${fc4(A,0)}<div class="card stage"><div class="row">${[0,1].map(i=>`<div class="f ${i?"R":"L"}" data-f="${i}">${AV(F[i])}</div>`).join(`<div class="vs" style="font-size:24px">${pxs("VS")}</div>`)}</div><div class="turn" data-turn></div><div class="tx" data-tx></div><div class="fx-layer"></div></div>${fc4(B,1)}</div>`);
+ /* 5 */
+ const fc5=(c,i)=>`<details class="fx card fc5 ${i?"R":""}" style="--fc:${c.c}"><summary>${AV(c,48)}<div class="id"><span class="nm">${c.n}</span><span class="hx">${c.w} · Hexis <b>${c.hx}</b></span></div>${CHEV}</summary>${MORE(c,i)}</details>`;
+ V.push(`<div class="top">${fc5(A,0)}${fc5(B,1)}</div><div class="card stage"><div class="row">${[0,1].map(i=>`<div class="f ${i?"R":"L"}" data-f="${i}">${AV(F[i])}</div>`).join(`<div class="vs">${pxs("VS")}</div>`)}</div><div class="sb">${[0,1].map(i=>`<div class="side ${i?"R":"L"}"><span class="n ${i?"R":"L"}" style="color:${F[i].c}" data-hpn="${i}"></span><span class="sub"><svg class="ic e"><use href="#e"/></svg><span class="num" data-enn="${i}" style="font-size:13px"></span></span></div>`).join('<div class="c"><svg class="ic h" style="width:20px;height:20px"><use href="#h"/></svg><span data-turn></span></div>')}</div><div class="tx" data-tx></div><div class="fx-layer"></div></div>`);
+ /* 6 */
+ const fc6=(c,i)=>`<details class="fx card fc6" style="--fc:${c.c}"><summary>${AV(c)}<div class="id"><span class="nm">${c.n}</span><span class="hx">Hexis <b>${c.hx}</b></span></div></summary>${MORE(c,i).replace('class="st"','class="st" style="grid-template-columns:1fr 1fr"')}</details>`;
+ V.push(`<div class="box"><div class="top">${fc6(A,0)}${fc6(B,1)}</div><div class="card stage"><div class="row">${[0,1].map(i=>`<div class="f ${i?"R":"L"}" data-f="${i}">${AV(F[i])}</div>`).join("")}</div><div class="mini">${[0,1].map(i=>`<div class="side"><div class="l"><svg class="ic h"><use href="#h"/></svg><span class="num" data-hpn="${i}"></span></div><div class="bar hp" data-hpb="${i}"><i></i></div><div class="bar en" data-enb="${i}" style="height:3px"><i></i></div></div>`).join("")}</div><div class="turn" data-turn></div><div class="tx" data-tx></div><div class="fx-layer"></div></div></div>`);
+ return V}
+const V=views(),vs=document.getElementById("views"),tabs=document.getElementById("tabs"),note=document.getElementById("note");
+vs.innerHTML=V.map((h,i)=>`<section class="v v${i+1}" data-v="${i}">${h}<div class="btns"><button class="btn pri" data-again>Lutar de novo</button><button class="btn" data-pick>Quero essa</button></div></section>`).join("");
+tabs.innerHTML=V.map((_,i)=>`<button type="button" data-t="${i}">Variação ${i+1}</button>`).join("");
+let cur=0,timer=null;
+function show(i){cur=i;document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",+s.dataset.v===i));tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.t===i));note.innerHTML=NOTES[i];run()}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.t)});
+vs.addEventListener("click",e=>{if(e.target.closest("[data-again]"))run();if(e.target.closest("[data-pick]")){e.target.closest("[data-pick]").textContent=`Variação ${cur+1} escolhida ✓`}});
+/* motor de demonstração */
+function run(){clearTimeout(timer);const root=document.querySelector(".v.on"),S=F.map(c=>({hp:c.mhp,en:c.men,rec:0,cau:0,ac:0,es:0}));let k=0;
+ root.querySelectorAll(".banner").forEach(b=>b.remove());root.querySelectorAll(".f").forEach(f=>f.className="f "+(f.dataset.f==="1"?"R":"L"));
+ const set=(sel,fn)=>root.querySelectorAll(sel).forEach(fn);
+ const paint=()=>{[0,1].forEach(i=>{const s=S[i],c=F[i],hp=Math.max(0,s.hp),hpP=hp/c.mhp*100,enP=s.en/c.men*100;
+  set(`[data-hpn="${i}"]`,el=>el.innerHTML=el.classList.contains("n")?pxs(hp):`${pxs(hp)}<small>/${c.mhp}</small>`);
+  set(`[data-enn="${i}"]`,el=>el.innerHTML=`${pxs(s.en)}<small>/${c.men}</small>`);
+  set(`[data-hpb="${i}"]`,el=>{el.querySelector("i").style.width=hpP+"%";el.classList.toggle("low",hpP<25)});set(`[data-enb="${i}"]`,el=>el.querySelector("i").style.width=enP+"%");
+  set(`[data-seg="hp${i}"]`,el=>{el.classList.toggle("low",hpP<25);[...el.children].forEach((b,j)=>b.classList.toggle("on",j<Math.ceil(hpP/5)))});
+  set(`[data-seg="en${i}"]`,el=>[...el.children].forEach((b,j)=>b.classList.toggle("on",j<Math.ceil(enP/5))));
+  set(`[data-st="${i}"]`,el=>el.innerHTML=`<span>Recebido<b>${pxs(s.rec)}</b></span><span>Causado<b>${pxs(s.cau)}</b></span><span>Acertos<b>${pxs(s.ac)}</b></span><span>Esquivas<b>${pxs(s.es)}</b></span>`)})};
+ const tx=(h,t)=>{set("[data-tx]",el=>el.innerHTML=h);set("[data-turn]",el=>el.textContent=t)};
+ paint();tx(`<b style="color:${F[0].c}">Goku</b> contra <b style="color:${F[1].c}">Luffy</b>. Prepare-se…`,"Início");
+ const layer=root.querySelector(".fx-layer"),ctr=i=>{const a=layer.getBoundingClientRect(),r=root.querySelector(`.f[data-f="${i}"] .av`).getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2,r.height]};
+ const add=(cls,x,y,c,txt,fn)=>{const d=document.createElement(txt!=null?"span":"i");d.className=cls;d.style.left=x+"px";d.style.top=y+"px";d.style.setProperty("--c",c);if(txt!=null)d.innerHTML=pxs(txt);if(fn)fn(d);layer.appendChild(d);setTimeout(()=>d.remove(),1200)};
+ const step=()=>{if(k>=SCRIPT.length){const w=0,c=F[w];root.querySelector(`.f[data-f="1"]`).classList.add("ko");const b=document.createElement("div");b.className="banner";b.style.setProperty("--fc",c.c);b.innerHTML=`<small>Nocaute · turno ${k}</small>${pxs(c.n+" vence")}`;layer.appendChild(b);tx(`<b style="color:${c.c}">Goku</b> vence por nocaute no turno ${k}.`,`Turno ${k}`);return}
+  const [a,kd,t,dmg,cost]=SCRIPT[k++],d=1-a,A=F[a],sa=S[a],sd=S[d],fa=root.querySelector(`.f[data-f="${a}"]`),fd=root.querySelector(`.f[data-f="${d}"]`);sa.en=Math.max(0,sa.en+cost);
+  const nm=i=>`<b style="color:${F[i].c}">${F[i].n}</b>`,tq=`<span class="t" style="--tc:${kd==="tech"?"#6c8cff":kd==="law"?"#c58bff":"#ff8a94"}">${t}</span>`;
+  const [x,y,h]=ctr(d),[ax,ay]=ctr(a);
+  if(kd==="miss"){sd.es++;tx(`${nm(a)} tenta ${tq}, mas ${nm(d)} esquiva.`,`Turno ${k}`);fa.classList.add("atk");add("pop mi",x,y-h/2,"#fff","Esquiva")}
+  else if(kd==="law"){tx(`${nm(a)} ativa ${tq}.`,`Turno ${k}`);add("ring",ax,ay,A.c)}
+  else{sd.hp+=dmg;sd.rec-=dmg;sa.cau-=dmg;sa.ac++;tx(`${nm(a)} acerta ${tq}${kd==="crit"?" <b style='color:#ffd166'>crítico</b>":""}: <b>${dmg}</b>.`,`Turno ${k}`);fa.classList.add("atk");
+   if(kd==="tech")add("beam",ax,ay,A.c,null,el=>{el.style.width=Math.hypot(x-ax,y-ay)+"px";el.style.transform=`rotate(${Math.atan2(y-ay,x-ax)}rad)`});
+   setTimeout(()=>{fd.classList.add("hurt");add("burst",x,y,kd==="tech"?A.c:"#fff");add("pop"+(kd==="crit"?" cr":""),x,y-h/2,"#fff",dmg)},kd==="tech"?230:140)}
+  paint();setTimeout(()=>{fa.classList.remove("atk");fd.classList.remove("hurt")},500);timer=setTimeout(step,1050)};
+ timer=setTimeout(step,900)}
+show(0);
+</script></body></html>
