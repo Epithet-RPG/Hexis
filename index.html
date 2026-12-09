@@ -826,12 +826,14 @@ body.opopen{overflow:hidden}
 .bmon{gap:6px;margin-top:4px}.bml{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center}.bml .cvb{width:28px;height:28px;border-radius:8px}
 .bbx{position:relative;height:28px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden}.bbx>i{position:absolute;inset:0 auto 0 0;border-radius:inherit;transition:width .35s ease}
 .bml.hp .bbx>i{background:linear-gradient(90deg,#16683f,#2ee88a)}
-.bml.hp .bbx>span{filter:none}.bml.hp .bml .bmv,.bml.hp .bmv{color:#06341c}.bml.hp .bbx small{color:#0b4a28}.bml.hp.low .bbx>i{background:linear-gradient(90deg,#6b1a22,#ff5a6a)}.bml.en .bbx>i{background:linear-gradient(90deg,#1f6f7d,#46e3ee)}
+.bml.hp.low .bbx>i{background:linear-gradient(90deg,#6b1a22,#ff5a6a)}.bml.en .bbx>i{background:linear-gradient(90deg,#1f6f7d,#46e3ee)}
 .bbx>span{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;gap:3px;padding:0 9px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.85)) drop-shadow(0 0 4px rgba(0,0,0,.45))}
 .bml .bmv{font:400 22px/1 Geist,sans-serif;color:#fff}.bml.hp .bmv,.bml.en .bmv{color:#fff}.bbx small{font:500 11px Geist,sans-serif;color:rgba(255,255,255,.75)}
 .bst b{font-size:18px}.bmore summary{padding:2px}
 .arena.np{padding:24px 18px 18px}
 @media(max-width:860px){.bml .bmv{font-size:18px}.bbx{height:24px}.bml{grid-template-columns:24px minmax(0,1fr)}.bml .cvb{width:24px;height:24px}.bgrid>.arena.np{min-height:280px;height:auto}}
+/* contraste dos números nas barras (todas as fichas) */
+.bml .bbx>span{filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}.bml.hp .bbx .bmv{color:#053d20}.bml.hp .bbx small{color:#0a5a30}.bml.en .bbx .bmv{color:#04323b}.bml.en .bbx small{color:#08505c}.bml.hp.low .bbx .bmv{color:#fff}.bml.hp.low .bbx small{color:#ffd0d4}.bml.hp.low .bbx>span{filter:drop-shadow(0 1px 0 rgba(0,0,0,.8))}
 </style>
 </head>
 <body>
