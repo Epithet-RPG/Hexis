@@ -73,6 +73,17 @@ Cada ponta do Tellus tem uma ponta-gêmea no Aether que a amplifica (o **Espelho
 | Nanatsu no Taizai | 3 |
 | Tensei Slime | 5 |
 | Attack on Titan | 1 |
+| Kung Fu Panda | 3 |
+| God of War | 3 |
+| DC | 3 |
+| Marvel | 3 |
+| Madoka Magica | 3 |
+| Invencível | 2 |
+| Super Mario | 3 |
+| Kirby | 3 |
+| Bob Esponja | 2 |
+| Tom e Jerry | 1 |
+| Disney | 2 |
 
 Escala do Hyper: 10 comum · 30 treinado · 50 elite · 70 topo da obra · 90 ápice · 100 divino (fora do ringue padrão).
 
@@ -151,7 +162,7 @@ Ver `IDEIAS.md`.
 
 ## 11. Técnicas
 
-Catálogo de cerca de 390 técnicas (página **Técnicas** do site). Cada uma tem:
+Catálogo de cerca de 710 técnicas (página **Técnicas** do site). Cada uma tem:
 
 | Propriedade | O que é |
 |---|---|

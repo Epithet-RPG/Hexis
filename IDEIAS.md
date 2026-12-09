@@ -14,7 +14,7 @@
 - Ajustar custos e potências das técnicas depois de mais testes.
 
 ## Já feito
-Gerador gacha por etapas · tela do sistema (Tellus, Aether, Hexis) · ícones de condições e Leis · arena visual na batalha · chave do campeonato com arrastar e zoom · simulador de batalha · catálogo de técnicas · personagens de Sonic · perfil de cada personagem · torneio · ranking geral.
+Franquias novas: God of War, DC, Marvel, Madoka Magica, Invencível, Super Mario, Kirby, Bob Esponja, Tom e Jerry e Disney, mais A Verdade e o Pai em Fullmetal (49 personagens, calibrados no simulador) · Gerador gacha por etapas · tela do sistema (Tellus, Aether, Hexis) · ícones de condições e Leis · arena visual na batalha · chave do campeonato com arrastar e zoom · simulador de batalha · catálogo de técnicas · personagens de Sonic · perfil de cada personagem · torneio · ranking geral.
 
 ## Em espera: sugestões com implementação alpha por IA
 
