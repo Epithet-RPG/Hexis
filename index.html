@@ -667,14 +667,23 @@ body.opopen{overflow:hidden}
 .alpha{display:grid;gap:8px;padding:12px;border:1px dashed #c58bff88;border-radius:12px;background:#c58bff0d}.alb{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#c58bff}.alc{display:grid;gap:3px}
 #sgtipo{justify-self:start}
 @media(max-width:700px){.opmh{grid-template-columns:auto minmax(0,1fr)}.opmn{grid-column:1/-1}.opfig,.opg{grid-template-columns:1fr}.opmb{padding:18px}}
-.rsw{display:flex;align-items:center;gap:12px;justify-self:start}.rsw label{display:grid;gap:1px;cursor:pointer}.rsw b{font:600 14.5px Geist,sans-serif}.rsw .cap{font-size:12.5px}
-#rmode{flex:none;width:52px;height:30px;border-radius:99px;border:1px solid var(--line2);background:rgba(0,0,0,.35);position:relative;cursor:pointer;padding:0;transition:background .2s}
-#rmode i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:transform .2s,background .2s}
-#rmode[aria-checked=true]{background:linear-gradient(90deg,#6c8cff55,#c58bff55)}#rmode[aria-checked=true] i{transform:translateX(22px);background:#fff}
-#rmode:focus-visible{outline:2px solid #7ff3ff;outline-offset:2px}
 /* passe 1: espaçamento e responsivo */
 @media(max-width:620px){#schips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}#schips::-webkit-scrollbar{display:none}#schips .chip{flex:none}}
 @media(max-width:560px){.hfig{max-height:220px;max-width:220px}}
+/* caixa do tipo de luta e textos enxutos */
+.rbox{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);cursor:pointer;user-select:none;flex:none}
+.rbox:hover{border-color:var(--line2)}
+.psw{flex:none;width:40px;height:24px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.06);position:relative;cursor:pointer;padding:0;transition:background .2s}
+.psw i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--mute);transition:transform .2s,background .2s}
+.psw[aria-checked=true]{background:linear-gradient(90deg,#6c8cff66,#c58bff66)}.psw[aria-checked=true] i{transform:translateX(16px);background:#fff}
+.psw:focus-visible,.rinfo:focus-visible{outline:2px solid #7ff3ff;outline-offset:2px}
+.rbt{display:grid;line-height:1.2;min-width:118px}.rbt b{font:600 13.5px Geist,sans-serif}.rbt small{font-size:12px;color:var(--mute)}
+.rinfo{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:600 13px Geist,sans-serif;cursor:pointer}.rinfo:hover{color:var(--ink)}
+.bar0l{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filt .rbox{justify-self:start}
+.lnk{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.term{border-bottom-color:transparent}.term::after{content:none}.term:hover{border-bottom-color:currentColor}
+#blog:empty{display:none}
 </style>
 </head>
 <body>
@@ -747,7 +756,7 @@ body.opopen{overflow:hidden}
   <section class="hero">
     <div class="htx">
       <h1 class="big">Todos os lutadores, a mesma régua.</h1>
-      <p class="lead">Um sistema que unifica as energias de universos diferentes. Cada personagem mantém suas técnicas e capacidades, mas entra na arena com corpo e energia equalizados. A luta fica justa, sem as distorções do powerscaling.</p>
+      <p class="lead">Personagens de universos diferentes, medidos na mesma régua de corpo e energia. A luta fica justa, sem as distorções do powerscaling.</p>
       <div class="cta"><a class="btn pri" href="#comparar">Comparar personagens</a><a class="btn" href="#personagens">Ver elenco</a></div>
     </div>
     <div class="hfig"><canvas id="heroC" aria-hidden="true"></canvas><svg class="hsig" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><g transform="rotate(90 100 100)"><path d="M100 22 167.5 139H32.5Z" fill="none" stroke="url(#hgM)" stroke-width="4.4" stroke-linejoin="round"/><path d="M100 178 32.5 61h135Z" fill="none" stroke="url(#hgM)" stroke-width="4.4" stroke-linejoin="round"/><path class="flr" d="M100 22 167.5 139H32.5Z" fill="none" stroke="#4c7dff" stroke-width="5.2" stroke-linejoin="round"/><path class="fll" d="M100 178 32.5 61h135Z" fill="none" stroke="#ff4757" stroke-width="5.2" stroke-linejoin="round"/></g><path d="M100 86 112.12 107H87.88Z" fill="url(#hgM)"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="7s" repeatCount="indefinite"/></path></svg></div>
@@ -755,7 +764,7 @@ body.opopen{overflow:hidden}
   <section class="three">
     <article class="card pill3" style="--c:var(--t)" data-lore="t" tabindex="0" role="button"><svg><use href="#iT"/></svg><h3>Tellus</h3><p>O corpo como receptáculo. Uma máquina de carne, medida sem nenhuma energia.</p><span class="go">Abrir →</span></article>
     <article class="card pill3" style="--c:var(--a)" data-lore="a" tabindex="0" role="button"><svg><use href="#iA"/></svg><h3>Aether</h3><p>O combustível de magias e poderes. Ki, chakra, haki ou nen, tudo vira uma moeda só.</p><span class="go">Abrir →</span></article>
-    <article class="card pill3 pot" style="--c:var(--p)" data-lore="h" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Hexis</h3><p>Corpo e energia juntos, mais as condições. O tamanho real do personagem na arena.</p><span class="go">Abrir →</span></article>
+    <article class="card pill3 pot" style="--c:var(--p)" data-lore="h" tabindex="0" role="button"><svg><use href="#iP"/></svg><h3>Hexis</h3><p>Corpo e energia juntos, na mesma régua para todos.</p><span class="go">Abrir →</span></article>
   </section>
   <section class="how">
     <h2 class="sec">Como funciona</h2>
@@ -775,15 +784,15 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="personagens">
   <h1 class="pt">Personagens</h1>
-  <p class="lead">Busque por nome, obra ou Lei. Escolha primeiro o Lado A e depois o Lado B.</p>
+  <p class="lead">Escolha dois lutadores para comparar.</p>
   <div class="pickbar" id="pickbar"></div>
-  <div class="filt"><input id="rq" type="search" placeholder="Busque por nome, obra, Lei, condição ou tier. Ex.: naruto, tier ss, comunidade" autocomplete="off"><div class="rsw"><button type="button" role="switch" id="rmode" aria-checked="true" aria-label="Leitura pura"><i></i></button><label for="rmode"><b id="rmodeT">Pura</b><span class="cap" id="rmodeD"></span></label></div><div class="chips" id="schips" role="group" aria-label="Ordenar"></div></div>
+  <div class="filt"><input id="rq" type="search" placeholder="Nome, obra, Lei ou tier (ex.: tier ss)" autocomplete="off"><div class="rbox" title="Alternar o tipo de luta"><button type="button" class="psw" role="switch" aria-checked="true" aria-label="Luta pura"><i></i></button><span class="rbt"><b>Pura</b><small>só Tellus e Aether</small></span><button type="button" class="rinfo" data-info="Luta pura" aria-label="O que é luta pura?">?</button></div><div class="chips" id="schips" role="group" aria-label="Ordenar"></div></div>
   <div class="grid" id="grid"></div>
 </main>
 
 <main class="wrap page" data-page="opiniao">
   <h1 class="pt">Opinião do público</h1>
-  <p class="lead">Procure um personagem. Se ele já está no Hexis, veja os atributos e diga se o balanceamento está certo. Se ainda não está, sugira que ele entre.</p>
+  <p class="lead">Diga se o balanceamento está certo ou sugira quem falta.</p>
   <div class="opq"><input id="oq" class="gin" type="search" placeholder="Nome do personagem" autocomplete="off" maxlength="40" aria-label="Nome do personagem"></div>
   <div id="ores"></div>
   <div class="optw"><section><h2 class="sec">Mais pedidos</h2><div id="osug"></div></section><section><h2 class="sec">Balanceamento segundo o público</h2><div id="ovot"></div></section></div>
@@ -793,7 +802,7 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="torneio">
   <h1 class="pt">Campeonato</h1>
-  <p class="lead">Chave eliminatória no estilo copa, com até 32 lutadores, incluindo os criados por você e pela comunidade. Cada confronto é uma melhor de três. Clique numa vaga para escolher o lutador ou para trocá-la de lugar com outra.</p>
+  <p class="lead">Chave de até 32 lutadores, melhor de três. Clique numa vaga para escolher quem entra.</p>
   <div class="bctl"><div class="seg" id="tsize" role="group" aria-label="Tamanho"><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button></div><div class="seg" id="tmode" role="group" aria-label="Modo"><button type="button" data-m="livre">Livre</button><button type="button" data-m="tier">Por tier</button><button type="button" data-m="niv">Nivelador</button></div><select id="ttier" class="gin tsel" aria-label="Tier do campeonato" hidden></select><button type="button" class="btn" id="tdraw">Sortear tudo</button><button type="button" class="btn" id="tfillr">Preencher vagas livres</button><button type="button" class="btn" id="tclear">Limpar</button><button type="button" class="btn pri" id="trun">Começar campeonato</button></div>
   <p class="cap" id="tpart" style="margin-top:12px"></p>
   <div class="tpick" id="tpick" hidden></div>
@@ -802,7 +811,7 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="ranking">
   <h1 class="pt">Ranking</h1>
-  <p class="lead">Cada personagem enfrenta todos os outros 20 vezes, alternando os lados. A coluna Δ compara a posição real com a posição esperada pelo Hexis: um ▲ grande indica alguém mais forte em luta do que os números sugerem.</p>
+  <p class="lead">Todos contra todos, 20 lutas cada. O Δ mostra quem luta melhor do que o Hexis prevê.</p>
   <div class="bctl"><button type="button" class="btn pri" id="rkgo">Calcular ranking</button><span class="cap" id="rkst"></span></div>
   <div class="rkbar"><i id="rkp"></i></div>
   <div class="card rkt" id="rkt"></div>
@@ -810,7 +819,7 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="tecnicas">
   <h1 class="pt">Técnicas</h1>
-  <p class="lead">O arsenal usado no simulador e no gerador. Cada técnica tem tipo, potência, custo de energia (em % do Fôlego), precisão e efeito. As genéricas podem cair para personagens criados, sempre dentro da mesma afinidade.</p>
+  <p class="lead">O arsenal do simulador e do gerador de personagens.</p>
   <div class="tfil"><input id="tsq" class="gin" type="search" placeholder="Buscar técnica, tema ou personagem" autocomplete="off"><select id="tsrc" class="gin" aria-label="Origem"></select><select id="ttag" class="gin" aria-label="Tema"></select></div>
   <div class="tkinds" id="tkinds"></div>
   <p class="cap" id="tcount"></p>
@@ -819,16 +828,16 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="batalha">
   <h1 class="pt">Batalha</h1>
-  <p class="lead">Uma simulação simples, turno a turno, usando os valores do sistema: acerto, esquiva, críticos, gasto de energia e o efeito das Leis. Cada luta tem sorte; simule várias para ver a tendência.</p>
+  <p class="lead">Luta turno a turno com os valores do sistema. Cada luta tem sorte: simule várias.</p>
   <div class="bpick">
     <div class="card fc bf" id="bfa"></div>
     <span class="bvs">VS</span>
     <div class="card fc b bf" id="bfb"></div>
   </div>
   <div class="card arena" id="arena"><div class="arf arL" id="arA"></div><div class="armid"><span class="tn" id="arT">Arena</span><p id="arTx">Aperte “Simular luta”.</p></div><div class="arf arR" id="arB"></div></div>
-  <div class="bctl"><button type="button" class="btn pri" id="bgo">Simular luta</button><button type="button" class="btn" id="bskip" disabled>Pular para o fim</button><button type="button" class="btn" id="b100">Simular 100 lutas</button><div class="seg" id="bmode" role="group" aria-label="Regras da luta"><button type="button" data-m="0" aria-pressed="true" title="Leis, Condições, formas e feitos valem">Completa</button><button type="button" data-m="1" aria-pressed="false" title="Ignora Leis e Condições: só atributos e técnicas">Pura</button></div><div class="seg speed" id="bspd" role="group" aria-label="Velocidade"><button type="button" data-v="1700">Lento</button><button type="button" data-v="1050">Normal</button><button type="button" data-v="550">Rápido</button></div></div>
+  <div class="bctl"><button type="button" class="btn pri" id="bgo">Simular luta</button><button type="button" class="btn" id="bskip" disabled>Pular para o fim</button><button type="button" class="btn" id="b100">Simular 100 lutas</button><div class="rbox" title="Alternar o tipo de luta"><button type="button" class="psw" role="switch" aria-checked="true" aria-label="Luta pura"><i></i></button><span class="rbt"><b>Pura</b><small>só Tellus e Aether</small></span><button type="button" class="rinfo" data-info="Luta pura" aria-label="O que é luta pura?">?</button></div><div class="seg speed" id="bspd" role="group" aria-label="Velocidade"><button type="button" data-v="1700">Lento</button><button type="button" data-v="1050">Normal</button><button type="button" data-v="550">Rápido</button></div></div>
   <div class="bstats" id="bstats"></div>
-  <div class="card blog"><div class="blh"><b>Registro do combate</b><span class="cap" id="bturn"></span></div><ol id="blog"><li class="cap">Aperte “Simular luta” para começar.</li></ol></div>
+  <div class="card blog"><div class="blh"><b>Registro do combate</b><span class="cap" id="bturn"></span></div><ol id="blog"></ol></div>
   <details class="card brules"><summary>Como a simulação calcula</summary>
     <ul>
       <li><b>O Hexis manda.</b> Cada ponto de Hexis a mais vira mais dano e mais acerto. Os atributos dizem onde o lutador é bom, não o tamanho dele.</li>
@@ -842,7 +851,7 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="criar">
   <h1 class="pt">Criar personagem</h1>
-  <p class="lead">Dê um nome, responda cinco perguntas e role o destino ponta por ponta: primeiro o corpo, depois a energia, por fim a essência. As respostas pesam cerca de 12%.</p>
+  <p class="lead">Dê um nome, responda cinco perguntas e role o destino.</p>
   <div class="gwrap">
     <form class="card gform" id="gform" autocomplete="off">
       <label class="glab" for="gname">Nome do lutador</label>
@@ -860,7 +869,7 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="comparar">
   <div class="cmphd"><div><h1 class="pt">Comparar</h1>
-  <p class="lead" id="lead"></p></div><div class="cmpact"><div class="seg" id="cmode" role="group" aria-label="Regras da comparação"><button type="button" data-m="0" title="Leis, Condições, formas e feitos valem">Completa</button><button type="button" data-m="1" title="Ignora Leis e Condições: só atributos e técnicas">Pura</button></div><a class="btn" href="#personagens">Escolher lutadores</a></div></div>
+  <p class="lead" id="lead"></p></div><div class="cmpact"><a class="btn" href="#personagens">Escolher lutadores</a></div></div>
   <div class="codds" id="codds" aria-live="polite"></div>
 
   <div class="fight">
@@ -871,10 +880,10 @@ body.opopen{overflow:hidden}
 
   <section class="card hexp" id="hexp">
     <div class="bar0">
-      <div class="seg sys" id="segSys" role="group" aria-label="Sistema">
+      <div class="bar0l"><div class="seg sys" id="segSys" role="group" aria-label="Sistema">
         <button type="button" data-v="t"><svg style="color:var(--t)"><use href="#iT"/></svg>Tellus</button>
         <button type="button" data-v="a"><svg style="color:var(--a)"><use href="#iA"/></svg>Aether</button>
-      </div>
+      </div><div class="rbox" title="Alternar o tipo de luta"><button type="button" class="psw" role="switch" aria-checked="true" aria-label="Luta pura"><i></i></button><span class="rbt"><b>Pura</b><small>só Tellus e Aether</small></span><button type="button" class="rinfo" data-info="Luta pura" aria-label="O que é luta pura?">?</button></div></div>
       <div class="seg" id="segView" role="group" aria-label="Visualização">
         <button type="button" data-v="two">Lado a lado</button>
         <button type="button" data-v="over">Sobrepostos</button>
@@ -887,7 +896,7 @@ body.opopen{overflow:hidden}
   </section>
 
   <div class="gauges" id="gs"></div>
-  <p class="note">Valores calibrados por estimativa, sujeitos a revisão por obra. Termos com <span style="color:var(--gold)">*</span> abrem a explicação; o glossário completo abre com a tecla /.</p>
+  <p class="note">Valores estimados, sujeitos a revisão. Dúvida em algum termo? <button type="button" class="lnk" data-gl>Abrir o glossário</button></p>
 </main>
 <div id="lore" role="dialog" aria-modal="true" aria-label="O sistema Hexis"><div class="sh" data-lclose></div><div class="lw" id="lw"></div></div>
 <div id="tip" role="tooltip"></div>
@@ -1885,8 +1894,9 @@ const GL={};
 const add=(key,o)=>GL[key]=o;
 add("Tellus",{s:"t",ic:"iT",k:"Sistema",d:"O corpo como máquina: aptidão física e cognitiva, medida sem nenhuma energia."});
 add("Aether",{s:"a",ic:"iA",k:"Sistema",d:"A energia do personagem, independente do corpo. Divide-se em Hyper e Hypo e se manifesta em seis pontas espelhadas ao Tellus."});
-add("Hexis",{s:"p",ic:"iP",k:"Sistema",d:"O personagem inteiro em um número: a média entre Tellus e Aether, somada às Condições (forma, feitos, efeitos narrativos e ajuste do público). Do grego, o estado que um ser conquista."});
+add("Hexis",{s:"p",ic:"iP",k:"Sistema",d:"O personagem inteiro em um número: a média entre Tellus e Aether. Na leitura completa, somam-se as Condições (forma, feitos, efeitos narrativos e ajuste do público). Do grego, o estado que um ser conquista."});
 add("Hyper",{s:"a",ic:"iHy",k:"Energia bruta",d:"Saúde, vontade, vigor e equilíbrio do corpo. Se zerar, o personagem morre."});
+add("Luta pura",{s:"p",ic:"iP",k:"Modo",d:"Só Tellus e Aether: corpo e energia medidos do mesmo jeito para todos. É a régua de balanceamento do Hexis. Desligada, a luta completa soma Leis, formas, feitos e Condições."});
 add("Hypo",{s:"a",ic:"iHo",k:"Energia refinada",d:"Energia pronta para técnicas e manifestações. Nasce do Hyper multiplicado pelo Refino."});
 add("Refino",{s:"a",ic:"iR",k:"Calibragem",d:"Taxa que converte Hyper em Hypo. Depende de como cada obra retrata a passagem da energia interior para a energia expelida."});
 add("Espelho",{s:"p",ic:"iP",k:"Regra",d:"Cada ponta do Tellus tem uma ponta-gêmea no Aether, que a amplifica."});
@@ -1906,7 +1916,7 @@ const termRe=new RegExp("(?<!\\p{L})("+Object.keys(GL).sort((a,b)=>b.length-a.le
 function link(text,skip){const seen=new Set([skip]);
  return esc(text).replace(termRe,m=>{if(seen.has(m))return m;seen.add(m);return `<span class="term" data-info="${esc(m)}" tabindex="0">${m}</span>`})}
 const T_=k=>`<span class="term" data-info="${esc(k)}" tabindex="0">${esc(k)}</span>`;
-document.getElementById("lead").innerHTML=`Dois lutadores na mesma régua de 0 a 100: ${T_("Tellus")} para o corpo, ${T_("Aether")} para a energia e ${T_("Hexis")} para o conjunto.`;
+document.getElementById("lead").textContent="Dois lutadores na mesma régua de 0 a 100.";
 
 /* personagens criados (salvos no navegador) */
 let CUSTOM=[],COMM=[];
@@ -1917,7 +1927,8 @@ CUSTOM.forEach(c=>P[c.id]=c);
 const saveChars=()=>{try{localStorage.setItem("arenaChars",JSON.stringify(CUSTOM));return true}catch(e){return false}};
 
 /* estado */
-let st={sel:["goku","luffy"],sys:"t",view:"two"};
+let PUREM=true;try{PUREM=localStorage.getItem("hxPure")!=="0"}catch(e){}
+let st={sel:["goku","luffy"],sys:"t",view:"two",pure:PUREM};
 try{const s=JSON.parse(localStorage.getItem("arenaSt")||"null");if(s&&P[s.sel?.[0]]&&P[s.sel?.[1]])st={...st,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem("arenaSt",JSON.stringify(st))}catch(e){}};
 /* comparação pura: sem Leis, sem Condições e sem formas, igual ao modo Pura da Batalha */
@@ -2009,7 +2020,7 @@ function gauges(ca,cb){
 
 function render(){
  const ca=cmpC(st.sel[0]),cb=cmpC(st.sel[1]);
- document.querySelectorAll("#cmode button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.m==="1")===!!st.pure));
+ pSync();
  fighter("fa","A",st.sel[0]);fighter("fb","B",st.sel[1]);
  hexPanel();gauges(ca,cb);save();cOdds();
 }
@@ -2021,7 +2032,7 @@ function cOdds(){const el=document.getElementById("codds");clearTimeout(cOddT);e
   const pa=Math.round(wa/N*100),pd=Math.round((N-wa-wb)/N*100),pb=100-pa-pd;
   el.innerHTML=`<span class="pmode">${st.pure?"Luta pura":"Luta completa"}</span><span style="color:${ca.c}">${esc(ca.n)} <b>${pa}%</b></span><div class="obar" title="${N} lutas simuladas"><i style="width:${pa}%;background:${ca.c}"></i><i style="width:${pd}%;background:rgba(255,255,255,.18)"></i><i style="width:${pb}%;background:${cb.c}"></i></div><span style="color:${cb.c}"><b>${pb}%</b> ${esc(cb.n)}</span><span class="cap">em ${N} lutas simuladas${pd?` · ${pd}% empate`:""}</span>`;
   el.style.opacity=""},60)}
-document.getElementById("cmode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.pure=b.dataset.m==="1";closePop();render()});
+
 document.getElementById("swap").addEventListener("click",()=>{st.sel.reverse();render();closePop()});
 
 /* popover + tooltip */
@@ -2155,10 +2166,7 @@ mus.addEventListener("click",e=>{const b=e.target.closest(".mu");if(b){st.sel=[b
 const rq=document.getElementById("rq"),grid=document.getElementById("grid"),schips=document.getElementById("schips");
 const SORTS=[["tier","Por tier"],["hexis","Maior Hexis"],["tellus","Maior Tellus"],["aether","Maior Aether"],["hyper","Maior Hyper"],["hypo","Maior Hypo"],["nome","Nome A–Z"]];
 const SKEY={hexis:c=>sPot(c),puro:c=>sBase(c),tellus:c=>sTel(c),aether:c=>sAet(c),hyper:c=>c.h,hypo:c=>hypo(c)};
-let ssort="tier",rPure=true;try{rPure=localStorage.getItem("hxPure")!=="0"}catch(e){}
-const rmode=document.getElementById("rmode"),RMD={1:["Pura","Só Tellus e Aether. A régua do Hexis: corpo e energia medidos do mesmo jeito para todos."],0:["Completa","Tellus e Aether com Leis, formas, feitos e Condições somados no Hexis."]};
-const rSync=()=>{rmode.setAttribute("aria-checked",rPure);const [t,d]=RMD[+rPure];document.getElementById("rmodeT").textContent=t;document.getElementById("rmodeD").textContent=d};rSync();
-rmode.addEventListener("click",()=>{rPure=!rPure;try{localStorage.setItem("hxPure",rPure?"1":"0")}catch(e){}rSync();listRoster()});
+let ssort="tier",rPure=PUREM;
 /* cortes da leitura pura: cada tier guarda a mesma fatia do elenco que tem na leitura completa
    (casamento de quantis sobre o Hexis puro dos 110 personagens oficiais, arredondado) */
 const TIERP={SS:75.5,S:73,A:71,B:66.5,C:62,D:50,E:40,F:-1};
@@ -2373,7 +2381,7 @@ document.getElementById("gimpb").addEventListener("click",()=>{const inp=documen
 
 /* batalha */
 if(!Array.isArray(st.bsel)||st.bsel.length!==2)st.bsel=st.sel.slice();
-let bPure=false;const PURE={};
+let bPure=PUREM;const PURE={};
 const pureOf=c=>PURE[c.id]||(PURE[c.id]={...c,l:[],x:"",k:kitOf(c,c.id).filter(x=>x.k!=="t").map(x=>x.n),pure:1});
 const bget=i=>{const c=P[st.bsel[i]]||P.goku;return bPure?pureOf(c):c};
 const ri=(a,b)=>a+Math.random()*(b-a);
@@ -2535,7 +2543,10 @@ function arStep(e,instant){const E=[arA,arB];
  else if(e.k==="end"){const r=bRun;if(r&&r.win>=0){E[r.win].classList.add("win");E[1-r.win].classList.add("lose")}}
 }
 function bRender(){if(bTimer)return;bCard(bfa,0);bCard(bfb,1);arDraw()}
-const bmode=document.getElementById("bmode");bmode.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bPure=b.dataset.m==="1";bmode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));bStop();bRender()});
+function pSync(){document.querySelectorAll(".rbox").forEach(b=>{b.querySelector(".psw").setAttribute("aria-checked",PUREM);b.querySelector(".rbt b").textContent=PUREM?"Pura":"Completa";b.querySelector(".rbt small").textContent=PUREM?"só Tellus e Aether":"com Leis e Condições"})}
+document.addEventListener("click",e=>{const bx=e.target.closest(".rbox");if(!bx||e.target.closest(".rinfo"))return;PUREM=!PUREM;try{localStorage.setItem("hxPure",PUREM?"1":"0")}catch(x){}st.pure=PUREM;rPure=PUREM;bPure=PUREM;pSync();closePop();render();listRoster();bStop();bRender()});
+pSync();
+document.addEventListener("click",e=>{if(e.target.closest("[data-gl]"))openGl()});
 const bspd=document.getElementById("bspd");const spdSync=()=>bspd.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===bSpd));spdSync();
 bspd.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bSpd=+b.dataset.v;try{localStorage.setItem("hxSpd",bSpd)}catch(x){}spdSync();if(bTimer)bPlay()});
 function bStop(){clearInterval(bTimer);bTimer=null;bskip.disabled=true;bgo.disabled=false;b100.disabled=false}

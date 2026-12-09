@@ -59,3 +59,10 @@ Em 1024×640 nada estoura nem é cortado, e o Início cabe na primeira tela. Os 
 ### Ordem de execução
 
 Espaçamento (E1, U5) → cor (C1, C2) → copy (U2, U3, U4) → tipografia (T1) → layout (U1) → detalhe (D1) → acessibilidade (A1, A2).
+
+## Andamento
+
+- Passe 1 (espaçamento e responsivo): E1, U5, R1 e R3 feitos.
+- Pedido do cliente: o tipo de luta virou uma caixa própria e única (switch Pura/Completa com "?" que abre a explicação), igual em Comparar (ao lado de Tellus e Aether), Batalha e Personagens, com um estado só para o site todo. Isso resolve U1.
+- Copy: descrições de todas as páginas reduzidas a uma frase; o sublinhado pontilhado com asterisco saiu do texto corrido (o termo continua clicável, sublinha só no hover); a nota do Comparar aponta para o glossário. Resolve U2, U3, U4 e R5.
+- Pendentes: C1, C2 (cor), T1 (tipografia), D1 (detalhe), A1, A2 (acessibilidade), R2 e R4 (cartões compactos no celular).
