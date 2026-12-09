@@ -775,7 +775,7 @@ body.opopen{overflow:hidden}
 .rlh{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.rlh>div:first-child{display:grid;gap:4px}#rlCd{font:600 22px Geist,sans-serif;font-variant-numeric:tabular-nums}#rlCd.hot{color:var(--gold)}
 .rlcond{display:grid;gap:2px;text-align:right;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(197,139,255,.06)}.rlcond b{font:600 14px Geist,sans-serif;color:#d9b8ff}.rlcond span{font-size:12.5px;color:var(--mute)}
 .rlv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}.rlvs{align-self:center;font-size:40px}
-.rlvs::before{content:"VS";font:700 26px Geist,sans-serif;background:linear-gradient(135deg,#fff,#7ff3ff,#6c8cff,#c58bff,#ff7ac8);-webkit-background-clip:text;background-clip:text;color:transparent}.rlvs{font-size:0}
+
 .rlc{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;padding:20px 16px 16px;border-radius:18px;border:1px solid var(--line2);background:radial-gradient(300px 160px at 50% 0,color-mix(in srgb,var(--fc) 16%,transparent),transparent 70%),var(--s1)}.rlc.mine{border-color:var(--fc);box-shadow:0 0 0 1px var(--fc)}
 .rlc .av{width:80px;height:80px;font-size:50px;border-radius:20px;margin-bottom:4px}.rlc h3{margin:0;font:600 20px Geist,sans-serif;color:var(--fc)}
 .rlf{font-size:12px;color:var(--mute);padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.04)}.rlf.up{color:#4ff0a0}.rlf.dn{color:#ff8a94}
@@ -793,6 +793,13 @@ body.opopen{overflow:hidden}
 .amenu>[hidden]{display:none}
 @media(max-width:1320px){.acct:has(.afr) .anm{display:none}.acct:has(.afr){padding:0 6px}}
 @media(max-width:560px){.acct .anm{display:none}.acct{padding:0 6px}}
+/* tokens de confronto: VS e nomes em pixel, iguais em todas as telas */
+.bvs,.twvs,.rlvs{font:400 40px/1 Geist,sans-serif;color:#fff;background:none;align-self:center;justify-self:center}.twvs{font-size:56px}.vs{font-size:18px}
+.bvs .px,.twvs .px,.rlvs .px,.vs .px{fill:url(#gPx)}
+.rlc h3{font-size:28px}.rlres b{font-size:24px}
+.arena.idle .arpanel{display:none}.arena:not(.idle) .arn{display:none}.arena.idle{padding-top:28px}
+@media(max-width:700px){.bvs,.rlvs{font-size:28px}.twvs{font-size:40px}}
+@media(max-width:700px){.arpanel{grid-template-columns:1fr 1fr;gap:8px}.aps{padding:10px;gap:6px}.apb{grid-template-columns:auto minmax(0,1fr);gap:6px}.apb span{font-size:0;gap:0}.apb b{grid-column:1/-1;text-align:left;min-width:0;font-size:17px}.apk{grid-template-columns:1fr 1fr;gap:4px}.apk span{padding:5px 7px;font-size:10px}.apk b{font-size:17px}.apn b{font-size:15px}.apf{display:none}}
 </style>
 </head>
 <body>
@@ -924,7 +931,7 @@ body.opopen{overflow:hidden}
 <main class="wrap page" data-page="torneio">
   <h1 class="pt">Campeonato</h1>
   <p class="lead">Chave de até 32 lutadores, melhor de três. Clique numa vaga para escolher quem entra.</p>
-  <div class="bctl"><div class="seg" id="tsize" role="group" aria-label="Tamanho"><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button></div><div class="seg" id="tmode" role="group" aria-label="Modo"><button type="button" data-m="livre">Livre</button><button type="button" data-m="tier">Por tier</button><button type="button" data-m="niv">Nivelador</button></div><select id="ttier" class="gin tsel" aria-label="Tier do campeonato" hidden></select><button type="button" class="btn" id="tdraw">Sortear tudo</button><button type="button" class="btn" id="tfillr">Preencher vagas livres</button><button type="button" class="btn" id="tclear">Limpar</button><div class="seg" id="twatch" role="group" aria-label="Como ver o campeonato"><button type="button" data-w="0" title="Mostra só os resultados na chave">Rápido</button><button type="button" data-w="1" title="Anúncio e luta a luta, com efeitos">Assistir</button></div><button type="button" class="btn pri" id="trun">Começar campeonato</button></div>
+  <div class="bctl"><div class="seg" id="tsize" role="group" aria-label="Tamanho"><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button></div><div class="seg" id="tmode" role="group" aria-label="Modo"><button type="button" data-m="livre">Livre</button><button type="button" data-m="tier">Por tier</button><button type="button" data-m="niv">Nivelador</button></div><select id="ttier" class="gin tsel" aria-label="Tier do campeonato" hidden></select><button type="button" class="btn" id="tdraw">Sortear tudo</button><button type="button" class="btn" id="tfillr">Preencher vagas livres</button><button type="button" class="btn" id="tclear">Limpar</button><button type="button" class="btn pri" id="trun">Começar campeonato</button><div class="seg" id="twatch" role="group" aria-label="Como ver o campeonato"><button type="button" data-w="0" title="Mostra só os resultados na chave">Rápido</button><button type="button" data-w="1" title="Anúncio e luta a luta, com efeitos">Assistir</button></div></div>
   <p class="cap" id="tpart" style="margin-top:12px"></p>
   <div class="tpick" id="tpick" hidden></div>
   <div class="tview" id="tview"><div id="brk"></div><div class="tzoom" role="group" aria-label="Zoom da chave"><span class="thint">Arraste para mover</span><button type="button" data-z="-" aria-label="Diminuir">−</button><span id="tzv">100%</span><button type="button" data-z="+" aria-label="Aumentar">+</button><button type="button" data-z="fit">Ver tudo</button></div></div>
@@ -2684,9 +2691,9 @@ function mkArena(root){
  return {
   label(t){LB=t||""},
   draw(ca,cb,msg){C=[ca,cb];E.forEach((el,i)=>{const c=C[i];el.style.setProperty("--fc",c.c);el.className="arf "+(i?"arR":"arL");el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span></div><div class="arn">${esc(c.n)}</div>`});
-   root.classList.remove("shake");root.querySelectorAll(".arko").forEach(k=>k.remove());prev=null;T.textContent=LB||"Arena";X.innerHTML=msg==null?"Aperte “Simular luta”.":msg;
+   root.classList.remove("shake");root.classList.add("idle");root.querySelectorAll(".arko").forEach(k=>k.remove());prev=null;T.textContent=LB||"";X.innerHTML=msg==null?"Aperte “Simular luta”.":msg;
    const f=[mkF(ca,0),mkF(cb,1)];panel({s:f.map(x=>[x.hp,x.mhp,x.en,x.men])},null)},
-  step(e,log,idx,instant,win){E.forEach(el=>el.classList.remove("atk","hurt","dodge","pw","heal"));
+  step(e,log,idx,instant,win){root.classList.remove("idle");E.forEach(el=>el.classList.remove("atk","hurt","dodge","pw","heal"));
    T.textContent=(LB?LB+" · ":"")+(e.t?`Turno ${e.t}`:"Início");X.innerHTML=e.h;panel(e,stats(log,idx));
    if(instant){prev=e;return}
    const a=e.a,d=a<0?-1:1-a,pv=prev?prev.s:e.s;prev=e;const delta=i=>e.s[i][0]-pv[i][0];void root.offsetWidth;
@@ -2704,7 +2711,7 @@ function mkArena(root){
     const k=document.createElement("div"),W=win>=0?C[win]:null;k.className="arko";if(W)k.style.setProperty("--fc",W.c);k.innerHTML=`<small>${win<0?"Empate":/nocaute/.test(e.h)?"Nocaute":"Vitória por pontos"}${e.t?` · turno ${e.t}`:""}</small><b>${W?esc(W.n)+" vence":"Ninguém vence"}</b>`;root.querySelector(".armid").appendChild(k)}}
  }}
 const BA=mkArena(document.getElementById("arena"));
-let bSpd=1050;try{bSpd=+(localStorage.getItem("hxSpd")||1050)||1050}catch(e){}
+const SPD1=1050;let bSpd=1050;try{bSpd=+(localStorage.getItem("hxSpd")||1050)||1050}catch(e){}
 function arDraw(){BA.draw(bget(0),bget(1))}
 function bRender(){if(bTimer)return;bCard(bfa,0);bCard(bfb,1);arDraw()}
 function pSync(){document.querySelectorAll(".rbox").forEach(b=>{b.querySelector(".psw").setAttribute("aria-checked",PUREM);b.querySelector(".rbt b").textContent=PUREM?"Pura":"Completa";b.querySelector(".rbt small").textContent=PUREM?"só Tellus e Aether":"com Leis e Condições"})}
@@ -2768,7 +2775,7 @@ const PXS={",":[2,"00000000110110"],".":[1,"0000001"],"·":[1,"0001000"],"-":[3,
 function pxSvg(str){let x=0,rc="";str=str.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();for(const ch of str){let w=5,b=PXF[ch];if(!b){const sp=PXS[ch];if(!sp)return null;[w,b]=sp}
   for(let i=0;i<b.length;i++)if(b[i]==="1")rc+=`<rect x="${x+i%w}" y="${Math.floor(i/w)}" width=".88" height=".88"/>`;x+=w+1}
  return `<svg class="px" viewBox="0 0 ${Math.max(1,x-1)} 7" style="width:${(Math.max(1,x-1)/7*.72).toFixed(3)}em" aria-hidden="true">${rc}</svg><span class="sr">${esc(str)}</span>`}
-const PXSEL=".twvs,.twc h3>.pxn,.twwin b,.twsc em,.arfx,.arko b,.apn b,.apk b,.apb b,.twn b,.arf .arn,.ocn b,.ws .wh,.gr .top b,.lvl b,.cavg,.pc .nums b,.cmp b,.gnums b,.pfn b,.rkr .rv,.bmr b";
+const PXSEL=".bvs,.rlvs,.vs,.rlc h3>.pxn,.rlres .pxn,.twvs,.twc h3>.pxn,.twwin b,.twsc em,.arfx,.arko b,.apn b,.apk b,.apb b,.twn b,.arf .arn,.ocn b,.ws .wh,.gr .top b,.lvl b,.cavg,.pc .nums b,.cmp b,.gnums b,.pfn b,.rkr .rv,.bmr b";
 function pixelize(){document.querySelectorAll(PXSEL).forEach(el=>{if(el.dataset.px===el.textContent)return;
   [...el.childNodes].forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim()){const h=pxSvg(n.nodeValue.trim());if(h){const sp=document.createElement("span");sp.className="pxw";sp.innerHTML=h;n.replaceWith(sp)}}});
   el.dataset.px=el.textContent})}
@@ -2901,7 +2908,7 @@ async function twMatch(idx,tok){const [r,m]=tRes.order[idx].split(":").map(Numbe
  for(let g=0;g<s.games.length;g++){const {r:run,sw}=s.games[g],F0=run.F[0].c,F1=run.F[1].c;
   sb(sc[0],sc[1],`luta ${g+1}`);twSt.innerHTML=`<div class="twg"><div class="card arena" id="twA"></div></div>`;
   TA=mkArena(document.getElementById("twA"));TA.label(`Luta ${g+1}`);TA.draw(F0,F1,"Prepare-se…");if(!await twWait(700,tok))return false;
-  const sp=Math.max(220,bSpd*.5);window.bSpdNow=sp;
+  const sp=SPD1;window.bSpdNow=sp;
   for(let k=0;k<run.log.length;k++){TA.step(run.log[k],run.log,k,false,run.win);if(!await twWait(run.log[k].k==="end"?1900:sp,tok))return false}
   const w=run.win<0?-1:sw?1-run.win:run.win;if(w>=0)sc[w]++}
  const wi=s.win,W=P[wi?b:a];sb(s.w[0],s.w[1],"resultado");
@@ -3175,7 +3182,7 @@ async function rlLoad(){try{const j=await rpc("hx_rodada");RL.cur=j.atual;RL.off
   RL.err=null}catch(e){RL.err=e.status===404?"off":e.message}rlDraw()}
 function rlTech(c){const f=mkF(c,0);return f.kit.filter(k=>k.k!=="t").sort((a,b)=>b.p-a.p).slice(0,3).map(k=>k.n)}
 function rlCard(id,i,r){const c=P[id];if(!c)return "";const odd=i?r.odd_b:r.odd_a,dica=i?r.dica_b:r.dica_a,mine=RL.mine&&RL.mine.lado===i;
- return `<div class="rlc${mine?" mine":""}" style="--fc:${c.c}"><div class="av"><span>${esc(c.n[0])}</span></div><h3>${esc(c.n)}</h3><span class="cap">${esc(c.w)}</span>
+ return `<div class="rlc${mine?" mine":""}" style="--fc:${c.c}"><div class="av"><span>${esc(c.n[0])}</span></div><h3><span class="pxn">${esc(c.n)}</span></h3><span class="cap">${esc(c.w)}</span>
  <span class="rlf ${dica==="em alta"?"up":dica==="em baixa"?"dn":""}">${dica==="em alta"?"▲ em alta":dica==="em baixa"?"▼ em baixa":"● forma normal"}</span>
  <ul class="rlt">${rlTech(c).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
  <button type="button" class="rlo" data-lado="${i}" ${RL.mine||!rlOpen()?"disabled":""}><small>${mine?"Seu palpite":"Pagamento"}</small><b>×${String(odd).replace(".",",")}</b></button></div>`}
@@ -3222,13 +3229,13 @@ function rlExplain(pr,run){const A=P[pr.a],B=P[pr.b],w=pr.vencedor,W=w?B:A,L=w?A
 function rlPrevDraw(){const pr=RL.prev;if(!rlPrev||!pr||!P[pr.a]||!P[pr.b]){if(rlPrev)rlPrev.hidden=true;return}rlPrev.hidden=false;
  const run=RL.replay||(RL.replay=rlReplay(pr)),W=P[pr.vencedor?pr.b:pr.a],ex=rlExplain(pr,run),A=P[pr.a],B=P[pr.b];
  rlPrev.innerHTML=`<div class="blh"><b>Última luta</b><span class="cap">${CONDS[pr.cond][0]} · rodada #${pr.id%100000}</span></div>
- <div class="rlres" style="--fc:${W.c}"><div class="av"><span>${esc(W.n[0])}</span></div><div><b>${esc(W.n)} venceu</b><span class="cap">tinha ${Math.round(ex.pw*100)}% de chance · ${esc(A.n)} ${String(pr.odd_a).replace(".",",")}× · ${esc(B.n)} ${String(pr.odd_b).replace(".",",")}×</span></div><button type="button" class="btn" id="rlWatch">Assistir a luta</button></div>
+ <div class="rlres" style="--fc:${W.c}"><div class="av"><span>${esc(W.n[0])}</span></div><div><b><span class="pxn">${esc(W.n)}</span></b><span class="cap">venceu · tinha ${Math.round(ex.pw*100)}% de chance · ${esc(A.n)} ${String(pr.odd_a).replace(".",",")}× · ${esc(B.n)} ${String(pr.odd_b).replace(".",",")}×</span></div><button type="button" class="btn" id="rlWatch">Assistir a luta</button></div>
  <p class="rlwhy">${ex.txt}</p>
  <div class="rlfac">${ex.F.map(f=>`<div><span>${f.n}</span><b style="color:${f.s<0?"var(--mute)":(f.s?B:A).c}">${f.s<0?"Empate":esc((f.s?B:A).n)}</b></div>`).join("")}</div>
  <div class="card arena" id="rlArena" hidden></div>`}
 rlPrev&&rlPrev.addEventListener("click",async e=>{if(!e.target.closest("#rlWatch"))return;const pr=RL.prev,run=RL.replay,box=document.getElementById("rlArena");box.hidden=false;e.target.disabled=true;
- const AR=mkArena(box);AR.draw(P[pr.a],P[pr.b],"Prepare-se…");window.bSpdNow=600;await new Promise(r=>setTimeout(r,600));
- for(let k=0;k<run.log.length;k++){if(!document.body.contains(box))return;AR.step(run.log[k],run.log,k,false,run.win);await new Promise(r=>setTimeout(r,still?60:run.log[k].k==="end"?0:620))}
+ const AR=mkArena(box);AR.draw(P[pr.a],P[pr.b],"Prepare-se…");window.bSpdNow=SPD1;await new Promise(r=>setTimeout(r,600));
+ for(let k=0;k<run.log.length;k++){if(!document.body.contains(box))return;AR.step(run.log[k],run.log,k,false,run.win);await new Promise(r=>setTimeout(r,still?60:run.log[k].k==="end"?0:SPD1))}
  const bt=document.getElementById("rlWatch");if(bt)bt.disabled=false});
 function rlHistDraw(m){if(!rlHist)return;if(!m||!m.length){rlHist.innerHTML=`<p class="cap">Seus palpites aparecem aqui.</p>`;return}
  rlHist.innerHTML=m.map(x=>`<li><span>#${x.rodada%100000}</span><b>${fmtF(x.valor)} ◆ ×${String(x.odd).replace(".",",")}</b><em class="${x.pago==null?"":x.pago>0?"win":"lose"}">${x.pago==null?"em aberto":x.pago>0?"+"+fmtF(x.pago)+" ◆":"perdeu"}</em></li>`).join("")}

@@ -72,3 +72,11 @@ Espaçamento (E1, U5) → cor (C1, C2) → copy (U2, U3, U4) → tipografia (T1)
 - Acessibilidade: A1 (etiquetas com 36px no celular) e A2 (contorno de foco nas etiquetas) feitos.
 - Celular: R2 e R4 feitos. Lutadores compactos e etiquetas numa linha só. Na Batalha, os botões vêm logo abaixo dos lutadores (só abaixo de 620px), e "Simular luta" aparece na primeira tela. No Comparar, os hexágonos começam no fim da primeira tela, em vez da terceira.
 - Verificação: nenhum estouro horizontal em 360, 375, 768 e 1440 nas 9 páginas; o console só tem avisos da prévia local.
+
+### Revisão de HUD e consistência (dez/2026)
+- Lutas de Campeonato ao vivo e replay da Arena Relâmpago em velocidade fixa 1x (`SPD1`, igual ao "Normal" da Batalha), sem aceleração.
+- VS unificado na fonte pixel com o gradiente do site (Batalha, Início, Campeonato, Relâmpago); nomes de confronto em pixel também na Relâmpago.
+- Arena: painel de status aparece só durante a luta; antes dela ficam só os lutadores (o painel vazio repetia Vida/Energia dos cartões). Nome sob o avatar some quando o painel aparece (não repete). Rótulo "Arena" removido.
+- Celular: painéis dos lutadores lado a lado e compactos.
+- Campeonato: seletor Rápido/Assistir ao lado de "Começar campeonato".
+- Verificado: sem overflow horizontal em 360/768/1440 nas 10 páginas; sem erros de console do site.
