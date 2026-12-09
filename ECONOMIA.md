@@ -55,7 +55,7 @@ Esconder Tellus, Aether e Hexis sozinho não basta, porque quem decorou os valor
    - "Primeiro golpe": quem age primeiro ganha +15% de dano.
 
    Assim o favorito de ontem pode ser o azarão de hoje.
-3. **Fase do lutador:** cada personagem ganha um ajuste diário de −4% a +4%, sorteado no servidor. A ficha mostra só uma pista: "em boa fase", "fase normal" ou "em má fase".
+3. **Melhor forma:** cada personagem ganha um ajuste diário de −4% a +4%, sorteado no servidor. A ficha mostra só uma pista: "em boa forma", "forma normal" ou "fora de forma".
 
 Quem conhece bem os personagens continua tendo vantagem, mas não certeza.
 
@@ -68,7 +68,7 @@ A explicação é gerada a partir do que a simulação realmente usou, nunca inv
 - velocidade: ações extras e atordoamentos;
 - técnicas decisivas: as que causaram mais dano e o golpe final;
 - condições, leis e transformações que ativaram;
-- o efeito da Condição de Arena e da fase do lutador;
+- o efeito da Condição de Arena e da forma do lutador;
 - sorte: críticos e esquivas acima ou abaixo do esperado.
 
 Exemplo de saída:
