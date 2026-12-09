@@ -3234,7 +3234,7 @@ async function rlLoad(){try{const j=await rpc("hx_rodada");RL.cur=j.atual;RL.off
 function rlTech(c){const f=mkF(c,0);return f.kit.filter(k=>k.k!=="t").sort((a,b)=>b.p-a.p).slice(0,3).map(k=>k.n)}
 function rlCard(id,i,r){const c=P[id];if(!c)return "";const odd=i?r.odd_b:r.odd_a,dica=i?r.dica_b:r.dica_a,mine=RL.mine&&RL.mine.lado===i;
  return `<div class="rlc${mine?" mine":""}" style="--fc:${c.c}"><div class="av"><span>${esc(c.n[0])}</span></div><h3><span class="pxn">${esc(c.n)}</span></h3><span class="cap">${esc(c.w)}</span>
- <span class="rlf ${dica==="em alta"?"up":dica==="em baixa"?"dn":""}">${dica==="em alta"?"▲ em alta":dica==="em baixa"?"▼ em baixa":"● forma normal"}</span>
+ <span class="rlf ${dica==="em alta"?"up":dica==="em baixa"?"dn":""}">${dica==="em alta"?"▲ Em boa fase":dica==="em baixa"?"▼ Em má fase":"● Fase normal"}</span>
  <ul class="rlt">${rlTech(c).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
  <button type="button" class="rlo" data-lado="${i}" ${RL.mine||!rlOpen()?"disabled":""}><small>${mine?"Seu palpite":"Pagamento"}</small><b>×${String(odd).replace(".",",")}</b></button></div>`}
 const rlNow=()=>Date.now()+RL.off,rlOpen=()=>RL.cur&&rlNow()<new Date(RL.cur.fecha);
@@ -3267,7 +3267,7 @@ function rlReplay(pr){const A=P[pr.a],B=P[pr.b],keep=Math.random;let out=null;
 function rlExplain(pr,run){const A=P[pr.a],B=P[pr.b],w=pr.vencedor,W=w?B:A,L=w?A:B,pw=w?1-pr.p_a:+pr.p_a,cw=condW(pr.cond);
  const sid=i=>i?B:A,fo=i=>+(i?pr.forma_b:pr.forma_a),cnt=(k,i)=>run.log.filter(e=>e.a===i&&e.k===k).length,dg=i=>run.log.filter(e=>e.k==="miss"&&e.a===1-i&&/esquiva/.test(e.h)).length;
  const cg=i=>(cw[0]*sTel(sid(i))+cw[1]*sAet(sid(i)))/2;
- const F=[["Corpo (Tellus)",sTel(A),sTel(B),1.5],["Energia (Aether)",sAet(A),sAet(B),1.5],["Hexis geral",sPot(A),sPot(B),1],["Condição da arena",cg(0),cg(1),.3],["Forma do dia",fo(0),fo(1),.6],["Críticos",cnt("crit",0),cnt("crit",1),1],["Esquivas",dg(0),dg(1),1]]
+ const F=[["Corpo (Tellus)",sTel(A),sTel(B),1.5],["Energia (Aether)",sAet(A),sAet(B),1.5],["Hexis geral",sPot(A),sPot(B),1],["Condição da arena",cg(0),cg(1),.3],["Fase do lutador",fo(0),fo(1),.6],["Críticos",cnt("crit",0),cnt("crit",1),1],["Esquivas",dg(0),dg(1),1]]
   .map(([n,a,b,t])=>({n,s:Math.abs(a-b)<t?-1:a>b?0:1}));
  const lc=f=>f.n.toLowerCase().replace("hexis","Hexis");const pro=F.filter(f=>f.s===w).map(f=>lc(f).replace(/ \(.*\)/,"")),con=F.filter(f=>f.s===1-w).map(f=>lc(f).replace(/ \(.*\)/,""));
  const fin=[...run.log].reverse().find(e=>e.a===w&&["hit","tech","crit"].includes(e.k)),fm=fin&&fin.h.match(/class="tq"[^>]*>([^<]+)</);
