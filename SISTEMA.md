@@ -130,6 +130,8 @@ Cada condição soma uma fatia do que falta até 100 no Hexis: Hexis = base + (1
 
 **Energia na luta.** Energia = 90 + Hypo ÷ 4. Todo turno o lutador recupera parte dela (6% da energia máxima mais o Fluxo). A recuperação cai conforme ele perde vida, a luta se alonga e o total gasto acumula. Saudável e no começo da luta, ele guarda uma reserva e não gasta tudo em técnicas; com pouca vida, vai com tudo. Transformar-se custa 60% do custo listado e mantém um gasto por turno. Na Batalha, os ícones ao lado de Vida (Tellus) e Energia (Aether) mostram a conta de cada lutador.
 
+**Campeonato ao vivo.** Com "Assistir" ligado, cada confronto abre com um anúncio (rodada, os dois lutadores, Tellus, Aether, Hexis, Vida, Energia e técnicas) e depois mostra cada luta da melhor de três na arena, com efeitos. Dá para pular uma luta ou ir direto aos resultados.
+
 ## 7. Gerador de personagem (gacha)
 
 Nome + 5 perguntas (de um banco de 100) respondidas livremente. Uma IA gratuita (Pollinations, sem chave) interpreta as respostas; se ela falhar, o site lê por palavras-chave. As respostas pesam ~12% no resultado.
