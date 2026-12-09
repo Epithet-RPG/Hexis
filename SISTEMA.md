@@ -126,7 +126,7 @@ Cada condição soma uma fatia do que falta até 100 no Hexis: Hexis = base + (1
 | Estelar | 25 |
 | Dimensional | 32 |
 
-**Batalha pura:** na página Batalha, o modo "Pura" ignora Leis e Condições (sem forma, sem feitos, sem efeitos de luta). Só atributos e técnicas. Lutas puras não entram no histórico. Na página **Comparar** o mesmo botão (Completa/Pura) troca o Hexis e as Condições exibidas e mostra a chance de vitória em 200 lutas simuladas no modo escolhido.
+**Batalha pura:** na página Batalha, o modo "Pura" ignora Leis e Condições (sem forma, sem feitos, sem efeitos de luta). Só atributos e técnicas. Lutas puras não entram no histórico. Na página **Comparar** o mesmo botão (Completa/Pura) troca o Hexis e as Condições exibidas e mostra a chance de vitória em 200 lutas simuladas no modo escolhido. Na página **Personagens**, a ordenação "Hexis puro" lista todos só por Tellus e Aether (a média dos dois), com o tier puro no selo e o Hexis completo ao lado para comparar.
 
 ## 7. Gerador de personagem (gacha)
 

@@ -2145,8 +2145,8 @@ mus.addEventListener("click",e=>{const b=e.target.closest(".mu");if(b){st.sel=[b
 
 /* elenco */
 const rq=document.getElementById("rq"),grid=document.getElementById("grid"),schips=document.getElementById("schips");
-const SORTS=[["tier","Por tier"],["hexis","Maior Hexis"],["tellus","Maior Tellus"],["aether","Maior Aether"],["hyper","Maior Hyper"],["hypo","Maior Hypo"],["nome","Nome A–Z"]];
-const SKEY={hexis:c=>sPot(c),tellus:c=>sTel(c),aether:c=>sAet(c),hyper:c=>c.h,hypo:c=>hypo(c)};
+const SORTS=[["tier","Por tier"],["hexis","Maior Hexis"],["puro","Hexis puro"],["tellus","Maior Tellus"],["aether","Maior Aether"],["hyper","Maior Hyper"],["hypo","Maior Hypo"],["nome","Nome A–Z"]];
+const SKEY={hexis:c=>sPot(c),puro:c=>sBase(c),tellus:c=>sTel(c),aether:c=>sAet(c),hyper:c=>c.h,hypo:c=>hypo(c)};
 let ssort="tier";
 schips.innerHTML=SORTS.map(([v,l])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${v===ssort}">${l}</button>`).join("");
 schips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ssort=b.dataset.s;schips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===ssort));listRoster()});
@@ -2156,11 +2156,12 @@ function rosterMatch(q){let t=norm(q).trim(),tier="";t=t.replace(/\btier\s*(ss|s
 function listRoster(){const ok=rosterMatch(rq.value);
  const ids=[...new Set([...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])])].filter(id=>P[id]&&ok(P[id]));
  const groups=ssort==="tier"?TIERS.map(T=>[T,ids.filter(id=>tierOf(P[id])===T).sort((x,y)=>sPot(P[y])-sPot(P[x]))]):[[null,ids.slice().sort(ssort==="nome"?(x,y)=>P[x].n.localeCompare(P[y].n,"pt"):(x,y)=>SKEY[ssort](P[y])-SKEY[ssort](P[x]))]];
- const sv=c=>ssort==="hyper"?`<span class="sortv">Hyper ${c.h}</span>`:ssort==="hypo"?`<span class="sortv">Hypo ${fmt(r1(hypo(c)))}</span>`:"";
- grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?tierHead(T,g.length):"")+g.map(id=>{const c=P[id],p=sPot(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tierB(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
- <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(p)}</b></span></div>
+ const pure=ssort==="puro",hv=c=>pure?sBase(c):sPot(c),tb=c=>{if(!pure)return tierB(c);const v=sBase(c),t=TIERS.find(x=>v>=x[1]);return `<span class="tierb" style="--tc:${t[2]}" title="Tier puro ${t[0]} · só Tellus e Aether, sem formas nem Condições">${t[0]}</span>`};
+ const sv=c=>pure?`<span class="sortv" style="text-align:center" title="Hexis completo, com formas e Condições"><small style="display:block;font:500 9.5px/1.2 Geist,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)">completo</small>${fmt(sPot(c))}</span>`:ssort==="hyper"?`<span class="sortv">Hyper ${c.h}</span>`:ssort==="hypo"?`<span class="sortv">Hypo ${fmt(r1(hypo(c)))}</span>`:"";
+ grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?tierHead(T,g.length):"")+g.map(id=>{const c=P[id],p=hv(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tb(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
+ <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>${pure?"Hexis puro":"Hexis"}<b class="pg">${fmt(p)}</b></span></div>
  <div class="pb"><i style="width:${p}%"></i></div>
- <div class="pills" style="margin:0">${tagPills(c)}</div>
+ <div class="pills" style="margin:0">${pure?`<span class="cap">Sem Leis, formas nem Condições</span>`:tagPills(c)}</div>
  <div class="act"><button type="button" data-prof="${id}">Perfil</button><button type="button" data-pick="${id}"${pickStep===1&&pickA===id?' class="chosen"':""}>${pickStep===1&&pickA===id?"Lado A ✓":"Escolher como "+(pickStep?"B":"A")}</button></div></article>`}).join(""):""}).join(""):`<p class="empty2">Nenhum personagem encontrado.</p>`;
  pickbar()}
 let pickStep=0,pickA=null;
