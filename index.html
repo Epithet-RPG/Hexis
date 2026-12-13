@@ -664,6 +664,8 @@ body.opopen{overflow:hidden}
 .opprev b{color:var(--ink)}
 .oplst{list-style:none;margin:0;padding:0;display:grid;gap:8px}.oplst li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}.oplst p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .opchs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.opch{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--mute)}.opch.up{color:#7fe0a8;border-color:#7fe0a855}.opch.dn{color:#ff8a94;border-color:#ff6b7855}
+.alphab{display:inline-flex;align-items:center;margin-left:6px;padding:2px 6px;border-radius:6px;border:1px dashed #c58bff;color:#c58bff;font:600 10px/1.2 Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.alfix{display:grid;gap:8px;margin-top:10px}.alfix textarea{width:100%}
 .alpha{display:grid;gap:8px;padding:12px;border:1px dashed #c58bff88;border-radius:12px;background:#c58bff0d}.alb{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#c58bff}.alc{display:grid;gap:3px}
 #sgtipo{justify-self:start}
 @media(max-width:700px){.opmh{grid-template-columns:auto minmax(0,1fr)}.opmn{grid-column:1/-1}.opfig,.opg{grid-template-columns:1fr}.opmb{padding:18px}}
@@ -1011,6 +1013,7 @@ body.opopen{overflow:hidden}
 <main class="wrap page" data-page="criar">
   <h1 class="pt">Criar personagem</h1>
   <p class="lead">Dê um nome, responda cinco perguntas e role o destino.</p>
+  <p class="cap" style="margin:-4px 0 14px">Quer um personagem que já existe em alguma obra? <a href="#opiniao">Peça para a IA montar a ficha</a>: você vê o que ela deu em cada atributo e técnica, coloca ele no site na hora (com etiqueta alpha) e pode pedir correção.</p>
   <div class="gwrap">
     <form class="card gform" id="gform" autocomplete="off">
       <label class="glab" for="gname">Nome do lutador</label>
@@ -1066,7 +1069,7 @@ body.opopen{overflow:hidden}
 const T=["Durabilidade","Força","Velocidade","Instinto","Fôlego","Capacidade"];
 const A=["Aura","Impacto","Ímpeto","Ressonância","Fluxo","Domínio"];
 /* Refino por universo */
-const RF={"God of War":3,"DC":3,"Marvel":3,"Madoka Magica":3,"Invencível":2,"Super Mario":3,"Kirby":3,"Bob Esponja":2,"Tom e Jerry":1,"Disney":2,"Kung Fu Panda":3,"Dragon Ball":4,"One Piece":1.5,"Naruto":3,"Bleach":5,"Hunter x Hunter":5,"Jujutsu Kaisen":4,"Kimetsu no Yaiba":5,"Boku no Hero":.5,"Saint Seiya":2,"JoJo":2,"Fullmetal Alchemist":2,"One Punch Man":1,"Saiki Kusuo":3,"Yu Yu Hakusho":3,"Hokuto no Ken":2,"Sonic":2.5,"Gurren Lagann":4,"Fire Force":2,"Soul Eater":3,"Chainsaw Man":1,"Mob Psycho 100":4,"Black Clover":3,"Inuyasha":2,"Fairy Tail":3,"Nanatsu no Taizai":3,"Tensei Slime":5,"Attack on Titan":1};
+const RF={"Donkey Kong":2,"Zelda":3,"Metroid":2,"Star Fox":1.5,"Pokémon":3,"EarthBound":3,"F-Zero":1.5,"Fire Emblem":2,"Kid Icarus":3,"Metal Gear":1,"Nintendo":1.5,"Mega Man":1.5,"Pac-Man":1,"Xenoblade":3,"Final Fantasy":3,"Bayonetta":3,"Castlevania":2,"Persona":3,"Dragon Quest":2.5,"Banjo-Kazooie":1.5,"Fatal Fury":2,"Minecraft":1,"Kingdom Hearts":3,"Street Fighter":2,"Tekken":1.5,"Sword Art Online":1.5,"Sailor Moon":3,"Stranger Things":2,"Resident Evil":1,"Undertale":3,"Solo Leveling":3,"Ben 10":2,"Doom":1.5,"Maou Gakuin":5,"Rick and Morty":1,"God of War":3,"DC":3,"Marvel":3,"Madoka Magica":3,"Invencível":2,"Super Mario":3,"Kirby":3,"Bob Esponja":2,"Tom e Jerry":1,"Disney":2,"Kung Fu Panda":3,"Dragon Ball":4,"One Piece":1.5,"Naruto":3,"Bleach":5,"Hunter x Hunter":5,"Jujutsu Kaisen":4,"Kimetsu no Yaiba":5,"Boku no Hero":.5,"Saint Seiya":2,"JoJo":2,"Fullmetal Alchemist":2,"One Punch Man":1,"Saiki Kusuo":3,"Yu Yu Hakusho":3,"Hokuto no Ken":2,"Sonic":2.5,"Gurren Lagann":4,"Fire Force":2,"Soul Eater":3,"Chainsaw Man":1,"Mob Psycho 100":4,"Black Clover":3,"Inuyasha":2,"Fairy Tail":3,"Nanatsu no Taizai":3,"Tensei Slime":5,"Attack on Titan":1};
 /* n, w(universo), c(cor), t(Tellus), a(Aether), h(Hyper), l(Leis), x(condições: p protagonista, c cartoon, k cômico) */
 const ROSTER=[
  ["goku","Goku","Dragon Ball","#ff8a1f",[86,92,93,84,85,95],[84,94,95,80,68,90],90,["Multiplicador","Despertar por Crise"],"p"],
@@ -1178,12 +1181,169 @@ const ROSTER=[
  ["jerry","Jerry","Tom e Jerry","#c8864a",[59,45,83,89,77,81],[27,47,57,67,47,57],57,["Natureza Imune"],"pkc"],
  ["mickey","Mickey Mouse","Disney","#2f2f36",[58,50,68,72,68,72],[72,68,64,72,76,78],70,["Moldagem","Fluxo Mundano"],"pca"],
  ["donald","Pato Donald","Disney","#4a8ae0",[58,58,66,58,60,54],[46,62,58,46,46,46],58,["Ápice Emocional"],"kc"],
- ["pateta","Pateta","Disney","#3a7a3a",[46,40,42,32,48,26],[16,32,28,26,26,16],34,["Natureza Imune"],"kc"]
+ ["pateta","Pateta","Disney","#3a7a3a",[46,40,42,32,48,26],[16,32,28,26,26,16],34,["Natureza Imune"],"kc"],
+ ["dk","Donkey Kong","Donkey Kong","#8a5a2b",[95,97,77,79,91,73],[73,92,73,70,68,66],83,["Dom Corporal"],"c"],
+ ["diddy","Diddy Kong","Donkey Kong","#c8463a",[69,69,91,86,78,78],[57,69,86,72,59,67],69,["Dom Corporal"],"c"],
+ ["krool","King K. Rool","Donkey Kong","#4f8a3a",[94,96,72,73,89,66],[66,91,66,62,60,58],79,["Revestimento"],"cv"],
+ ["link","Link","Zelda","#3fa84a",[78,78,78,80,78,80],[75,78,77,77,73,78],78,["Liberação Selada"],"p"],
+ ["zelda","Zelda","Zelda","#e8c46a",[78,76,84,93,85,95],[94,92,89,95,94,97],93,["Liberação Selada","Projeção"],""],
+ ["sheik","Sheik","Zelda","#6a6fb8",[76,76,97,92,85,85],[66,76,92,80,68,75],76,["Distribuição"],""],
+ ["younglink","Link Criança","Zelda","#5fbf5a",[76,76,76,78,76,78],[73,76,75,75,71,76],76,["Liberação Selada"],"p"],
+ ["toonlink","Toon Link","Zelda","#7ad06a",[74,74,74,75,74,75],[70,74,72,72,68,74],74,["Liberação Selada"],"pc"],
+ ["ganondorf","Ganondorf","Zelda","#6a2a3a",[95,97,76,78,90,71],[71,92,71,68,67,65],83,["Pressão","Regeneração"],"v"],
+ ["samus","Samus","Metroid","#f28c28",[74,73,80,90,80,95],[49,81,78,78,49,88],66,["Revestimento"],"p"],
+ ["darksamus","Dark Samus","Metroid","#2a3a6a",[81,79,86,94,87,96],[95,93,90,96,95,97],94,["Regeneração","Projeção"],""],
+ ["zss","Samus (Zero Suit)","Metroid","#3f7fd0",[79,79,97,92,86,86],[69,79,92,82,71,77],79,["Dom Corporal"],""],
+ ["ridley","Ridley","Metroid","#6a3f8a",[91,93,68,70,85,62],[62,87,62,58,56,54],76,["Regeneração"],"v"],
+ ["fox","Fox McCloud","Star Fox","#c8864a",[73,73,96,91,83,83],[62,73,91,77,64,72],73,["Distribuição"],"p"],
+ ["falco","Falco","Star Fox","#3f6fd0",[77,77,97,92,85,85],[66,77,92,80,68,75],77,["Distribuição"],""],
+ ["wolf","Wolf O'Donnell","Star Fox","#7a7f8a",[87,89,84,85,85,82],[54,82,74,69,54,63],73,["Distribuição"],"v"],
+ ["pikachu","Pikachu","Pokémon","#f5d23a",[70,70,93,87,79,79],[58,70,87,73,60,68],70,["Elemento"],"pc"],
+ ["jigglypuff","Jigglypuff","Pokémon","#ff9fc8",[52,46,54,52,59,46],[41,46,45,43,45,43],45,["Psique"],"ck"],
+ ["pichu","Pichu","Pokémon","#f8e070",[65,57,67,65,74,57],[51,57,56,54,56,54],56,["Elemento","Sobrecarga Vital"],"c"],
+ ["mewtwo","Mewtwo","Pokémon","#b39ad8",[77,75,82,92,84,95],[93,91,88,95,93,97],92,["Psique","Multiplicador"],""],
+ ["treinador","Treinador Pokémon","Pokémon","#e8483b",[81,81,81,82,81,82],[77,81,79,79,75,81],81,["Elemento","Distribuição"],"p"],
+ ["lucario","Lucario","Pokémon","#3f6fd0",[77,77,77,79,77,79],[74,77,75,75,72,77],77,["Sétimo Sentido","Multiplicador"],""],
+ ["greninja","Greninja","Pokémon","#2f5fb0",[70,70,93,88,80,80],[58,70,88,74,60,68],70,["Elemento","Ápice Emocional"],""],
+ ["incineroar","Incineroar","Pokémon","#c8323a",[87,88,64,66,81,59],[59,83,59,55,53,52],72,["Elemento"],"k"],
+ ["ness","Ness","EarthBound","#d63a3a",[73,70,79,91,80,93],[92,90,86,93,92,96],91,["Psique","Ápice Emocional"],"pa"],
+ ["lucas","Lucas","EarthBound","#f2c94c",[65,62,74,88,75,92],[90,87,82,92,90,95],88,["Psique"],"pa"],
+ ["falcon","Captain Falcon","F-Zero","#3a3fb8",[86,88,83,84,84,81],[51,81,73,67,51,61],71,["Dom Corporal"],"k"],
+ ["iceclimbers","Ice Climbers","Nintendo","#8a5cf6",[74,67,76,74,83,67],[61,67,65,64,65,64],65,["Elemento"],"a"],
+ ["gamewatch","Mr. Game & Watch","Nintendo","#3a3a3a",[66,58,67,66,75,58],[51,58,56,54,56,54],56,["Natureza Imune"],"ck"],
+ ["rob","R.O.B.","Nintendo","#9aa6b8",[68,66,74,86,74,91],[39,76,72,72,39,84],58,["Revestimento"],"c"],
+ ["duckhunt","Duck Hunt","Nintendo","#c8864a",[46,40,47,46,52,40],[36,40,39,38,39,38],39,["Projeção"],"ck"],
+ ["wiifit","Treinadora do Wii Fit","Nintendo","#cfe8e8",[71,69,73,84,76,86],[14,33,33,42,14,37],42,["Fluxo Mundano"],"c"],
+ ["littlemac","Little Mac","Nintendo","#3fa84a",[73,72,75,87,79,89],[15,34,34,44,15,39],44,["Ápice Emocional"],"ps"],
+ ["olimar","Olimar","Nintendo","#e8e8f0",[60,59,65,76,65,81],[34,67,64,64,34,74],52,["Projeção"],"c"],
+ ["aldeao","Aldeão","Nintendo","#5fbf5a",[50,44,51,50,57,44],[39,44,42,41,42,41],42,["Moldagem"],"kc"],
+ ["isabelle","Isabelle","Nintendo","#f2d43d",[41,37,43,41,47,37],[33,37,36,34,36,34],36,["Moldagem"],"kc"],
+ ["inkling","Inkling","Nintendo","#ff6fae",[63,63,85,79,72,72],[53,63,79,67,55,62],63,["Elemento"],"c"],
+ ["minmin","Min Min","Nintendo","#f2c230",[83,85,80,82,82,78],[49,78,70,64,49,58],68,["Dom Corporal"],""],
+ ["marth","Marth","Fire Emblem","#3f5fd0",[85,84,87,94,89,95],[48,60,60,66,48,63],66,["Liberação Selada"],"p"],
+ ["lucina","Lucina","Fire Emblem","#3a5fb8",[83,82,85,93,88,94],[41,55,55,62,41,58],62,["Liberação Selada"],"s"],
+ ["roy","Roy","Fire Emblem","#c8323a",[85,87,82,83,83,80],[50,80,72,66,50,60],70,["Elemento"],"p"],
+ ["chrom","Chrom","Fire Emblem","#2f4f9f",[85,87,81,83,83,79],[49,79,71,65,49,59],69,["Ápice Emocional"],"pa"],
+ ["ike","Ike","Fire Emblem","#2f6fd0",[90,91,87,88,88,85],[63,85,79,75,63,70],78,["Dom Corporal","Elemento"],"p"],
+ ["robin","Robin","Fire Emblem","#4a4a58",[64,61,73,88,74,91],[90,86,81,91,90,95],88,["Elemento"],""],
+ ["corrin","Corrin","Fire Emblem","#d8d8e8",[67,67,67,68,67,68],[63,67,65,65,62,67],67,["Dom Corporal","Multiplicador"],"p"],
+ ["byleth","Byleth","Fire Emblem","#2a8a7a",[90,91,87,88,88,85],[63,85,79,75,63,70],78,["Restrição","Dom Corporal"],"p"],
+ ["pit","Pit","Kid Icarus","#f2f2e8",[71,71,71,73,71,73],[67,71,69,69,65,71],71,["Projeção"],"pc"],
+ ["darkpit","Pit Sombrio","Kid Icarus","#3a3a48",[78,78,78,80,78,80],[75,78,77,77,73,78],78,["Projeção"],""],
+ ["palutena","Palutena","Kid Icarus","#5fbf9a",[86,84,89,95,90,97],[96,95,92,97,96,98],95,["Moldagem","Território"],""],
+ ["snake","Solid Snake","Metal Gear","#6a7a5a",[82,80,83,92,86,94],[36,51,51,59,36,55],59,["Distribuição"],""],
+ ["wario","Wario","Super Mario","#f2d43a",[72,74,54,55,68,49],[49,69,49,46,44,43],60,["Dom Corporal"],"kc"],
+ ["daisy","Princesa Daisy","Super Mario","#f2a33a",[76,69,77,76,84,69],[63,69,67,66,67,66],67,["Fluxo Mundano"],"c"],
+ ["drmario","Dr. Mario","Super Mario","#e0e0ea",[83,83,83,85,83,85],[79,83,81,81,78,83],83,["Polaridade Reversa"],"c"],
+ ["yoshi","Yoshi","Super Mario","#5fbf5a",[81,77,83,81,88,77],[72,77,75,74,75,74],75,["Fluxo Mundano"],"c"],
+ ["bowserjr","Bowser Jr.","Super Mario","#e8a52a",[69,67,75,86,75,92],[39,77,73,73,39,84],59,["Projeção"],"c"],
+ ["rosalina","Rosalina","Super Mario","#8fd0f0",[81,79,85,94,86,95],[94,93,90,95,94,97],94,["Projeção","Fluxo Mundano"],"c"],
+ ["piranha","Planta Piranha","Super Mario","#3fa84a",[44,39,46,44,51,39],[35,39,38,37,38,37],38,["Elemento"],"ck"],
+ ["megaman","Mega Man","Mega Man","#2f8ae0",[68,66,74,85,74,91],[39,76,72,72,39,83],58,["Moldagem"],"p"],
+ ["pacman","Pac-Man","Pac-Man","#f5e04a",[38,34,39,38,43,34],[30,34,32,31,32,31],32,["Fluxo Mundano"],"kc"],
+ ["shulk","Shulk","Xenoblade","#c8323a",[74,74,74,76,74,76],[71,74,73,73,69,74],74,["Psique","Liberação Selada"],"p"],
+ ["pyra","Pyra/Mythra","Xenoblade","#ff5a3a",[77,75,82,92,84,95],[93,91,88,95,93,97],92,["Elemento","Liberação Selada"],"p"],
+ ["cloud","Cloud","Final Fantasy","#3a5a8a",[93,94,90,92,92,89],[73,89,85,82,73,79],84,["Sobrecarga Vital"],"p"],
+ ["sephiroth","Sephiroth","Final Fantasy","#c8c8d8",[80,80,80,82,80,82],[77,80,79,79,75,80],80,["Pressão","Regeneração"],"v"],
+ ["bayonetta","Bayonetta","Bayonetta","#5a3a8a",[90,90,90,91,90,91],[89,90,90,90,88,90],90,["Território","Projeção"],"p"],
+ ["simonb","Simon Belmont","Castlevania","#8a5a2b",[84,82,85,93,88,95],[42,56,56,62,42,59],62,["Elemento"],"p"],
+ ["richter","Richter Belmont","Castlevania","#3a5fb8",[86,85,87,94,89,95],[50,62,62,67,50,65],67,["Elemento"],""],
+ ["joker","Joker","Persona","#3a3a48",[58,58,77,73,66,66],[48,58,73,61,50,56],58,["Projeção"],"pa"],
+ ["heroi","Herói","Dragon Quest","#6a8ae0",[83,83,83,85,83,85],[80,83,82,82,79,83],83,["Elemento"],"p"],
+ ["banjo","Banjo & Kazooie","Banjo-Kazooie","#c8864a",[58,51,59,58,66,51],[45,51,49,48,49,48],49,["Distribuição"],"kc"],
+ ["terry","Terry Bogard","Fatal Fury","#c8323a",[88,90,85,86,86,83],[58,83,76,71,58,66],75,["Fluxo Mundano"],"p"],
+ ["steve","Steve","Minecraft","#3f8fd0",[79,77,80,91,84,93],[24,42,42,51,24,47],51,["Moldagem"],"c"],
+ ["sora","Sora","Kingdom Hearts","#3f6fd0",[77,77,77,78,77,78],[73,77,75,75,71,77],77,["Ápice Emocional","Multiplicador"],"pa"],
+ ["kazuya","Kazuya Mishima","Tekken","#6a2a3a",[84,86,80,82,82,78],[49,78,70,64,49,58],68,["Liberação Selada"],""],
+ ["jin","Jin Kazama","Tekken","#4a4a68",[80,81,76,78,78,74],[46,74,67,61,46,55],65,["Liberação Selada"],"p"],
+ ["heihachi","Heihachi Mishima","Tekken","#8a8a8a",[86,88,82,84,84,80],[50,80,72,66,50,60],70,["Dom Corporal"],""],
+ ["kingtk","King","Tekken","#e8a52a",[86,88,82,84,84,80],[51,80,72,66,51,60],70,["Dom Corporal"],""],
+ ["paul","Paul Phoenix","Tekken","#f2c94c",[63,65,60,62,62,59],[37,59,53,49,37,44],51,["Dom Corporal"],"k"],
+ ["ryu","Ryu","Street Fighter","#e0e0e8",[75,77,72,73,73,70],[44,70,63,58,44,52],61,["Fluxo Mundano","Liberação Selada"],"p"],
+ ["ken","Ken Masters","Street Fighter","#e8a52a",[90,91,87,88,88,86],[64,86,80,75,64,71],78,["Elemento"],""],
+ ["chunli","Chun-Li","Street Fighter","#3f6fd0",[76,76,97,91,84,84],[65,76,91,79,67,74],76,["Dom Corporal"],""],
+ ["akuma","Akuma","Street Fighter","#8a2a3a",[87,89,84,85,85,82],[55,82,75,69,55,64],73,["Pressão","Sobrecarga Vital"],""],
+ ["bison","M. Bison","Street Fighter","#c8323a",[55,51,64,82,66,85],[83,80,74,85,83,89],82,["Psique","Pressão"],"v"],
+ ["guile","Guile","Street Fighter","#5f7a4a",[87,89,83,85,85,82],[54,82,74,69,54,63],72,["Dom Corporal"],""],
+ ["amy","Amy Rose","Sonic","#ff8fc8",[77,71,79,77,85,71],[66,71,70,68,70,68],70,["Dom Corporal"],"c"],
+ ["blaze","Blaze","Sonic","#b85cd0",[86,86,86,88,86,88],[84,86,85,85,82,86],86,["Elemento"],""],
+ ["surge","Surge","Sonic","#3fd0d0",[81,81,97,93,87,87],[72,81,93,83,74,79],81,["Elemento","Sobrecarga Vital"],""],
+ ["mechasonic","Mecha Sonic","Sonic","#4a5cbf",[88,87,91,95,91,98],[76,91,90,90,76,95],84,["Revestimento","Multiplicador"],"v"],
+ ["metalsonic","Metal Sonic","Sonic","#3a4fa8",[88,87,90,95,90,98],[75,91,89,89,75,94],83,["Revestimento"],""],
+ ["rouge","Rouge","Sonic","#e8e8f0",[70,70,93,87,79,79],[58,70,87,73,60,68],70,["Dom Corporal"],""],
+ ["infinite","Infinite","Sonic","#5a5a6a",[79,78,84,93,85,95],[94,92,89,95,94,97],93,["Projeção","Território"],"v"],
+ ["eggman","Dr. Eggman","Sonic","#c8323a",[53,51,57,66,57,71],[30,59,56,56,30,65],45,["Projeção"],"kv"],
+ ["kirito","Kirito","Sword Art Online","#3a3a4a",[76,76,97,91,84,84],[66,76,91,79,67,74],76,["Ápice Emocional"],"p"],
+ ["asuna","Asuna","Sword Art Online","#e8e8f0",[73,73,96,91,83,83],[62,73,91,77,64,72],73,["Dom Corporal"],""],
+ ["sinon","Sinon","Sword Art Online","#6fc0b0",[73,71,78,89,78,95],[45,80,76,76,45,87],64,["Distribuição"],""],
+ ["eugeo","Eugeo","Sword Art Online","#4a6fd0",[79,79,79,81,79,81],[76,79,78,78,74,79],79,["Elemento"],""],
+ ["sailormoon","Sailor Moon","Sailor Moon","#f2c94c",[70,67,77,90,79,93],[91,89,84,93,91,96],90,["Ápice Emocional","Liberação Selada"],"pa"],
+ ["sailormars","Sailor Mars","Sailor Moon","#d6303f",[56,52,66,84,68,87],[86,82,76,87,86,91],84,["Elemento"],"a"],
+ ["sailormercury","Sailor Mercury","Sailor Moon","#3f8fd0",[54,50,63,80,65,83],[81,78,72,83,81,87],80,["Elemento"],"a"],
+ ["sailorjupiter","Sailor Jupiter","Sailor Moon","#3fa84a",[83,85,79,81,81,77],[48,77,69,64,48,58],67,["Elemento"],"a"],
+ ["sailorsaturn","Sailor Saturn","Sailor Moon","#6a3f8a",[81,79,85,94,86,95],[94,93,90,95,94,97],94,["Liberação Selada","Polaridade Reversa"],""],
+ ["eleven","Eleven","Stranger Things","#ff8fc8",[68,65,75,89,77,92],[91,88,83,92,91,95],89,["Psique","Sobrecarga Vital"],"p"],
+ ["demogorgon","Demogorgon","Stranger Things","#7a4a4a",[93,95,69,71,87,63],[63,89,63,59,57,55],77,["Regeneração"],""],
+ ["vecna","Vecna","Stranger Things","#8a3a3a",[79,76,84,93,85,95],[94,92,89,95,94,97],93,["Psique","Território"],"v"],
+ ["mindflayer","Devorador de Mentes","Stranger Things","#4a3a4a",[77,74,82,92,83,94],[93,91,88,94,93,97],92,["Psique","Pressão"],"v"],
+ ["leon","Leon Kennedy","Resident Evil","#8a6a4a",[79,78,81,91,85,93],[27,44,44,53,27,48],53,["Distribuição"],"p"],
+ ["chris","Chris Redfield","Resident Evil","#3f6a3a",[83,81,84,93,87,94],[39,53,53,60,39,57],60,["Dom Corporal"],""],
+ ["jill","Jill Valentine","Resident Evil","#3a6ab8",[81,79,83,92,86,94],[33,49,49,57,33,53],57,["Distribuição"],""],
+ ["wesker","Albert Wesker","Resident Evil","#4a4a4a",[80,80,97,93,87,87],[72,80,93,83,73,79],80,["Regeneração","Dom Corporal"],"v"],
+ ["nemesis","Nemesis","Resident Evil","#6a3a2a",[86,88,64,66,81,59],[59,82,59,55,53,51],71,["Regeneração"],""],
+ ["mrx","Mr. X (Tyrant)","Resident Evil","#5a5a5a",[82,84,61,63,77,56],[56,79,56,52,51,49],68,["Regeneração"],""],
+ ["sans","Sans","Undertale","#8fd0f0",[58,54,68,86,70,89],[88,84,78,89,88,93],86,["Moldagem","Restrição"],"k"],
+ ["chara","Chara","Undertale","#c8323a",[89,88,90,96,92,96],[62,71,71,76,62,73],76,["Despertar por Crise"],"v"],
+ ["jinwoo","Sung Jinwoo","Solo Leveling","#4a3fd0",[85,85,85,87,85,87],[82,85,84,84,81,85],85,["Escalada Sem Teto","Projeção"],"p"],
+ ["ben","Ben 10","Ben 10","#3fd06a",[71,71,71,72,71,72],[67,71,69,69,65,71],71,["Multiplicador","Moldagem"],"pc"],
+ ["doomslayer","Doom Slayer","Doom","#4a7a3a",[93,94,91,92,92,90],[76,90,86,84,76,81],86,["Escalada Sem Teto","Regeneração"],"s"],
+ ["anos","Anos Voldigoad","Maou Gakuin","#4a2a6a",[98,97,98,99,98,99],[99,99,99,99,99,100],99,["Pressão","Escalada Sem Teto"],"p"],
+ ["rick","Rick Sanchez","Rick and Morty","#8fd0f0",[69,67,75,87,75,93],[40,77,73,73,40,85],60,["Moldagem"],"k"],
+ ["beerus","Beerus","Dragon Ball","#8a5cbf",[100,100,100,100,100,100],[100,100,100,100,99,100],100,["Pressão"],""],
+ ["whis","Whis","Dragon Ball","#9aa6b8",[99,99,99,100,99,100],[100,100,100,100,100,100],100,["Fluxo Mundano"],""],
+ ["jiren","Jiren","Dragon Ball","#c8323a",[100,100,99,99,99,99],[98,99,99,99,98,99],99,["Pressão","Ápice Emocional"],""],
+ ["broly","Broly","Dragon Ball","#3fa84a",[100,100,99,99,100,99],[99,100,99,98,98,98],99,["Escalada Sem Teto","Multiplicador"],""],
+ ["cell","Cell","Dragon Ball","#4fae46",[93,93,93,94,93,94],[92,93,93,93,92,93],93,["Regeneração","Moldagem"],"v"],
+ ["buu","Majin Buu","Dragon Ball","#ff8fc8",[97,98,87,87,95,84],[84,96,84,82,81,80],90,["Regeneração"],"cv"],
+ ["zeno","Zeno","Dragon Ball","#6a8ae0",[99,98,99,100,99,100],[100,99,99,100,100,100],100,["Território","Natureza Imune"],"k"],
+ ["madara","Madara","Naruto","#8a2a3a",[96,95,97,99,97,99],[99,98,98,99,99,99],99,["Projeção","Território"],"v"],
+ ["itachi","Itachi","Naruto","#4a3a4a",[84,82,87,95,88,96],[95,94,91,96,95,98],95,["Psique","Projeção"],""],
+ ["kaguya","Kaguya","Naruto","#e0e0ea",[97,96,97,99,98,99],[99,99,98,99,99,100],99,["Território","Pressão"],"v"],
+ ["minato","Minato","Naruto","#f2d43d",[89,89,98,96,93,93],[85,89,96,91,86,89],89,["Moldagem"],""],
+ ["pain","Pain","Naruto","#f28c28",[85,84,89,95,90,97],[96,94,92,97,96,98],95,["Projeção","Distribuição"],"v"],
+ ["hashirama","Hashirama","Naruto","#3fa84a",[96,95,97,99,97,99],[99,98,98,99,99,99],99,["Regeneração","Fluxo Mundano"],""],
+ ["yhwach","Yhwach","Bleach","#3a3a3a",[98,98,98,99,99,100],[99,99,99,100,99,100],99,["Pressão","Território"],"v"],
+ ["yamamoto","Yamamoto","Bleach","#ff5a1f",[94,93,95,98,95,98],[98,98,97,98,98,99],98,["Elemento","Liberação Selada"],""],
+ ["kenpachi","Kenpachi","Bleach","#d8d8e0",[98,99,92,93,97,91],[91,97,91,90,89,89],94,["Limitador","Liberação Selada"],""],
+ ["byakuya","Byakuya","Bleach","#ff9fc8",[92,92,92,92,92,92],[90,92,91,91,89,92],92,["Liberação Selada"],""],
+ ["kaido","Kaido","One Piece","#6a3fa8",[99,100,97,97,99,96],[96,99,96,95,95,95],98,["Revestimento","Dom Corporal"],"v"],
+ ["shanks","Shanks","One Piece","#c8323a",[99,99,98,99,99,98],[95,98,97,97,95,96],97,["Revestimento","Pressão"],""],
+ ["barbabranca","Barba Branca","One Piece","#e8e8f0",[99,100,97,98,99,97],[97,99,97,96,96,96],98,["Elemento","Revestimento"],""],
+ ["akainu","Akainu","One Piece","#b8262a",[97,97,97,97,97,97],[96,97,96,96,95,97],97,["Elemento","Revestimento"],""],
+ ["megumi","Megumi","Jujutsu Kaisen","#3a3a58",[74,72,81,91,82,94],[93,90,87,94,93,96],91,["Projeção","Território"],""],
+ ["toji","Toji Fushiguro","Jujutsu Kaisen","#4a4a4a",[91,90,91,96,93,97],[67,75,75,78,67,77],78,["Restrição","Dom Corporal"],""],
+ ["yuta","Yuta Okkotsu","Jujutsu Kaisen","#e0e0ea",[94,93,95,98,96,99],[98,98,97,99,98,99],98,["Projeção","Polaridade Reversa"],""],
+ ["meruem","Meruem","Hunter x Hunter","#3fa84a",[94,94,94,94,94,94],[93,94,93,93,92,94],94,["Escalada Sem Teto"],"v"],
+ ["netero","Netero","Hunter x Hunter","#e8c46a",[92,92,92,92,92,92],[90,92,91,91,89,92],92,["Projeção","Restrição"],""],
+ ["hisoka","Hisoka","Hunter x Hunter","#ff5a8a",[84,84,98,94,90,90],[77,84,94,86,78,83],84,["Moldagem"],""],
+ ["garou","Garou","One Punch Man","#8a8a9a",[100,100,100,100,100,100],[99,100,99,99,99,99],99,["Escalada Sem Teto","Despertar por Crise"],""],
+ ["boros","Boros","One Punch Man","#3f8fd0",[100,100,99,99,100,99],[99,100,99,99,99,99],100,["Regeneração","Liberação Selada"],"v"],
+ ["tatsumaki","Tatsumaki","One Punch Man","#3fd06a",[99,99,99,100,99,100],[100,100,100,100,100,100],100,["Psique"],""],
+ ["muzan","Muzan","Kimetsu no Yaiba","#c8323a",[96,97,79,80,92,75],[75,93,75,72,70,69],84,["Regeneração","Pressão"],"v"],
+ ["yoriichi","Yoriichi","Kimetsu no Yaiba","#e8483b",[94,95,93,93,93,92],[80,92,89,86,80,84],88,["Respiração","Elemento"],""],
+ ["afo","All For One","Boku no Hero","#3a3a3a",[89,88,92,96,92,97],[97,96,94,97,97,98],96,["Pressão","Distribuição"],"v"],
+ ["shigaraki","Shigaraki","Boku no Hero","#9aa6b8",[91,90,93,97,94,98],[98,97,95,98,98,99],97,["Regeneração","Pressão"],"v"],
+ ["bakugo","Bakugo","Boku no Hero","#f28c28",[93,94,90,92,92,89],[74,89,85,82,74,79],84,["Elemento","Ápice Emocional"],""],
+ ["giorno","Giorno","JoJo","#f2c94c",[95,95,95,96,95,96],[95,95,95,95,94,95],95,["Projeção","Território"],"p"],
+ ["pucci","Pucci","JoJo","#7a7a9a",[87,86,90,96,91,97],[96,95,93,97,96,98],96,["Projeção"],"v"],
+ ["kars","Kars","JoJo","#8a5cbf",[99,99,94,94,98,93],[93,98,93,92,91,91],95,["Regeneração","Escalada Sem Teto"],"v"],
+ ["escanor","Escanor","Nanatsu no Taizai","#f2c230",[99,100,96,97,99,96],[96,99,96,95,95,95],97,["Elemento","Pressão"],"s"],
+ ["shaka","Shaka","Saint Seiya","#f2d43a",[86,84,89,95,90,97],[96,95,92,97,96,98],95,["Sétimo Sentido","Território"],""]
 ];
 const P={};
 ROSTER.forEach(([id,n,w,c,t,a,h,l,x])=>P[id]={id,n,w,c,t,a,h,r:RF[w],l,x});
 /* feitos vistos na obra: a maior escala que cada um já mostrou (1 cidade · 2 continente · 3 planeta · 4 cósmica) */
-const FEATS={kratos:"3",atreus:"1",baldur:"1",thorgow:"2",zeus:"2",superman:"4",batman:"1",mulhermaravilha:"2",flash:"4",lanterna:"3",darkseid:"4",aquaman:"1",homemaranha:"1",homemdeferro:"1",hulk:"2",thor:"3",estranho:"4",feiticeira:"4",thanos:"5",verdade:"5",pai:"4",madoka:"5",homura:"2",invencivel:"2",omniman:"3",atomeve:"2",conquest:"2",mario:"3",luigi:"1",bowser:"2",kirby:"5",metaknight:"3",dedede:"1",mickey:"2",po:"1",kai:"1",simon:"5",saitama:"4",shinra:"5",goku:"4",vegeta:"4",gohan:"3",freeza:"4",saiki:"3",rimuru:"3",sonic:"4",shadow:"3",eren:"3",naruto:"2",sasuke:"2",meliodas:"2",seiya:"2",denji:"2",silver:"2",gojo:"1",sukuna:"1",aizen:"1",ichigo:"1",luffy:"1",zoro:"1",gon:"1",natsu:"1",asta:"1",yuno:"1",sesshomaru:"1",inuyasha:"1",yusuke:"1",deku:"1",allmight:"1",mob:"1",kid:"1",benimaru:"1",kamina:"1",makima:"1",kakashi:"1"};
+const FEATS={dk:"1",krool:"1",link:"2",zelda:"2",ganondorf:"2",samus:"3",darksamus:"3",ridley:"1",fox:"2",falco:"1",wolf:"1",pikachu:"1",mewtwo:"3",treinador:"1",lucario:"1",greninja:"1",ness:"4",lucas:"3",falcon:"1",pit:"1",darkpit:"1",palutena:"3",yoshi:"1",rosalina:"4",megaman:"1",shulk:"4",pyra:"3",cloud:"3",sephiroth:"4",bayonetta:"4",joker:"2",heroi:"2",sora:"3",kazuya:"2",jin:"2",heihachi:"1",akuma:"1",bison:"1",blaze:"3",mechasonic:"2",metalsonic:"2",infinite:"2",eugeo:"1",sailormoon:"5",sailormars:"3",sailormercury:"3",sailorjupiter:"3",sailorsaturn:"4",vecna:"1",mindflayer:"1",jinwoo:"2",ben:"5",doomslayer:"3",anos:"5",rick:"4",beerus:"4",whis:"4",jiren:"4",broly:"4",cell:"3",buu:"3",zeno:"5",madara:"2",itachi:"1",kaguya:"3",minato:"1",pain:"1",hashirama:"2",yhwach:"3",yamamoto:"2",kenpachi:"2",kaido:"1",shanks:"1",barbabranca:"2",akainu:"1",yuta:"1",meruem:"1",netero:"1",garou:"4",boros:"3",tatsumaki:"2",muzan:"1",yoriichi:"1",afo:"1",shigaraki:"2",pucci:"5",kars:"2",escanor:"2",shaka:"2",kratos:"3",atreus:"1",baldur:"1",thorgow:"2",zeus:"2",superman:"4",batman:"1",mulhermaravilha:"2",flash:"4",lanterna:"3",darkseid:"4",aquaman:"1",homemaranha:"1",homemdeferro:"1",hulk:"2",thor:"3",estranho:"4",feiticeira:"4",thanos:"5",verdade:"5",pai:"4",madoka:"5",homura:"2",invencivel:"2",omniman:"3",atomeve:"2",conquest:"2",mario:"3",luigi:"1",bowser:"2",kirby:"5",metaknight:"3",dedede:"1",mickey:"2",po:"1",kai:"1",simon:"5",saitama:"4",shinra:"5",goku:"4",vegeta:"4",gohan:"3",freeza:"4",saiki:"3",rimuru:"3",sonic:"4",shadow:"3",eren:"3",naruto:"2",sasuke:"2",meliodas:"2",seiya:"2",denji:"2",silver:"2",gojo:"1",sukuna:"1",aizen:"1",ichigo:"1",luffy:"1",zoro:"1",gon:"1",natsu:"1",asta:"1",yuno:"1",sesshomaru:"1",inuyasha:"1",yusuke:"1",deku:"1",allmight:"1",mob:"1",kid:"1",benimaru:"1",kamina:"1",makima:"1",kakashi:"1"};
 Object.entries(FEATS).forEach(([id,f])=>{if(P[id])P[id].x+=f});
 /* técnicas: [nome, tipo, potência, custo (% do Fôlego), precisão, temas, efeito, usuários (* = toda a obra, vazio = genérica)] */
 const TQ=[
@@ -1217,7 +1377,20 @@ const TQ=[
 ["Rajada de Ki","k",40,15,5,"ki","multi","*"],
 ["Barreira de Ki","d",45,20,0,"ki","","*"],
 ["Zanzoken","u",30,10,0,"velocidade ki","dodge","*"],
-["Voo","u",15,5,0,"ki vento","dodge","*"]]],
+["Voo","u",15,5,0,"ki vento","dodge","*",
+["Hakai","k",95,60,0,"vazio","pierce","beerus"],
+["Ultra Instinto do Anjo","d",80,20,0,"mente velocidade","dodge","whis"],
+["Rebobinar o Tempo","c",75,40,0,"tempo cura","","whis"],
+["Cajado de Anjo","f",70,10,10,"luz","stun","whis"],
+["Power Impact","f",82,20,0,"corpo","stun","jiren"],
+["Bola Explosiva de Jiren","k",75,30,5,"ki explosão","","jiren"],
+["Gigantic Meteor","k",85,40,0,"ki explosão","stun","broly"],
+["Super Saiyajin Lendário","t",88,75,0,"ki corpo","","broly"],
+["Kamehameha Perfeito","k",80,40,5,"ki luz","","cell"],
+["Cell Perfeito","t",60,45,0,"corpo ki","","cell"],
+["Raio de Chocolate","u",0,20,5,"cosmo","weaken","buu"],
+["Absorção de Buu","t",65,50,0,"corpo","","buu"],
+["Apagar a Existência","k",99,80,0,"vazio cosmo","pierce","zeno"]]]],
 ["One Piece",[
 ["Rumble Ball: Heavy Point","t",25,15,0,"corpo animal","","chopper"],
 ["Rumble Ball: Kung Fu Point","t",35,25,0,"corpo velocidade animal","","chopper"],
@@ -1249,7 +1422,14 @@ const TQ=[
 ["Ifrit Jambe","t",55,50,0,"fogo","","sanji"],
 ["Haki do Armamento","u",25,15,0,"metal corpo","buff","*"],
 ["Haki da Observação","u",35,10,0,"mente","dodge","*"],
-["Haki do Rei","u",0,30,0,"mente","stun","luffy zoro"]]],
+["Haki do Rei","u",0,30,0,"mente","stun","luffy zoro",
+["Boro Breath","k",78,35,0,"fogo cosmo","burn","kaido"],
+["Forma Híbrida do Dragão","t",70,55,0,"animal corpo","","kaido"],
+["Haki do Rei de Shanks","u",0,30,0,"mente","stun","shanks"],
+["Corte Divino","f",82,15,5,"lâmina","pierce","shanks"],
+["Gura Gura no Mi","k",88,50,0,"terra som","stun","barbabranca"],
+["Magma Punch","f",78,20,0,"fogo terra","burn","akainu"],
+["Meteoros de Magma","k",80,40,0,"fogo terra","multi","akainu"]]]],
 ["Akuma no Mi",[
 ["Ice Age","k",65,40,0,"gelo","freeze",""],
 ["Ice Saber","f",55,15,5,"gelo lâmina","",""],
@@ -1299,12 +1479,12 @@ const TQ=[
 ["Barragem Uzumaki","f",55,5,0,"corpo","multi","naruto"],
 ["Chidori","k",65,30,5,"raio","pierce","sasuke"],
 ["Goukakyuu","k",60,25,0,"fogo","burn","sasuke"],
-["Amaterasu","k",75,45,5,"fogo sombra","burn","sasuke"],
+["Amaterasu","k",75,45,5,"fogo sombra","burn","sasuke itachi"],
 ["Susanoo","t",60,60,0,"sombra espaço","","sasuke"],
 ["Rinnegan e Susanoo Perfeito","t",80,75,0,"sombra espaço","","sasuke"],
 ["Susanoo Perfeito (Kamui duplo)","t",60,60,0,"sombra espaço","","kakashi"],
 ["Kirin","k",90,70,0,"raio clima","stun","sasuke"],
-["Tsukuyomi","u",0,40,0,"mente sombra","stun","sasuke"],
+["Tsukuyomi","u",0,40,0,"mente sombra","stun","sasuke itachi"],
 ["Sharingan","u",35,10,0,"mente","dodge","sasuke kakashi"],
 ["Raikiri","k",70,35,5,"raio lâmina","pierce","kakashi"],
 ["Kamui","k",80,60,0,"espaço vazio","pierce","kakashi"],
@@ -1318,7 +1498,17 @@ const TQ=[
 ["Lama Movediça","u",0,20,0,"terra água","weaken",""],
 ["Prisão de Água","u",0,25,0,"água","stun",""],
 ["Areia Funerária","k",70,40,0,"terra","",""],
-["Dança da Camélia","f",55,5,0,"sangue lâmina corpo","",""]]],
+["Dança da Camélia","f",55,5,0,"sangue lâmina corpo","","",
+["Susanoo Perfeito","t",80,70,0,"fogo espaço","","madara"],
+["Meteoro de Madara","k",85,55,0,"terra cosmo","stun","madara"],
+["Mundo Expansivo de Kaguya","u",0,40,0,"espaço","weaken","kaguya"],
+["Ossos Todo-Matadores","k",80,35,5,"sombra corpo","pierce","kaguya"],
+["Hiraishin","u",40,15,0,"espaço velocidade","fast","minato"],
+["Rasengan de Minato","f",70,20,5,"ki vento","","minato"],
+["Shinra Tensei","k",78,40,0,"espaço","stun","pain"],
+["Chibaku Tensei","k",88,60,0,"espaço terra","stun","pain"],
+["Mokuton: Floresta","k",75,35,0,"natureza","stun","hashirama"],
+["Modo Sábio de Hashirama","t",70,55,0,"natureza","","hashirama"]]]],
 ["Bleach",[
 ["Getsuga Tensho","k",70,35,0,"lâmina sombra","","ichigo"],
 ["Bankai: Tensa Zangetsu","t",55,50,0,"lâmina velocidade","","ichigo"],
@@ -1340,7 +1530,14 @@ const TQ=[
 ["Ryujin Jakka","k",95,80,-5,"fogo","burn",""],
 ["Suzumebachi","f",50,10,10,"veneno lâmina","poison",""],
 ["Minazuki","c",65,35,0,"cura água","",""],
-["Hakuren (Dança Branca)","k",70,40,5,"gelo","freeze",""]]],
+["Hakuren (Dança Branca)","k",70,40,5,"gelo","freeze","",
+["The Almighty","u",0,50,0,"mente tempo","dodge","yhwach"],
+["Auswählen","k",85,50,0,"luz","drain","yhwach"],
+["Zanka no Tachi","k",92,65,0,"fogo","burn","yamamoto"],
+["Bankai de Yamamoto","t",80,70,0,"fogo","","yamamoto"],
+["Golpe Selvagem de Kenpachi","f",82,15,0,"lâmina","pierce","kenpachi"],
+["Nozarashi","t",70,50,0,"lâmina sangue","","kenpachi"],
+["Senbonzakura Kageyoshi","k",72,30,5,"lâmina natureza","multi","byakuya"]]]],
 ["Hunter x Hunter",[
 ["Jajanken: Pedra","f",75,25,0,"corpo explosão","","gon"],
 ["Jajanken: Tesoura","k",55,20,5,"lâmina","","gon"],
@@ -1362,7 +1559,12 @@ const TQ=[
 ["Elástico e Chiclete","u",0,20,0,"corpo","weaken",""],
 ["Sangue Escarlate","t",40,35,0,"sangue","",""],
 ["Lavagem com Agulhas","u",0,30,0,"mente metal","stun",""],
-["Peixes Devoradores","k",60,35,0,"água animal","drain",""]]],
+["Peixes Devoradores","k",60,35,0,"água animal","drain","",
+["Cauda do Rei","f",80,10,5,"corpo","stun","meruem"],
+["Rosa Interior","c",60,30,0,"cura veneno","","meruem"],
+["Hyakushiki Kannon","k",88,50,0,"luz corpo","multi","netero"],
+["Bungee Gum","u",0,10,5,"mente","stun","hisoka"],
+["Textura Surpresa","d",60,10,0,"mente","dodge","hisoka"]]]],
 ["Jujutsu Kaisen",[
 ["Punho Divergente","f",60,5,0,"corpo","","yuji"],
 ["Black Flash","f",85,20,-10,"sombra corpo","pierce","yuji"],
@@ -1381,10 +1583,15 @@ const TQ=[
 ["Energia Amaldiçoada","u",25,10,0,"maldição","buff","*"],
 ["Sangue Perfurante","k",65,30,10,"sangue","pierce",""],
 ["Fala Amaldiçoada","u",0,30,0,"som maldição","stun",""],
-["Dez Sombras","f",60,25,0,"sombra animal","multi",""],
+["Dez Sombras","f",60,25,0,"sombra animal","multi","megumi"],
 ["Mutação Inerte","k",75,45,0,"maldição corpo","pierce",""],
 ["Construção","u",25,15,0,"metal","buff",""],
-["Proporção 7:3","f",65,10,0,"lâmina","pierce",""]]],
+["Proporção 7:3","f",65,10,0,"lâmina","pierce","",
+["Mahoraga","t",75,70,0,"sombra corpo","","megumi"],
+["Playful Cloud","f",72,0,5,"metal","stun","toji"],
+["Lâmina Invertida","f",68,0,10,"lâmina","pierce","toji"],
+["Rika","t",78,65,0,"maldição","","yuta"],
+["Cópia de Yuta","k",72,30,5,"maldição","multi","yuta"]]]],
 ["Kimetsu no Yaiba",[
 ["Corte na Superfície da Água","f",55,10,5,"água lâmina","","tanjiro"],
 ["Roda d'Água","f",60,10,0,"água lâmina","","tanjiro"],
@@ -1404,7 +1611,11 @@ const TQ=[
 ["Lótus de Gelo","k",70,40,0,"gelo","freeze",""],
 ["Arte de Sangue: Teia","k",55,25,0,"sangue lâmina","",""],
 ["Regeneração Demoníaca","c",50,15,0,"sangue cura","",""],
-["Lua Crescente","f",80,35,0,"lâmina sombra","multi",""]]],
+["Lua Crescente","f",80,35,0,"lâmina sombra","multi","",
+["Espinhos de Sangue de Muzan","k",65,20,0,"sangue","drain","muzan"],
+["Corpo Mutável","d",70,15,0,"corpo","","muzan"],
+["Respiração do Sol","f",85,25,10,"fogo luz","pierce","yoriichi"],
+["Mundo Transparente","u",0,15,0,"mente","dodge","yoriichi"]]]],
 ["Boku no Hero",[
 ["Detroit Smash","f",75,20,0,"corpo vento","","deku allmight"],
 ["Delaware Smash","f",55,10,5,"vento","stun","deku"],
@@ -1420,8 +1631,8 @@ const TQ=[
 ["Muralha de Gelo","d",55,25,0,"gelo","",""],
 ["Glacier","k",70,40,0,"gelo","freeze",""],
 ["Chama Esquerda","k",65,35,0,"fogo","burn",""],
-["Howitzer Impact","k",80,45,0,"explosão fogo","",""],
-["AP Shot","k",50,15,10,"explosão","pierce",""],
+["Howitzer Impact","k",80,45,0,"explosão fogo","","bakugo"],
+["AP Shot","k",50,15,10,"explosão","pierce","bakugo"],
 ["Suor Nitroglicerina","u",25,10,0,"explosão corpo","buff",""],
 ["Endurecimento","d",65,25,0,"terra corpo","",""],
 ["Prominence Burn","k",75,45,0,"fogo","burn",""],
@@ -1430,7 +1641,7 @@ const TQ=[
 ["Descarga Indiscriminada","k",60,30,0,"raio","stun",""],
 ["Permeação","u",40,15,0,"espaço","dodge",""],
 ["Desmontar e Reconstruir","k",70,40,0,"terra","pierce",""],
-["Decadência","k",85,50,0,"vazio","pierce",""],
+["Decadência","k",85,50,0,"vazio","pierce","shigaraki"],
 ["Chamas Azuis","k",80,50,0,"fogo","burn",""],
 ["Criação","u",25,15,0,"metal","buff",""],
 ["Dark Shadow","f",60,15,0,"sombra animal","",""],
@@ -1442,7 +1653,9 @@ const TQ=[
 ["Apagar","u",0,20,0,"mente","weaken",""],
 ["Beijo Curativo","c",50,20,0,"cura","",""],
 ["Gigantificação","t",40,30,0,"corpo","",""],
-["Manipulação de Sangue","k",55,20,0,"sangue","drain",""]]],
+["Manipulação de Sangue","k",55,20,0,"sangue","drain","",
+["Roubar Quirk","u",0,40,0,"sombra","weaken","afo"],
+["Ar Canhão","k",72,25,0,"vento explosão","stun","afo"]]]],
 ["Saint Seiya",[
 ["Meteoro de Pégaso","f",60,15,5,"cosmo luz","multi","seiya"],
 ["Cometa de Pégaso","f",75,30,0,"cosmo","","seiya"],
@@ -1456,9 +1669,11 @@ const TQ=[
 ["Explosão Galáctica","k",90,60,0,"cosmo explosão","",""],
 ["Corrente de Andrômeda","d",55,25,0,"metal","",""],
 ["Agulha Escarlate","k",50,20,10,"veneno sangue","poison",""],
-["Tesouro do Céu","u",0,50,0,"mente selo","weaken",""],
+["Tesouro do Céu","u",0,50,0,"mente selo","weaken","shaka"],
 ["Rosa Piranha","k",60,25,0,"natureza veneno","poison",""],
-["Excalibur","f",80,30,0,"lâmina luz","pierce",""]]],
+["Excalibur","f",80,30,0,"lâmina luz","pierce","",
+["Rendição Demoníaca","k",78,40,5,"luz mente","stun","shaka"],
+["Seis Reinos","k",82,50,0,"espaço mente","pierce","shaka"]]]],
 ["JoJo",[
 ["Ora Ora Rush","f",75,15,0,"corpo","multi","jotaro"],
 ["Star Platinum: The World","u",0,50,0,"tempo","fast","jotaro"],
@@ -1479,7 +1694,13 @@ const TQ=[
 ["Weather Report","k",65,35,0,"clima raio","stun",""],
 ["White Album","d",60,25,0,"gelo","",""],
 ["Cream","k",80,50,-5,"vazio","pierce",""],
-["Hermit Purple","u",0,15,0,"natureza","stun",""]]],
+["Hermit Purple","u",0,15,0,"natureza","stun","",
+["Gold Experience Requiem","t",90,80,0,"tempo vida","","giorno"],
+["Muda Muda de Giorno","f",65,10,5,"corpo","multi","giorno"],
+["Made in Heaven","t",85,75,0,"tempo cosmo","","pucci"],
+["Whitesnake","u",0,30,0,"mente","weaken","pucci"],
+["Lâminas de Luz","f",70,10,5,"lâmina luz","multi","kars"],
+["Forma Suprema","t",80,60,0,"corpo luz","","kars"]]]],
 ["Fullmetal Alchemist",[
 ["Lança Transmutada","f",50,10,0,"metal terra","","edward"],
 ["Muralha de Pedra","d",50,15,0,"terra","","edward"],
@@ -1512,7 +1733,12 @@ const TQ=[
 ["Punho Fluido Rompe-Rochas","f",65,5,10,"água corpo","",""],
 ["Flash Lampejante","f",70,10,10,"lâmina velocidade","",""],
 ["Canhão Incinerador","k",75,40,0,"fogo explosão","",""],
-["Barreira Psíquica","d",60,25,0,"mente","",""]]],
+["Barreira Psíquica","d",60,25,0,"mente","","",
+["Modo Monstro Cósmico","t",90,80,0,"cosmo corpo","","garou"],
+["Punho Fluindo Rocha Quebrada","f",70,10,5,"corpo","pierce","garou"],
+["Meteoric Burst","t",70,55,0,"cosmo corpo","","boros"],
+["Canhão de Colapso Estelar","k",92,70,0,"cosmo luz","pierce","boros"],
+["Tornado do Terror","k",78,40,0,"mente vento","stun","tatsumaki"]]]],
 ["Saiki Kusuo",[
 ["Telecinese","k",60,20,5,"mente","","saiki"],
 ["Sem Limitadores","t",85,60,0,"mente cosmo","","saiki"],
@@ -1578,7 +1804,22 @@ const TQ=[
 ["Choque Psíquico","u",0,20,0,"mente","stun","silver"],
 ["Dash Teleporte","u",35,10,0,"espaço","dodge","silver"],
 ["Esmagamento de Meteoro","k",80,45,0,"mente terra","","silver"],
-["Anéis","c",35,0,0,"cura","","*"]]],
+["Anéis","c",35,0,0,"cura","","*",
+["Piko Piko Hammer","f",58,5,5,"corpo","stun","amy"],
+["Tornado de Martelo","f",55,10,0,"vento corpo","multi","amy"],
+["Pirokinese","k",62,20,5,"fogo","burn","blaze"],
+["Burning Blaze","t",72,60,0,"fogo luz","","blaze"],
+["Descarga de Surge","k",60,20,5,"raio","stun","surge"],
+["Corrente Elétrica","f",58,10,5,"raio velocidade","multi","surge"],
+["Esmeralda do Caos Mecânica","t",78,65,0,"metal cosmo","","mechasonic"],
+["Spin de Aço","f",62,10,0,"metal velocidade","multi","mechasonic metalsonic"],
+["Overdrive de Metal","t",60,50,0,"metal velocidade","","metalsonic"],
+["Laser de Metal","k",55,15,10,"luz","pierce","metalsonic mechasonic"],
+["Chute de Parafuso","f",52,5,0,"corpo vento","pierce","rouge"],
+["Joia Phantom Ruby","u",0,35,0,"mente espaço","stun","infinite"],
+["Cubos Virtuais","k",68,30,0,"espaço mente","multi","infinite"],
+["Death Egg Robot","t",50,40,0,"metal","","eggman"],
+["Egg Mobile","k",48,10,5,"metal explosão","","eggman"]]]],
 ["Gurren Lagann",[
 ["Giga Drill Break","f",90,40,0,"metal espaço","pierce","simon"],
 ["Broca Espiral","f",60,10,5,"metal","pierce","simon"],
@@ -1680,7 +1921,10 @@ const TQ=[
 ["Hellblaze","k",70,40,0,"fogo sombra","burn","meliodas"],
 ["Sunshine","t",50,0,0,"luz fogo","",""],
 ["Disaster","k",70,35,0,"natureza veneno","poison",""],
-["Snatch","u",0,20,0,"mente","weaken",""]]],
+["Snatch","u",0,20,0,"mente","weaken","",
+["Cruel Sun","k",82,40,0,"fogo luz","burn","escanor"],
+["O Único","t",85,70,0,"luz fogo","","escanor"],
+["Rhitta","f",75,15,0,"metal fogo","stun","escanor"]]]],
 ["Tensei Slime",[
 ["Predador","k",70,40,0,"vazio","drain","rimuru"],
 ["Despertar do Lorde Demônio","t",60,55,0,"vazio sombra","","rimuru"],
@@ -1853,7 +2097,19 @@ const TQ=[
 ["Giga Bowser","t",70,60,0,"fogo corpo","","bowser"],
 ["Golpe de Sombrinha","f",42,0,5,"corpo","","peach"],
 ["Coração de Peach","c",55,20,0,"luz cura","","peach"],
-["Flutuar","u",30,5,0,"vento","dodge","peach"]]],
+["Flutuar","u",30,5,0,"vento","dodge","peach",
+["Peido do Wario","k",70,35,0,"veneno vento","stun","wario"],
+["Moto do Wario","f",55,10,0,"metal velocidade","","wario"],
+["Raquete da Daisy","f",45,0,5,"corpo","stun","daisy"],
+["Megavitamina","k",50,15,10,"cura","weaken","drmario"],
+["Lençol Mágico","d",55,5,0,"corpo","","drmario"],
+["Lingua do Yoshi","u",0,10,10,"animal","stun","yoshi"],
+["Ovo Arremessado","k",45,5,10,"corpo","stun","yoshi"],
+["Palhaço Copter","k",52,15,0,"metal explosão","","bowserjr"],
+["Luma","k",52,10,5,"cosmo luz","multi","rosalina"],
+["Puxada Gravitacional","u",0,20,0,"espaço","stun","rosalina"],
+["Galáxia de Estrelas","k",75,40,0,"cosmo","multi","rosalina"],
+["Bafo Venenoso","k",48,10,0,"veneno natureza","poison","piranha"]]]],
 ["Kirby",[
 ["Inalar","u",0,10,10,"vazio","weaken","kirby dedede"],
 ["Cópia","u",45,15,0,"mente","buff","kirby"],
@@ -1898,6 +2154,286 @@ const TQ=[
 ["Super Pateta","t",45,35,0,"corpo vento","","pateta"],
 ["Hóquei do Pateta","f",45,0,0,"corpo","stun","pateta"],
 ["Escorregar Sem Querer","d",45,0,0,"corpo","dodge","pateta donald"]]],
+["Donkey Kong",[
+["Soco Gigante","f",72,15,0,"corpo","stun","dk krool"],
+["Giro do Kong","f",55,8,0,"corpo","multi","dk diddy"],
+["Pancada no Chão","k",58,15,0,"terra","stun","dk"],
+["Amendoim Explosivo","k",45,8,10,"explosão","burn","diddy"],
+["Jetpack de Barril","u",35,8,0,"velocidade","dodge","diddy"],
+["Canhão de Balas","k",60,20,0,"explosão metal","stun","krool"],
+["Coroa Bumerangue","f",50,5,10,"metal","sure","krool"],
+["Barriga Blindada","d",65,8,0,"corpo metal","","krool"]]],
+["Zelda",[
+["Espada Mestra","f",65,8,5,"lâmina luz","pierce","link younglink toonlink"],
+["Giro da Espada","f",58,10,0,"lâmina vento","multi","link younglink toonlink"],
+["Flecha de Luz","k",70,25,10,"luz","pierce","link zelda"],
+["Escudo Hylian","d",65,5,0,"metal","","link younglink toonlink"],
+["Bomba Remota","k",48,10,0,"explosão","stun","link"],
+["Bênção da Triforce","t",55,50,0,"luz cosmo","","link"],
+["Amor de Nayru","d",62,15,0,"luz","","zelda"],
+["Fogo de Din","k",62,20,5,"fogo","burn","zelda"],
+["Phantom Slash","k",60,20,0,"luz metal","","zelda"],
+["Agulhas Sheikah","k",45,5,10,"lâmina","multi","sheik"],
+["Desaparecer Sheikah","u",40,5,0,"sombra velocidade","dodge","sheik"],
+["Punho do Warlock","f",80,20,0,"sombra corpo","stun","ganondorf"],
+["Ganon, Fera das Trevas","t",75,65,0,"sombra animal","","ganondorf"],
+["Esfera das Trevas","k",70,30,0,"sombra","drain","ganondorf"]]],
+["Metroid",[
+["Raio de Carga","k",65,20,5,"explosão luz","","samus darksamus"],
+["Míssil Super","k",58,15,10,"explosão","stun","samus"],
+["Morph Ball","u",35,5,0,"metal","dodge","samus"],
+["Traje de Phazon","t",60,50,0,"cosmo metal","","samus"],
+["Corrupção de Phazon","k",70,30,0,"cosmo veneno","poison","darksamus"],
+["Chicote de Plasma","f",52,5,10,"raio","stun","zss"],
+["Botas Foguete","f",50,5,0,"corpo velocidade","fast","zss"],
+["Mergulho de Ridley","f",65,10,0,"corpo","pierce","ridley"],
+["Plasma de Ridley","k",62,20,0,"fogo","burn","ridley"],
+["Meta Ridley","t",55,45,0,"metal fogo","","ridley"]]],
+["Star Fox",[
+["Blaster","k",45,5,10,"luz","fast","fox falco wolf"],
+["Reflector","d",55,5,0,"luz","","fox falco wolf"],
+["Fogo da Raposa","f",58,10,0,"fogo velocidade","","fox falco"],
+["Ataque da Arwing","k",72,35,0,"explosão metal","multi","fox falco"],
+["Garras de Wolf","f",58,5,0,"animal lâmina","pierce","wolf"]]],
+["Pokémon",[
+["Choque do Trovão","k",55,15,5,"raio","stun","pikachu pichu"],
+["Investida Trovão","f",75,25,0,"raio corpo","","pikachu"],
+["Cauda de Ferro","f",55,8,0,"metal","stun","pikachu"],
+["Canção de Ninar","u",0,15,5,"som","stun","jigglypuff"],
+["Rolagem","f",50,5,0,"corpo","stun","jigglypuff"],
+["Bola Sombria","k",72,25,5,"sombra mente","weaken","mewtwo"],
+["Confusão","u",0,20,5,"mente","stun","mewtwo"],
+["Mega Mewtwo Y","t",70,60,0,"mente cosmo","","mewtwo"],
+["Lança-Chamas do Charizard","k",65,25,0,"fogo","burn","treinador"],
+["Hidrocanhão do Squirtle","k",58,20,0,"água","stun","treinador"],
+["Folha Navalha do Ivysaur","k",52,15,5,"natureza lâmina","multi","treinador"],
+["Esfera de Aura","k",65,25,5,"luz mente","sure","lucario"],
+["Mega Lucario","t",60,50,0,"luz corpo","","lucario"],
+["Shuriken d'Água","k",55,12,10,"água lâmina","multi","greninja"],
+["Ash-Greninja","t",65,55,0,"água","","greninja"],
+["Laço Darkest","f",70,15,0,"fogo corpo","stun","incineroar"],
+["Vingança","f",60,10,0,"corpo","buff","incineroar"]]],
+["EarthBound",[
+["PK Fire","k",55,15,5,"fogo","burn","ness lucas"],
+["PK Thunder","k",55,20,5,"raio","stun","ness lucas"],
+["PK Starstorm","k",85,60,0,"cosmo","multi","ness lucas"],
+["PSI Magnet","c",40,10,0,"mente cura","","ness lucas"],
+["Taco de Beisebol","f",50,0,5,"corpo","stun","ness"],
+["PK Love","k",78,45,0,"mente luz","pierce","lucas"]]],
+["F-Zero",[
+["Falcon Punch","f",90,30,-10,"fogo corpo","stun","falcon"],
+["Falcon Kick","f",60,10,0,"fogo corpo","","falcon"],
+["Blue Falcon","f",80,40,0,"velocidade metal","pierce","falcon"]]],
+["Nintendo",[
+["Blizzard","k",45,10,5,"gelo","freeze","iceclimbers"],
+["Marreta Dupla","f",52,5,0,"corpo","multi","iceclimbers"],
+["Juiz","f",50,10,0,"corpo","stun","gamewatch"],
+["Balde de Óleo","d",55,10,0,"corpo","","gamewatch"],
+["Raio Robótico","k",50,10,10,"luz","pierce","rob"],
+["Giroscópio","k",45,5,0,"metal","stun","rob"],
+["Bando de Patos","k",45,10,5,"animal","multi","duckhunt"],
+["Lata de Truque","k",42,5,0,"explosão","stun","duckhunt"],
+["Saudação ao Sol","c",50,15,0,"cura luz","","wiifit"],
+["Bola de Futebol","k",40,5,5,"corpo","stun","wiifit"],
+["KO Uppercut","f",85,30,0,"corpo","stun","littlemac"],
+["Jolt Haymaker","f",60,10,0,"corpo","fast","littlemac"],
+["Pikmin Arremessados","k",45,5,5,"natureza animal","multi","olimar"],
+["Pegar no Bolso","u",0,10,0,"mente","weaken","aldeao isabelle"],
+["Árvore Plantada","k",58,15,0,"natureza","stun","aldeao"],
+["Foguete Lloid","k",52,15,5,"explosão","stun","aldeao isabelle"],
+["Vara de Pescar","u",0,5,10,"água","stun","isabelle"],
+["Tinta Splattershot","k",45,5,10,"água","weaken","inkling"],
+["Rolo de Tinta","f",55,10,0,"água","stun","inkling"],
+["Braço Mola","f",55,5,5,"corpo metal","stun","minmin"],
+["Dragão Laser","k",62,20,0,"luz","pierce","minmin"]]],
+["Fire Emblem",[
+["Falchion","f",60,5,5,"lâmina","pierce","marth lucina chrom"],
+["Quebra-Escudo","f",58,10,0,"lâmina","pierce","marth lucina"],
+["Contra-ataque","d",60,8,0,"lâmina","dodge","marth lucina roy chrom ike corrin"],
+["Golpe Crítico","f",80,25,-10,"lâmina","stun","marth lucina roy chrom"],
+["Lâmina Flamejante","f",65,15,0,"fogo lâmina","burn","roy"],
+["Aether","f",78,25,0,"lâmina fogo luz","multi","ike chrom"],
+["Ragnell","f",68,10,0,"lâmina","stun","ike"],
+["Arcthunder","k",60,20,5,"raio","stun","robin"],
+["Thoron","k",70,30,5,"raio","pierce","robin"],
+["Nosferatu","k",50,15,5,"sombra","drain","robin"],
+["Forma de Dragão","t",55,45,0,"animal água","","corrin"],
+["Presas de Dragão","f",60,10,0,"animal","drain","corrin"],
+["Espada do Criador","f",65,10,5,"lâmina luz","multi","byleth"],
+["Pulso Divino","u",0,40,0,"tempo","fast","byleth"]]],
+["Kid Icarus",[
+["Arco de Palutena","k",50,8,10,"luz","sure","pit darkpit"],
+["Asas de Ícaro","u",35,5,0,"vento","dodge","pit darkpit"],
+["Escudo Guardião Orbital","d",55,10,0,"luz","","pit darkpit"],
+["Arco Silvestre","k",58,10,5,"sombra","pierce","darkpit"],
+["Explosão Divina","k",75,35,0,"luz","pierce","palutena"],
+["Teleporte Divino","u",40,10,0,"espaço","dodge","palutena"],
+["Milagre de Palutena","c",60,30,0,"luz cura","","palutena"]]],
+["Metal Gear",[
+["Granada","k",52,10,0,"explosão","stun","snake"],
+["Míssil Nikita","k",58,15,10,"explosão","pierce","snake"],
+["Caixa de Papelão","u",40,0,0,"mente","dodge","snake"]]],
+["Mega Man",[
+["Mega Buster","k",50,5,10,"luz","fast","megaman"],
+["Lâmina de Metal","k",52,10,5,"metal lâmina","multi","megaman"],
+["Mega Man X","t",50,40,0,"metal luz","","megaman"]]],
+["Pac-Man",[
+["Wakka Wakka","f",48,0,5,"corpo","multi","pacman"],
+["Super Pac-Man","t",55,40,0,"corpo luz","","pacman"],
+["Bônus de Frutas","k",45,8,5,"natureza","stun","pacman"],
+["Comer Fantasma","k",62,20,0,"sombra","drain","pacman"]]],
+["Xenoblade",[
+["Monado: Visão","u",0,30,0,"mente tempo","dodge","shulk"],
+["Monado: Fenda","f",70,15,0,"lâmina luz","pierce","shulk"],
+["Monado: Purificação","k",72,30,0,"luz","stun","shulk"],
+["Monado Rei","t",65,60,0,"luz cosmo","","shulk"],
+["Espada Flamejante","f",68,15,0,"fogo lâmina","burn","pyra"],
+["Lâmina Fotônica","f",65,15,10,"luz lâmina","fast","pyra"],
+["Sacred Arrow","k",90,60,0,"luz cosmo","pierce","pyra"]]],
+["Final Fantasy",[
+["Cross Slash","f",72,20,0,"lâmina","stun","cloud"],
+["Omnislash","f",90,50,0,"lâmina","multi","cloud"],
+["Climhazzard","f",62,12,0,"lâmina","pierce","cloud"],
+["Masamune","f",70,10,10,"lâmina","pierce","sephiroth"],
+["Octaslash","f",75,25,0,"lâmina","multi","sephiroth"],
+["Supernova","k",95,80,0,"cosmo fogo","burn","sephiroth"],
+["Asa Única","t",70,60,0,"sombra cosmo","","sephiroth"]]],
+["Bayonetta",[
+["Tempo de Bruxa","u",0,30,0,"tempo","fast","bayonetta"],
+["Pistolas Love Is Blue","k",50,5,10,"metal","multi","bayonetta"],
+["Wicked Weave","f",72,20,0,"sombra corpo","stun","bayonetta"],
+["Queen Sheba","k",92,65,0,"sombra cosmo","stun","bayonetta"]]],
+["Castlevania",[
+["Vampire Killer","f",58,5,10,"metal luz","pierce","simonb richter"],
+["Água Benta","k",50,10,0,"água luz","burn","simonb richter"],
+["Machado Arremessado","k",52,8,5,"metal","stun","simonb richter"],
+["Cruz Sagrada","k",62,20,0,"luz","multi","simonb richter"]]],
+["Persona",[
+["Arsène","k",60,20,0,"sombra","weaken","joker"],
+["Eiha","k",52,10,5,"sombra","drain","joker"],
+["All-Out Attack","f",80,40,0,"corpo sombra","multi","joker"],
+["Satanael","t",60,55,0,"sombra cosmo","","joker"]]],
+["Dragon Quest",[
+["Zap","k",55,15,5,"raio","stun","heroi"],
+["Kazap","k",80,45,0,"raio luz","pierce","heroi"],
+["Kafrizz","k",68,30,0,"fogo","burn","heroi"],
+["Super Cura","c",55,25,0,"cura luz","","heroi"]]],
+["Banjo-Kazooie",[
+["Ataque Bico","f",52,5,5,"corpo animal","multi","banjo"],
+["Ovo Granada","k",48,10,0,"explosão","stun","banjo"],
+["Asas Douradas","d",55,10,0,"animal","","banjo"]]],
+["Fatal Fury",[
+["Power Wave","k",55,10,5,"terra","stun","terry"],
+["Buster Wolf","f",80,30,0,"corpo explosão","stun","terry"],
+["Burn Knuckle","f",60,8,0,"fogo corpo","","terry"]]],
+["Minecraft",[
+["Espada de Diamante","f",58,5,5,"lâmina","pierce","steve"],
+["Bloco Colocado","d",55,0,0,"terra","","steve"],
+["TNT","k",62,15,0,"explosão","stun","steve"],
+["Crafting","u",35,5,0,"mente metal","buff","steve"]]],
+["Kingdom Hearts",[
+["Keyblade","f",60,5,5,"lâmina luz","multi","sora"],
+["Ragnarok","k",72,30,5,"luz","multi","sora"],
+["Cura da Keyblade","c",50,20,0,"cura luz","","sora"],
+["Forma Final de Sora","t",70,60,0,"luz cosmo","","sora"]]],
+["Tekken",[
+["Electric Wind God Fist","f",72,15,10,"raio corpo","stun","kazuya jin heihachi"],
+["Gene Demoníaco","t",60,50,0,"sombra corpo","","kazuya jin"],
+["Laser Demoníaco","k",68,25,5,"sombra luz","pierce","kazuya jin"],
+["Combo Kazama","f",60,10,5,"corpo","multi","jin"],
+["Raijin Heihachi","t",50,45,0,"raio corpo","","heihachi"],
+["Giant Swing","f",62,10,0,"corpo animal","stun","kingtk"],
+["Burning Fist","f",75,20,0,"corpo","stun","paul"]]],
+["Street Fighter",[
+["Hadouken","k",58,15,5,"ki","sure","ryu ken akuma"],
+["Shoryuken","f",72,15,0,"corpo fogo","stun","ryu ken akuma"],
+["Tatsumaki Senpukyaku","f",55,10,0,"corpo vento","multi","ryu ken akuma"],
+["Shinku Hadouken","k",80,45,0,"ki luz","pierce","ryu"],
+["Shinryuken","f",78,35,0,"fogo corpo","multi","ken"],
+["Spinning Bird Kick","f",55,10,0,"corpo velocidade","multi","chunli"],
+["Hyakuretsukyaku","f",58,10,5,"corpo","multi","chunli"],
+["Kikoken","k",50,10,10,"ki","stun","chunli"],
+["Raging Demon","f",95,70,0,"sombra corpo","stun","akuma"],
+["Satsui no Hado","t",65,50,0,"sombra ki","","akuma ryu"],
+["Psycho Crusher","f",72,25,0,"mente fogo","stun","bison"],
+["Psycho Power","t",60,50,0,"mente sombra","","bison"],
+["Sonic Boom","k",52,8,10,"vento","fast","guile"],
+["Flash Kick","f",65,12,0,"corpo vento","stun","guile"]]],
+["Sword Art Online",[
+["Star Burst Stream","f",78,30,5,"lâmina luz","multi","kirito"],
+["Dual Blades","f",60,8,5,"lâmina","multi","kirito"],
+["Vorpal Strike","f",62,10,5,"lâmina","pierce","kirito"],
+["Linear","f",58,5,10,"lâmina velocidade","fast","asuna"],
+["Mother's Rosario","f",78,35,5,"lâmina","multi","asuna"],
+["Hecate II","k",70,20,15,"metal explosão","pierce","sinon"],
+["Blue Rose Sword","f",62,15,5,"gelo lâmina","freeze","eugeo"],
+["Release Recollection","k",72,40,0,"gelo natureza","freeze","eugeo"]]],
+["Sailor Moon",[
+["Moon Tiara Action","k",52,10,10,"luz","sure","sailormoon"],
+["Moon Healing Escalation","c",65,30,0,"luz cura","","sailormoon"],
+["Silver Crystal Power","k",85,50,0,"luz cosmo","pierce","sailormoon"],
+["Sailor Cosmos","t",95,90,0,"luz cosmo","","sailormoon"],
+["Fire Soul","k",58,15,5,"fogo","burn","sailormars"],
+["Mars Flame Sniper","k",70,30,10,"fogo","pierce","sailormars"],
+["Shine Aqua Illusion","k",55,15,5,"água gelo","freeze","sailormercury"],
+["Computador de Mercury","u",0,10,0,"mente","weaken","sailormercury"],
+["Supreme Thunder","k",65,25,5,"raio","stun","sailorjupiter"],
+["Oak Evolution","k",58,15,5,"natureza","multi","sailorjupiter"],
+["Silence Glaive Surprise","k",92,70,0,"vazio cosmo","pierce","sailorsaturn"],
+["Silence Wall","d",75,25,0,"vazio","","sailorsaturn"],
+["Transformação Sailor","t",45,35,0,"luz","","sailormars sailormercury sailorjupiter sailorsaturn"]]],
+["Stranger Things",[
+["Telecinese de Eleven","k",65,25,5,"mente","stun","eleven"],
+["Abrir o Portal","u",0,50,0,"espaço vazio","weaken","eleven"],
+["Bote do Demogorgon","f",60,5,0,"animal lâmina","pierce","demogorgon"],
+["Rastejar no Mundo Invertido","u",40,5,0,"sombra espaço","dodge","demogorgon"],
+["Maldição de Vecna","k",75,35,5,"mente maldição","drain","vecna"],
+["Mente Colmeia","u",0,30,0,"mente","stun","mindflayer vecna"],
+["Tempestade do Mundo Invertido","k",72,40,0,"sombra clima","multi","mindflayer"]]],
+["Resident Evil",[
+["Pistola Silver Ghost","k",45,0,10,"metal","fast","leon jill"],
+["Chute Giratório de Leon","f",55,5,5,"corpo","stun","leon"],
+["Soco na Rocha","f",70,15,0,"corpo terra","stun","chris"],
+["Lança-Granadas","k",60,15,0,"explosão fogo","burn","jill chris"],
+["Velocidade do Uroboros","u",40,10,0,"velocidade","dodge","wesker"],
+["Mão Atravessadora","f",70,10,5,"corpo velocidade","pierce","wesker"],
+["Lança-Foguetes do Nemesis","k",70,20,0,"explosão","burn","nemesis"],
+["Tentáculos","f",58,8,0,"corpo","drain","nemesis"],
+["Soco do Tyrant","f",65,8,0,"corpo","stun","mrx"],
+["Super Tyrant","t",50,40,0,"corpo","","mrx nemesis"]]],
+["Undertale",[
+["Gaster Blaster","k",72,25,10,"luz","pierce","sans"],
+["Ossos Azuis","k",55,10,10,"vazio","sure","sans"],
+["Ataque Gravitacional","u",0,20,0,"espaço","stun","sans"],
+["Esquiva Perfeita","d",70,10,0,"espaço","dodge","sans"],
+["Faca Real","f",70,0,5,"lâmina","pierce","chara"],
+["Determinação","c",60,20,0,"mente cura","","chara"]]],
+["Solo Leveling",[
+["Exército das Sombras","k",72,35,0,"sombra","multi","jinwoo"],
+["Arise","u",0,30,0,"sombra","buff","jinwoo"],
+["Adaga de Kamish","f",68,8,5,"lâmina sombra","pierce","jinwoo"],
+["Monarca das Sombras","t",80,70,0,"sombra cosmo","","jinwoo"]]],
+["Ben 10",[
+["Omnitrix","u",30,10,0,"cosmo","buff","ben"],
+["Quatro Braços","f",65,10,0,"corpo","stun","ben"],
+["Chama","k",58,15,5,"fogo","burn","ben"],
+["Alien X","t",99,95,0,"cosmo espaço tempo","","ben"]]],
+["Doom",[
+["Super Shotgun","k",68,10,5,"metal explosão","stun","doomslayer"],
+["BFG 9000","k",90,50,0,"luz explosão","multi","doomslayer"],
+["Glory Kill","f",75,10,0,"corpo","drain","doomslayer"],
+["Crucible","f",80,25,5,"lâmina fogo","pierce","doomslayer"],
+["Fúria Berserk","t",60,45,0,"corpo sangue","","doomslayer"]]],
+["Maou Gakuin",[
+["Jio Graze","k",80,35,5,"fogo sombra","burn","anos"],
+["Venuzdonoa","f",95,70,0,"sombra vazio","pierce","anos"],
+["Olhos da Destruição","u",0,30,0,"vazio","weaken","anos"],
+["Lei Revivente","c",70,30,0,"cura sombra","","anos"]]],
+["Rick and Morty",[
+["Arma de Portal","u",40,10,0,"espaço","dodge","rick"],
+["Rick Picles","t",45,40,0,"corpo animal","","rick"],
+["Bomba de Antimatéria","k",85,45,0,"explosão cosmo","pierce","rick"],
+["Raio Encolhedor","u",0,20,5,"espaço","weaken","rick"]]],
 ["Genérico",[
 ["Golpe Rápido","f",40,0,5,"corpo","",""],
 ["Investida","f",55,5,0,"corpo velocidade","stun",""],
@@ -2037,7 +2573,8 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-tag]");if
 /* ===== tiers por Hexis ===== */
 const TIERS=[["SS",88,"#ff7ac8"],["S",85,"#c58bff"],["A",81,"#6c8cff"],["B",77,"#7ff3ff"],["C",73,"#7fe0a8"],["D",66,"#f2cf3a"],["E",56,"#ff9f5a"],["F",-1,"#ff4757"]];
 const tierOf=c=>TIERS.find(t=>sPot(c)>=t[1]);
-const tierB=c=>{const t=tierOf(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier ${t[0]} · Hexis ${fmt(sPot(c))}">${t[0]}</span>`};
+const alphaB=c=>c&&c.alpha?`<span class="alphab" title="Ficha criada por IA a partir de uma sugestão. Fica como alpha até ser aprovada e reavaliada.">alpha</span>`:"";
+const tierB=c=>{const t=tierOf(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier ${t[0]} · Hexis ${fmt(sPot(c))}">${t[0]}</span>`+alphaB(c)};
 const tierRange=T=>{const i=TIERS.indexOf(T);return i===0?`${T[1]} ou mais`:T[1]<0?`abaixo de ${TIERS[i-1][1]}`:`${T[1]} a ${TIERS[i-1][1]}`};
 const tierHead=(T,n)=>`<h2 class="tierh" style="--tc:${T[2]}"><span class="tierb">${T[0]}</span>Tier ${T[0]}<small class="cap">${tierRange(T)} de Hexis · ${n} lutador${n>1?"es":""}</small></h2>`;
 
@@ -2095,13 +2632,13 @@ const CPURE={};
 const cPure=c=>CPURE[c.id]&&CPURE[c.id].src===c?CPURE[c.id]:(CPURE[c.id]={...c,l:[],x:"",k:kitOf(c,c.id).filter(x=>x.k!=="t").map(x=>x.n),pure:1,src:c});
 const cmpC=k=>{const c=P[k];return st.pure?cPure(c):c};
 const worlds=[...new Set(ROSTER.map(r=>r[2]))];
-const opts=k=>(COMM.length?`<optgroup label="Comunidade">${COMM.map(c=>`<option value="${c.id}"${c.id===k?" selected":""}>${esc(c.n)}</option>`).join("")}</optgroup>`:"")+(CUSTOM.length?`<optgroup label="Criados por você">${CUSTOM.map(c=>`<option value="${c.id}"${c.id===k?" selected":""}>${esc(c.n)}</option>`).join("")}</optgroup>`:"")+worlds.map(w=>`<optgroup label="${esc(w)}">${ROSTER.filter(r=>r[2]===w).map(r=>`<option value="${r[0]}"${r[0]===k?" selected":""}>${esc(r[1])}</option>`).join("")}</optgroup>`).join("");
+const opts=k=>(COMM.length?`<optgroup label="Comunidade">${COMM.map(c=>`<option value="${c.id}"${c.id===k?" selected":""}>${esc(c.n)}${c.alpha?" (alpha)":""}</option>`).join("")}</optgroup>`:"")+(CUSTOM.length?`<optgroup label="Criados por você">${CUSTOM.map(c=>`<option value="${c.id}"${c.id===k?" selected":""}>${esc(c.n)}</option>`).join("")}</optgroup>`:"")+worlds.map(w=>`<optgroup label="${esc(w)}">${ROSTER.filter(r=>r[2]===w).map(r=>`<option value="${r[0]}"${r[0]===k?" selected":""}>${esc(r[1])}</option>`).join("")}</optgroup>`).join("");
 
 function fighter(id,side,k){
  const c=cmpC(k),el=document.getElementById(id);
  el.style.setProperty("--fc",c.c);
  el.innerHTML=`<div class="av"><span>${esc(c.n[0])}</span><i>${side}</i></div>
- <div><div class="cap">Lado ${side} · ${esc(c.w)}</div><select aria-label="Lutador ${side}">${opts(k)}</select>
+ <div><div class="cap">Lado ${side} · ${esc(c.w)}${c.alpha?" · alpha":""}</div><select aria-label="Lutador ${side}">${opts(k)}</select>
  <div class="pills"><span class="pill" data-info="Hyper" tabindex="0"><svg><use href="#iHy"/></svg>${c.h}</span><span class="pill" data-info="Hypo" tabindex="0"><svg><use href="#iHo"/></svg>${fmt(r1(hypo(c)))}</span><span class="pill" data-info="Refino" tabindex="0"><svg><use href="#iR"/></svg>${fmt(c.r)}×</span>${tagPills(c)}</div></div>`;
  el.querySelector("select").addEventListener("change",e=>{st.sel[side==="A"?0:1]=e.target.value;render()});
 }
@@ -2311,7 +2848,7 @@ const go=p=>{if(location.hash==="#"+p)route();else location.hash=p};
 
 /* confrontos */
 /* confrontos: clássicos escolhidos + sorteados entre lutadores de nível parecido, tudo misturado */
-const MU0=[["kratos","thor"],["superman","omniman"],["madoka","verdade"],["kirby","goku"],["bobesponja","saitama"],["tom","jerry"],["batman","homemdeferro"],["mario","sonic"],["darkseid","thanos"],["mickey","po"],["goku","luffy"],["naruto","ichigo"],["saitama","saiki"],["gojo","sukuna"],["tanjiro","deku"],["jotaro","kenshiro"],["vegeta","sasuke"],["freeza","aizen"],["sonic","killua"],["shadow","vegeta"],["simon","natsu"],["kamina","asta"],["denji","yuji"],["makima","aizen"],["mob","saiki"],["rimuru","goku"],["meliodas","ichigo"],["levi","zoro"],["eren","gon"],["inuyasha","tanjiro"],["sesshomaru","sukuna"],["shinra","rengoku"],["benimaru","natsu"],["maka","kurapika"],["kid","yusuke"],["power","sanji"],["dio","sesshomaru"],["edward","maka"],["allmight","kenshiro"],["seiya","knuckles"]];
+const MU0=[["ryu","kazuya"],["cloud","sephiroth"],["link","ganondorf"],["sailormoon","madoka"],["eleven","vecna"],["leon","nemesis"],["kirito","asuna"],["surge","blaze"],["garou","saitama"],["anos","zeno"],["kratos","thor"],["superman","omniman"],["madoka","verdade"],["kirby","goku"],["bobesponja","saitama"],["tom","jerry"],["batman","homemdeferro"],["mario","sonic"],["darkseid","thanos"],["mickey","po"],["goku","luffy"],["naruto","ichigo"],["saitama","saiki"],["gojo","sukuna"],["tanjiro","deku"],["jotaro","kenshiro"],["vegeta","sasuke"],["freeza","aizen"],["sonic","killua"],["shadow","vegeta"],["simon","natsu"],["kamina","asta"],["denji","yuji"],["makima","aizen"],["mob","saiki"],["rimuru","goku"],["meliodas","ichigo"],["levi","zoro"],["eren","gon"],["inuyasha","tanjiro"],["sesshomaru","sukuna"],["shinra","rengoku"],["benimaru","natsu"],["maka","kurapika"],["kid","yusuke"],["power","sanji"],["dio","sesshomaru"],["edward","maka"],["allmight","kenshiro"],["seiya","knuckles"]];
 const muList=()=>{const ids=ROSTER.map(x=>x[0]).filter(id=>P[id]),key=(a,b)=>[a,b].sort().join("|"),seen=new Set(),out=[];
  MU0.forEach(([a,b])=>{if(P[a]&&P[b]&&!seen.has(key(a,b))){seen.add(key(a,b));out.push([a,b])}});
  let g=0;const pk=()=>ids[Math.floor(Math.random()*ids.length)];while(out.length<50&&g++<4000){const a=pk(),b=pk();if(a===b||P[a].w===P[b].w&&Math.random()<.7||Math.abs(sPot(P[a])-sPot(P[b]))>4||seen.has(key(a,b)))continue;seen.add(key(a,b));out.push([a,b])}
@@ -2340,7 +2877,7 @@ function listRoster(){const ok=rosterMatch(rq.value);
  const ids=[...new Set([...CUSTOM.map(c=>c.id),...COMM.map(c=>c.id),...ROSTER.map(r=>r[0])])].filter(id=>P[id]&&ok(P[id]));
  const pure=rPure,hv=c=>pure?sBase(c):sPot(c),tf=c=>pure?tierPure(c):tierOf(c),sk=ssort==="hexis"?hv:SKEY[ssort];
  const groups=ssort==="tier"?TIERS.map(T=>[T,ids.filter(id=>tf(P[id])===T).sort((x,y)=>hv(P[y])-hv(P[x]))]):[[null,ids.slice().sort(ssort==="nome"?(x,y)=>P[x].n.localeCompare(P[y].n,"pt"):(x,y)=>sk(P[y])-sk(P[x]))]];
- const tb=c=>{if(!pure)return tierB(c);const t=tierPure(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier puro ${t[0]} · só Tellus e Aether, sem formas nem Condições">${t[0]}</span>`};
+ const tb=c=>{if(!pure)return tierB(c);const t=tierPure(c);return `<span class="tierb" style="--tc:${t[2]}" title="Tier puro ${t[0]} · só Tellus e Aether, sem formas nem Condições">${t[0]}</span>`+alphaB(c)};
  const sv=c=>pure?"":ssort==="hyper"?`<span class="sortv">Hyper ${c.h}</span>`:ssort==="hypo"?`<span class="sortv">Hypo ${fmt(r1(hypo(c)))}</span>`:"";
  grid.innerHTML=ids.length?(ssort!=="tier"?`<p class="cap gcount">${ids.length} personage${ids.length>1?"ns":"m"}</p>`:"")+groups.map(([T,g])=>{return g.length?(T?(pure?tierHead(T,g.length).replace(tierRange(T)+" de Hexis",tierRangeP(T)+" de Hexis puro"):tierHead(T,g.length)):"")+g.map(id=>{const c=P[id],p=hv(c);return `<article class="card pc" style="--fc:${c.c}"><div class="hd2"><div class="av"><span>${esc(c.n[0])}</span></div><div><h3>${esc(c.n)}${tb(c)}</h3><div class="cap">${c.mine?`<span class="rarb r${c.rar}">${c.rar}</span> ${esc(c.race)} · `:""}${esc(c.w)}</div></div>${sv(c)}</div>
  <div class="nums"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>${pure?"Hexis puro":"Hexis"}<b class="pg">${fmt(p)}</b></span></div>
@@ -2556,7 +3093,7 @@ function mkF(c,side){const [dur,fr,vel,ins,fol,cap]=c.t,[aura,imp,ime,res,flu,do
   tm:1,tp:0,tn:"",tdr:0,will:0,fr2:false,guard:0,evade:0,stun:0,weak:0,extra:0,buff:0,dot:[],hits:0,miss:0,crit:0,dmg:0,tech:0,used:{}}}
 const HXK=window.HXK_T||28;
 /* calibragem do simulador: corrige vícios de arsenal para a luta seguir o Hexis (pontos de Hexis, gerado por round-robin) */
-const BAL={"goku":-2.1,"gohan":1.5,"freeza":3.8,"zoro":1.5,"sanji":-0.5,"naruto":0.5,"sasuke":1.4,"kakashi":3.9,"ichigo":0.4,"aizen":0.7,"gon":6.3,"killua":-0.6,"kurapika":5.1,"yuji":1.5,"sukuna":-0.9,"tanjiro":1.8,"rengoku":0.4,"deku":3.4,"allmight":-1.8,"seiya":2.6,"jotaro":1.1,"dio":-3.8,"edward":2.4,"yusuke":0.6,"kenshiro":0.9,"saitama":-6.1,"saiki":-2.9,"sonic":-1.3,"shadow":-2,"knuckles":2.1,"tails":4.6,"silver":4.6,"simon":-2.7,"kamina":0.3,"shinra":0.5,"benimaru":0.7,"maka":0.5,"kid":1,"denji":-5.2,"makima":-0.6,"power":0.3,"mob":-0.8,"asta":-3.6,"yuno":0.6,"inuyasha":0.4,"sesshomaru":-6.7,"natsu":-3.9,"rimuru":-6.2,"eren":-4.3,"kratos":-1.4,"atreus":4.7,"baldur":0,"thorgow":0.6,"zeus":0.2,"superman":-3,"batman":6.2,"mulhermaravilha":-0.8,"flash":-0.2,"lanterna":-1,"coringa":8.3,"darkseid":0.5,"aquaman":0.3,"homemaranha":1,"homemdeferro":-0.2,"capitao":-1.7,"hulk":-9.5,"thor":-1.9,"estranho":0.3,"feiticeira":0.1,"wolverine":-6.8,"thanos":1.6,"verdade":-0.6,"pai":1.9,"madoka":-3.2,"homura":-0.8,"sayaka":-5.4,"mami":0.1,"kyoko":-0.9,"invencivel":-4.2,"omniman":-3.2,"atomeve":-0.7,"conquest":-2.1,"mario":-0.4,"luigi":2.6,"bowser":2.2,"peach":5.3,"kirby":-3.9,"metaknight":-1.7,"dedede":6.8,"bobesponja":-1.3,"patrick":4.7,"sandy":3.2,"plankton":10.4,"tom":2.6,"jerry":0.5,"mickey":3,"donald":2.5,"pateta":7.5};
+const BAL={"goku":-2.1,"gohan":1.5,"freeza":3.8,"zoro":1.5,"sanji":-0.5,"naruto":0.5,"sasuke":1.4,"kakashi":3.9,"ichigo":0.4,"aizen":0.7,"gon":6.3,"killua":-0.6,"kurapika":5.1,"yuji":1.5,"sukuna":-0.9,"tanjiro":1.8,"rengoku":0.4,"deku":3.4,"allmight":-1.8,"seiya":2.6,"jotaro":1.1,"dio":-3.8,"edward":2.4,"yusuke":0.6,"kenshiro":0.9,"saitama":-6.1,"saiki":-2.9,"sonic":-1.3,"shadow":-2,"knuckles":2.1,"tails":4.6,"silver":4.6,"simon":-2.7,"kamina":0.3,"shinra":0.5,"benimaru":0.7,"maka":0.5,"kid":1,"denji":-5.2,"makima":-0.6,"power":0.3,"mob":-0.8,"asta":-3.6,"yuno":0.6,"inuyasha":0.4,"sesshomaru":-6.7,"natsu":-3.9,"rimuru":-6.2,"eren":-4.3,"kratos":-1.4,"atreus":4.7,"baldur":0,"thorgow":0.6,"zeus":0.2,"superman":-3,"batman":6.2,"mulhermaravilha":-0.8,"flash":-0.2,"lanterna":-1,"coringa":8.3,"darkseid":0.5,"aquaman":0.3,"homemaranha":1,"homemdeferro":-0.2,"capitao":-1.7,"hulk":-9.5,"thor":-1.9,"estranho":0.3,"feiticeira":0.1,"wolverine":-6.8,"thanos":1.6,"verdade":-0.6,"pai":1.9,"madoka":-3.2,"homura":-0.8,"sayaka":-5.4,"mami":0.1,"kyoko":-0.9,"invencivel":-4.2,"omniman":-3.2,"atomeve":-0.7,"conquest":-2.1,"mario":-0.4,"luigi":2.6,"bowser":2.2,"peach":5.3,"kirby":-3.9,"metaknight":-1.7,"dedede":6.8,"bobesponja":-1.3,"patrick":4.7,"sandy":3.2,"plankton":10.4,"tom":2.6,"jerry":0.5,"mickey":3,"donald":2.5,"pateta":7.5,"dk":1.2,"zelda":-1.5,"ganondorf":-3.7,"ridley":-2.6,"pikachu":-1.1,"treinador":0.1,"ness":-2.6,"gamewatch":3.1,"littlemac":-5.5,"inkling":-1.6,"roy":-1.2,"corrin":1.8,"palutena":-1.2,"drmario":2.3,"piranha":3.5,"pyra":-2.7,"simonb":1.4,"banjo":4.3,"kazuya":1.2,"paul":0.2,"akuma":1.1,"blaze":1.9,"rouge":-0.9,"asuna":-4,"sailormars":0.3,"eleven":2.1,"leon":-2.3,"nemesis":-2.4,"jinwoo":-1,"rick":3,"broly":0,"madara":2.6,"pain":2.5,"kenpachi":1.8,"barbabranca":1,"yuta":2.6,"garou":-1.3,"yoriichi":0,"giorno":0.2,"shaka":3.6,"diddy":0.7,"sheik":0.8,"samus":0.9,"fox":-1.6,"jigglypuff":5.9,"lucario":-0.4,"lucas":-1.8,"rob":-0.7,"olimar":-2.2,"minmin":-0.4,"chrom":-2.5,"byleth":-0.8,"snake":1.6,"yoshi":3.5,"megaman":0,"cloud":-0.6,"richter":1.5,"terry":-0.4,"jin":1.2,"ryu":1.6,"bison":3.7,"surge":-0.2,"infinite":1.8,"sinon":-2.7,"sailormercury":5.2,"demogorgon":-5.1,"chris":-0.7,"mrx":-3.4,"ben":3.4,"beerus":3.5,"cell":-5.1,"itachi":0.5,"hashirama":-6.3,"byakuya":2.7,"akainu":0.9,"meruem":-0.8,"boros":-7,"afo":1,"pucci":2.1,"krool":0.3,"younglink":0.9,"darksamus":-6.8,"falco":-1.6,"pichu":-0.9,"greninja":0.2,"falcon":-0.5,"duckhunt":3.9,"aldeao":5.1,"marth":0.2,"ike":-2,"pit":3.2,"wario":5,"bowserjr":1.8,"pacman":8.7,"sephiroth":-4.6,"joker":1.9,"steve":1.7,"heihachi":0,"ken":-1.1,"guile":-1.3,"mechasonic":-0.9,"eggman":3.6,"eugeo":0.9,"sailorjupiter":1.9,"vecna":-0.8,"jill":-0.7,"sans":-0.9,"doomslayer":-8.9,"whis":4,"buu":-4.7,"kaguya":2.9,"yhwach":2.2,"kaido":0.6,"megumi":3.7,"netero":0.8,"tatsumaki":0.5,"shigaraki":-6.9,"kars":-8.6,"link":0.1,"toonlink":1.5,"zss":-2.2,"wolf":-0.1,"mewtwo":1.2,"incineroar":2.4,"iceclimbers":0.4,"wiifit":-2,"isabelle":4.3,"lucina":-1.1,"robin":-0.9,"darkpit":2.2,"daisy":3.4,"rosalina":2.9,"shulk":2.9,"bayonetta":-1,"heroi":-0.7,"sora":-1.4,"kingtk":-0.8,"chunli":-1.3,"amy":2.5,"metalsonic":0.4,"kirito":-3,"sailormoon":-0.6,"sailorsaturn":0.3,"mindflayer":1.3,"wesker":-8.4,"chara":-1,"anos":-2.9,"jiren":2.8,"zeno":2.7,"minato":1.8,"yamamoto":2.6,"shanks":1,"toji":2.8,"hisoka":0.4,"muzan":-5.5,"bakugo":-0.2,"escanor":-0.1};
 const BLAW=new Set(["Multiplicador","Despertar por Crise","Regeneração","Natureza Imune","Revestimento","Sétimo Sentido","Escalada Sem Teto","Limitador","Pressão","Ápice Emocional","Sobrecarga Vital","Território","Respiração","Fluxo Mundano"]);
 function simulate(ca,cb,keep){
  const F=[mkF(ca,0),mkF(cb,1)],log=[];
@@ -2689,7 +3226,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".cvb");if(b){e.s
 function ficha(c,i,pick){const h=fichaH(c,i,pick);return pick?h:h.replace(/<button type="button" class="cvb"[^>]*>/g,'<span class="cvb">').split("</button><div class=\"bbx\"").join('</span><div class="bbx"')}
 function fichaH(c,i,pick){const f=mkF(c,i);
  return `<${pick?`button type="button" class="bav" data-bpick="${i}" aria-label="Trocar ${esc(c.n)}" title="Trocar lutador"`:'div class="bav"'}><div class="av"><span>${esc(c.n[0])}</span></div>${pick?'<svg class="bsw"><use href="#i-swap"/></svg>':""}</${pick?"button":"div"}>
- <div class="bid"><b class="bnm">${esc(c.n)}</b><span class="cap">${esc(c.w)}</span><span class="bhx">Hexis <b class="bhv">${fmt(sPot(c))}</b>${tierB(c)}</span></div>
+ <div class="bid"><b class="bnm">${esc(c.n)}</b><span class="cap">${esc(c.w)}${c.alpha?" · alpha":""}</span><span class="bhx">Hexis <b class="bhv">${fmt(sPot(c))}</b>${tierB(c)}</span></div>
  <div class="bmon"><div class="bml hp"><button type="button" class="cvb" data-conv="hp" data-i="${i}" aria-label="De onde vem a Vida" style="--cc:#2ee88a"><svg><use href="#i-vida"/></svg></button><div class="bbx"><i style="width:100%"></i><span><b class="bmv">${f.hp}</b><small>/${f.hp}</small></span></div></div>
  <div class="bml en"><button type="button" class="cvb" data-conv="en" data-i="${i}" aria-label="De onde vem a Energia" style="--cc:#7ff3ff"><svg><use href="#i-energia"/></svg></button><div class="bbx"><i style="width:100%"></i><span><b class="bmv">${f.en}</b><small>/${f.men}</small></span></div></div></div>
  <details class="bmore"><summary>Detalhes<svg><use href="#i-chev"/></svg></summary><div class="bst"><span>Recebido<b data-s="tk">0</b></span><span>Causado<b data-s="cd">0</b></span><span>Acertos<b data-s="hit">0</b></span><span>Esquivas<b data-s="dg">0</b></span></div><div class="bfm" hidden></div><div class="kchips">${f.kit.map(kchip).join("")}</div></details>`}
@@ -2850,12 +3387,34 @@ function renderProfile(){const c=P[profId]||P.goku,id=c.id,h=HIST[id],kit=kitOf(
  <div class="pfact"><button type="button" class="btn" data-pcmp="${id}">Comparar</button><button type="button" class="btn pri" data-pbat="${id}">Batalhar</button></div></div>
  <div class="pfn"><div class="card" data-info="Tellus"><span style="color:var(--t)">Tellus</span><b>${fmt(sTel(c))}</b></div><div class="card" data-info="Aether"><span style="color:var(--a)">Aether</span><b>${fmt(sAet(c))}</b></div><div class="card" data-info="Hexis"><span class="pg">Hexis</span><b class="pg">${fmt(sPot(c))}</b></div><div class="card" data-info="Nível de poder"><span>Nível de poder</span><b>${lvl(c).toLocaleString("pt-BR")}</b></div><div class="card"><span>Ranking</span><b>${rk>=0?rk+1+"º":"-"}</b></div></div>
  <div class="figs two pff"><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--t)"><use href="#iT"/></svg><span style="color:var(--t)">Tellus</span></div><div class="fig"><svg id="pfT"></svg></div></div><div class="fbox"><div class="who"><svg style="width:16px;height:16px;color:var(--a)"><use href="#iA"/></svg><span style="color:var(--a)">Aether</span></div><div class="fig"><svg id="pfA"></svg></div></div></div>
+ ${c.alpha?alphaBox(c):""}
  ${votable(id)?`<h2 class="sh2">O balanceamento está certo? <span class="cap">opinião do público</span></h2>${voteBox(id)}`:""}
  <h2 class="sh2">Arsenal <span class="cap">${kit.length} técnicas</span></h2><div class="tgrid">${kit.map(tcard).join("")}</div>
  <h2 class="sh2">Histórico de lutas <span class="cap">${h?`${h.w} vitórias · ${h.l} derrotas · ${h.d} empates`:"nenhuma luta registrada"}</span></h2>
  ${h&&h.last.length?`<div class="card pfhist">${h.last.map(x=>{const o=P[x.o];return o?`<div class="${x.r}"><span class="res">${x.r==="w"?"Vitória":x.r==="l"?"Derrota":"Empate"}</span>${mini(o)}<a href="#perfil/${esc(x.o)}">${esc(o.n)}</a><span class="cap">${esc(x.s)}</span></div>`:""}).join("")}</div>`:`<p class="cap">Lute na Batalha ou num Torneio para registrar resultados aqui.</p>`}`;
  requestAnimationFrame(()=>{hex(document.getElementById("pfT"),"t",[{v:c.t,c:c.c}]);hex(document.getElementById("pfA"),"a",[{v:c.a,c:c.c}])});
 }
+/* ===== ficha alpha: correção pedida pelo público e reavaliada pela IA ===== */
+function alphaBox(c){return `<section class="card alpha" style="margin-top:16px"><span class="alb">Alpha · ficha montada por IA</span>
+ <p class="cap">Ele já batalha e aparece nas comparações, mas os números ainda são provisórios. A ficha fica como alpha até ser aprovada e reavaliada por uma IA melhor.${c.ia?` Última decisão da IA: ${esc(c.ia)}`:""}</p>
+ <div class="alfix"><label class="glab" for="alfx">Achou algo errado? Mande uma correção curta</label><textarea id="alfx" class="gin" rows="2" maxlength="240" placeholder="Ex.: a Velocidade dele é bem maior, ele acompanha o Sonic na obra"></textarea>
+ <div class="gact"><button type="button" class="btn" id="alfxgo" data-aid="${esc(c.id)}">Pedir reavaliação</button></div><span class="cap" id="alfxst">A IA confere com a régua do Hexis. Se a ficha já segue a régua, ela mantém e explica o motivo.</span></div></section>`}
+function fixPrompt(c,nota){const d={nome:c.n,obra:c.w,refino:c.r,tellus:c.t,aether:c.a,hyper:c.h,leis:c.l,condicoes:[...c.x].map(k=>NARN[k]).filter(Boolean),feito:Object.keys(FEATN).find(k=>c.x.includes(FEATN[k]))||"nenhum",tecnicas:(c.src&&c.src.kt||[]).map(t=>({nome:t.n,tipo:t.k,potencia:t.p,custo:t.c,temas:t.tg,efeito:t.fx})),forma:c.src&&c.src.fo?{nome:c.src.fo.n,potencia:c.src.fo.p}:null};
+ return alphaPrompt("personagem",c.n,c.w,"").split("\nCrie a ficha")[0]+`\nFicha atual: ${JSON.stringify(d)}\nUm visitante pediu esta correção: "${nota}"\nRegras: a métrica do Hexis manda. Só corrija se a correção apontar um fato da obra que a ficha ignorou, ou um número claramente fora da régua quando comparado aos exemplos. Não mude nada só porque o visitante gosta mais do personagem ou acha que ele merece mais. Se a ficha já segue a régua, mantenha.\nResponda só JSON: {"decisao":"mantido" ou "corrigido","motivo":"uma frase em português explicando","ficha": a ficha completa corrigida no mesmo formato (só se corrigido)}`}
+document.addEventListener("click",async e=>{const b=e.target.closest("#alfxgo");if(!b)return;const c=P[b.dataset.aid],st=document.getElementById("alfxst"),nota=document.getElementById("alfx").value.trim();if(!c||!c.alpha)return;
+ if(nota.length<6){st.textContent="Escreva a correção em uma frase.";return}if(badName(nota)){st.textContent="A correção tem uma ofensa que não é permitida aqui.";return}
+ const key="hxFix_"+c.id,today=new Date().toISOString().slice(0,10);let n=0;try{const v=JSON.parse(localStorage.getItem(key)||"{}");n=v.d===today?v.n:0}catch(x){}
+ if(n>=3){st.textContent="Você já pediu 3 reavaliações deste personagem hoje. Tente amanhã.";return}
+ b.disabled=true;st.textContent="A IA está conferindo…";
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:fixPrompt(c,nota)}]}),signal:ctl.signal});clearTimeout(tm);
+  const tx=await r.text(),m=tx.match(/\{[\s\S]*\}/),j=m?JSON.parse(m[0]):null;if(!j||!j.decisao)throw 0;
+  try{localStorage.setItem(key,JSON.stringify({d:today,n:n+1}))}catch(x){}
+  const motivo=String(j.motivo||"").slice(0,240);
+  if(j.decisao!=="corrigido"||!j.ficha){st.innerHTML=`<b>Mantido.</b> ${esc(motivo||"A ficha já segue a régua do Hexis.")}`;b.disabled=false;return}
+  const al=alphaClean("personagem",{...j.ficha,refino:j.ficha.refino||c.r},c.n,c.w);if(!al)throw 0;al.c.n=c.n;al.obra=c.w;al.ia="corrigido: "+motivo;
+  await alphaPost(alphaData(al,{c:c.c,root:+c.id.replace("db_","")}));HX.delete(c);await dbLoad();
+  const msg=`<b>Corrigido.</b> ${esc(motivo)} A ficha nova já está valendo.`;if(location.hash.startsWith("#perfil"))renderProfile();const st2=document.getElementById("alfxst");if(st2)st2.innerHTML=msg}
+ catch(err){b.disabled=false;st.textContent="A IA gratuita não respondeu agora. Tente de novo daqui a pouco."}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prof],[data-pcmp],[data-pbat]");if(!b)return;
  if(b.dataset.prof){go("perfil/"+b.dataset.prof);return}
  if(b.dataset.pcmp){const id=b.dataset.pcmp;st.sel=[id,st.sel[1]===id?st.sel[0]:st.sel[1]];render();go("comparar");return}
@@ -2994,9 +3553,18 @@ drawRank();
 const DBCFG={url:"https://ytaqnaezvvsrjujzxduv.supabase.co",key:"sb_publishable_m2YohzyyJPE_Niyd5DateA_qJLx5X-u"};/* preencher com a Project URL e a chave anon pública do Supabase */
 const DBOK=!!(DBCFG.url&&DBCFG.key);
 const dbH=()=>({apikey:DBCFG.key,...(DBCFG.key.startsWith("eyJ")?{Authorization:"Bearer "+DBCFG.key}:{}),"Content-Type":"application/json"});
-async function dbLoad(){if(!DBOK)return;try{const r=await fetch(DBCFG.url+"/rest/v1/personagens?select=id,data&order=id.desc&limit=500",{headers:dbH()});if(!r.ok)return;
- const rows=await r.json();COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d)||badName(d.n))return null;const c=clean({...d,id:"db_"+x.id});c.mine=0;c.db=1;return c}).filter(Boolean);
- COMM.forEach(c=>P[c.id]=c);refreshCustom()}catch(e){}}
+/* alpha: técnicas da ficha da IA viram técnicas próprias do personagem */
+function alphaTechs(d,cid){const names=[];const add=x=>{if(!x||!x.n)return;const n=String(x.n).slice(0,40);if(badName(n))return;
+  if(!TBYN[n]){const t={n,k:["f","k","d","c","t","u"].includes(x.k)?x.k:"f",p:cl(x.p,5,100),c:cl(x.c,0,100),a:0,tg:String(x.tg||"corpo").toLowerCase().split(/[\s,]+/).filter(Boolean).slice(0,4),fx:FXL.includes(x.fx)?x.fx:"",o:[cid],src:String(d.w||"Alpha").slice(0,40),alpha:1};TECHS.push(t);TBYN[n]=t}
+  names.push(n)};
+ (Array.isArray(d.kt)?d.kt:[]).slice(0,12).forEach(add);if(d.fo&&d.fo.n)add({n:d.fo.n,k:"t",p:d.fo.p,c:Math.round(cl(d.fo.p,10,100)*.8),tg:"cosmo",fx:""});if(names.length<5)names.push(...["Golpe Rápido","Investida","Postura Defensiva"].filter(n=>TBYN[n]&&!names.includes(n)));return names}
+async function dbLoad(){if(!DBOK)return;try{const r=await fetch(DBCFG.url+"/rest/v1/personagens?select=id,data&order=id.desc&limit=1000",{headers:dbH()});if(!r.ok)return;
+ const rows=await r.json(),seen=new Set();COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d)||badName(d.n))return null;const root=d.alpha&&+d.root>0?+d.root:x.id;if(seen.has(root))return null;seen.add(root);
+  const cid="db_"+root,k=d.alpha?alphaTechs(d,cid):d.k;const c=clean({...d,k,id:cid});c.mine=0;c.db=1;if(d.alpha){c.alpha=1;c.rowId=x.id;c.ia=String(d.ia||"").slice(0,280);c.src=d}return c}).filter(Boolean);
+ COMM.forEach(c=>{P[c.id]=c;HX.delete(c)});refreshCustom();if(typeof listRoster==="function")listRoster()}catch(e){}}
+/* publica uma ficha alpha (nova ou revisada) no banco do site */
+function alphaData(al,prev){const c=al.c;return {n:c.n,w:al.obra||"Original",c:prev&&prev.c||"#c58bff",t:c.t,a:c.a,h:c.h,r:al.r||2,l:c.l,x:c.x,race:"",el:"",rar:"C",ep:"",k:[],alpha:1,kt:c.k.map(t=>({n:t.n,k:t.k,p:t.p,c:t.c,tg:t.tg,fx:t.fx})),fo:c.fo||null,root:prev&&prev.root||0,ia:al.ia||""}}
+async function alphaPost(data){const r=await fetch(DBCFG.url+"/rest/v1/personagens",{method:"POST",headers:{...dbH(),Prefer:"return=representation"},body:JSON.stringify({data})});if(!r.ok)throw new Error(r.status);const j=await r.json().catch(()=>null);return j&&j[0]&&j[0].id}
 async function dbSave(c){const r=await fetch(DBCFG.url+"/rest/v1/personagens",{method:"POST",headers:{...dbH(),Prefer:"return=minimal"},body:JSON.stringify({data:{...clean(c),id:undefined}})});if(!r.ok)throw new Error(r.status)}
 function showAsk(){const card=gres.querySelector(".gcard");if(!card||card.querySelector(".gask"))return;
  card.insertAdjacentHTML("beforeend",`<div class="gask"><b>Salvar no banco de personagens do site?</b><span class="cap">Ele fica disponível para todo mundo que usar o site, no elenco e nos campeonatos.</span><div class="gact"><button type="button" class="btn pri" id="gdbyes"${DBOK?"":" disabled"}>Sim, publicar</button><button type="button" class="btn" id="gdbno">Não, só gerar o código</button></div>${DBOK?"":`<span class="cap">O banco do site ainda não foi configurado; por enquanto, use o código.</span>`}<textarea id="gcode" class="gin" rows="3" readonly hidden></textarea></div>`)}
@@ -3106,20 +3674,24 @@ function alphaClean(tipo,j,nome,obra){if(!j||typeof j!=="object")return null;con
  const r=Math.max(.5,Math.min(5,Math.round((+j.refino||2)*2)/2));
  if(tipo==="franquia")return {tipo,obra:s(j.obra||nome,40),r,por:s(j.justificativa,280),chars:(Array.isArray(j.personagens)?j.personagens:[]).map(ch).filter(Boolean).slice(0,4)};
  const c=ch(j);return c?{tipo,obra:s(j.obra||obra,40),r,c}:null}
-function alphaPrompt(tipo,nome,obra,nota){const base=`Você monta fichas para o Hexis, um site que coloca personagens de obras diferentes na mesma régua de 0 a 100. Tellus = corpo sem energia: [Durabilidade, Força, Velocidade, Instinto, Fôlego, Capacidade]. Aether = energia: [Aura, Impacto, Ímpeto, Ressonância, Fluxo, Domínio]. Hyper = energia bruta 0-100. Refino da obra (0.5 a 5) = quão refinada é a energia daquela obra (One Piece 1.5, Naruto 3, Dragon Ball 4, Bleach 5). Os valores são relativos ao topo de cada obra (o mais forte da obra fica perto de 85-95). Leis possíveis (no máximo 2): ${LAWS.join(", ")}. Condições possíveis: ${Object.values(NARN).join(", ")}. Feito (maior escala mostrada na obra): nenhum, cidade, continente, planeta, estelar ou dimensional. Técnica: {"nome","tipo":"f" golpe físico|"k" técnica de energia|"d" defesa|"c" cura ou suporte|"t" transformação,"potencia":5-100,"custo":0-100,"temas":"palavras como fogo corpo lâmina","efeito":um de ${FXL.filter(Boolean).join(", ")} ou ""}. Use só fatos da obra, sem exagero. Responda só JSON.`;
+function alphaPrompt(tipo,nome,obra,nota){const base=`Você monta fichas para o Hexis, um site que coloca personagens de obras diferentes na mesma régua de 0 a 100. Tellus = corpo sem energia: [Durabilidade, Força, Velocidade, Instinto, Fôlego, Capacidade]. Aether = energia: [Aura, Impacto, Ímpeto, Ressonância, Fluxo, Domínio]. Hyper = energia bruta 0-100. Refino da obra (0.5 a 5) = quão refinada é a energia daquela obra (One Piece 1.5, Naruto 3, Dragon Ball 4, Bleach 5). Os valores são relativos ao topo de cada obra (o mais forte da obra fica perto de 85-95). Leis possíveis (no máximo 2): ${LAWS.join(", ")}. Condições possíveis: ${Object.values(NARN).join(", ")}. Feito (maior escala mostrada na obra): nenhum, cidade, continente, planeta, estelar ou dimensional. Técnica: {"nome","tipo":"f" golpe físico|"k" técnica de energia|"d" defesa|"c" cura ou suporte|"t" transformação,"potencia":5-100,"custo":0-100,"temas":"palavras como fogo corpo lâmina","efeito":um de ${FXL.filter(Boolean).join(", ")} ou ""}. Use só fatos da obra, sem exagero. Para calibrar a régua: ${["goku","luffy","naruto","batman","mario"].filter(id=>P[id]).map(id=>{const c=P[id];return `${c.n} (${c.w}): tellus ${JSON.stringify(c.t)}, aether ${JSON.stringify(c.a)}, hyper ${c.h}`}).join("; ")}. Responda só JSON.`;
  const ficha=`{"nome","obra","tellus":[6 números],"aether":[6 números],"hyper":n,"leis":[...],"condicoes":[...],"feito":"...","forma":{"nome","potencia"} ou null,"tecnicas":[até 10 técnicas]}`;
  if(tipo==="tecnica")return base+`\nCrie a técnica "${nome}" da obra "${obra}". ${nota}\nFormato: {"nome","obra","tipo","potencia","custo","temas","efeito"}`;
  if(tipo==="franquia")return base+`\nCrie a franquia "${nome}". ${nota}\nFormato: {"obra","refino","justificativa","personagens":[até 4 fichas no formato ${ficha}]}`;
  return base+`\nCrie a ficha de "${nome}" da obra "${obra}". ${nota}\nFormato: ${ficha.replace('"obra",','"obra","refino",')}`}
 function alphaView(al){if(!al)return "";const cv=(c,r)=>{const o={id:"alpha",w:al.obra,c:"#c58bff",t:c.t,a:c.a,h:c.h,r:r||2,l:c.l,x:c.x,k:[]};return `<div class="alc"><b>${esc(c.n)}</b><span class="cap">Tellus ${fmt(sTel(o))} · Aether ${fmt(sAet(o))} · Hexis base ${fmt(sBase(o))}${c.fo?` · forma ${esc(c.fo.n)}`:""}</span><span class="cap">${[...c.l,...[...c.x].map(k=>NAR[k]?NAR[k].k:"")].filter(Boolean).map(esc).join(" · ")||"sem Leis nem condições"}</span>${c.k.length?`<span class="cap">Técnicas: ${c.k.map(t=>esc(t.n)).join(", ")}</span>`:""}</div>`};
  return `<div class="alpha"><span class="alb">Alpha · rascunho da IA, ainda será revisado</span>${al.tipo==="tecnica"&&al.tec?`<div class="alc"><b>${esc(al.tec.n)}</b><span class="cap">${esc(al.obra)} · potência ${al.tec.p} · custo ${al.tec.c}% · ${esc(al.tec.tg)}${al.tec.fx?" · "+esc(al.tec.fx):""}</span></div>`:al.tipo==="franquia"?`<p class="cap">${esc(al.obra)} · Refino ${fmt(al.r)}${al.por?" · "+esc(al.por):""}</p>${al.chars.map(c=>cv(c,al.r)).join("")}`:cv(al.c,al.r)}</div>`}
-ores.addEventListener("click",async e=>{const tb=e.target.closest("#sgtipo [data-t]");if(tb){sgTipo=tb.dataset.t;sgAlpha=null;const nm=document.getElementById("osnome").value;document.getElementById("osf").outerHTML=sugForm(nm);return}
+ores.addEventListener("click",async e=>{const pb=e.target.closest("#ospub");if(pb){const st=document.getElementById("osst");if(!sgAlpha||!sgAlpha.c)return;
+  const nn=normN(sgAlpha.c.n);const ex=allIds().find(id=>normN(P[id].n)===nn);if(ex){st.innerHTML=`${esc(P[ex].n)} já está no site${P[ex].alpha?" como alpha. Abra o perfil dele para mandar uma correção.":"."}`;return}
+  pb.disabled=true;pb.textContent="Publicando…";try{const id=await alphaPost(alphaData(sgAlpha));await dbLoad();pb.textContent="No site ✓";const cid=id&&P["db_"+id]?"db_"+id:allIds().find(i=>normN(P[i].n)===nn);
+   st.innerHTML=`Pronto: ${esc(sgAlpha.c.n)} já pode batalhar e ser comparado, com a etiqueta alpha.${cid?` <button type="button" class="btn" data-prof="${cid}">Abrir o perfil</button>`:""}`}catch(err){pb.disabled=false;pb.textContent="Colocar no site agora (alpha)";st.textContent="Não deu para publicar agora. Tente de novo mais tarde."}return}
+ const tb=e.target.closest("#sgtipo [data-t]");if(tb){sgTipo=tb.dataset.t;sgAlpha=null;const nm=document.getElementById("osnome").value;document.getElementById("osf").outerHTML=sugForm(nm);return}
  if(!e.target.closest("#osai"))return;const b=e.target.closest("#osai"),st=document.getElementById("osst"),nome=document.getElementById("osnome").value.trim(),obra=(document.getElementById("osobra")||{}).value||"",nota=document.getElementById("osnota").value.trim();
  if(nome.length<2){st.textContent="Escreva o nome primeiro.";return}if(badName(nome)||badName(obra)||badName(nota)){st.textContent="A sugestão tem uma ofensa que não é permitida aqui.";return}
  b.disabled=true;st.textContent="A IA está montando o rascunho…";
  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),40000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:alphaPrompt(sgTipo,nome,obra.trim(),nota)}]}),signal:ctl.signal});clearTimeout(tm);
   const tx=await r.text(),m=tx.match(/\{[\s\S]*\}/);sgAlpha=alphaClean(sgTipo,m?JSON.parse(m[0]):null,nome,obra.trim());if(!sgAlpha)throw 0;
-  document.getElementById("osalpha").innerHTML=alphaView(sgAlpha);st.textContent="Rascunho pronto. Se estiver bom, envie a sugestão com ele."}
+  document.getElementById("osalpha").innerHTML=alphaView(sgAlpha)+(sgTipo==="personagem"&&DBOK?`<div class="gact"><button type="button" class="btn pri" id="ospub">Colocar no site agora (alpha)</button></div>`:"");st.textContent=sgTipo==="personagem"?"Rascunho pronto. Você pode colocar ele no site agora, como alpha, ou só enviar a sugestão.":"Rascunho pronto. Se estiver bom, envie a sugestão com ele."}
  catch(err){st.textContent="A IA gratuita não respondeu agora. Você pode enviar a sugestão sem a versão alpha."}b.disabled=false});
 
 ores.addEventListener("submit",async e=>{if(e.target.id!=="osf")return;e.preventDefault();const st=document.getElementById("osst"),nome=document.getElementById("osnome").value.trim().slice(0,40),obra=((document.getElementById("osobra")||{}).value||"").trim().slice(0,40),nota=document.getElementById("osnota").value.trim().slice(0,280);

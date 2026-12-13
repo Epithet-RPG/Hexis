@@ -84,6 +84,41 @@ Cada ponta do Tellus tem uma ponta-gêmea no Aether que a amplifica (o **Espelho
 | Bob Esponja | 2 |
 | Tom e Jerry | 1 |
 | Disney | 2 |
+| Donkey Kong | 2 |
+| Zelda | 3 |
+| Metroid | 2 |
+| Star Fox | 1,5 |
+| Pokémon | 3 |
+| EarthBound | 3 |
+| F-Zero | 1,5 |
+| Fire Emblem | 2 |
+| Kid Icarus | 3 |
+| Metal Gear | 1 |
+| Nintendo | 1,5 |
+| Mega Man | 1,5 |
+| Pac-Man | 1 |
+| Xenoblade | 3 |
+| Final Fantasy | 3 |
+| Bayonetta | 3 |
+| Castlevania | 2 |
+| Persona | 3 |
+| Dragon Quest | 2,5 |
+| Banjo-Kazooie | 1,5 |
+| Fatal Fury | 2 |
+| Minecraft | 1 |
+| Kingdom Hearts | 3 |
+| Street Fighter | 2 |
+| Tekken | 1,5 |
+| Sword Art Online | 1,5 |
+| Sailor Moon | 3 |
+| Stranger Things | 2 |
+| Resident Evil | 1 |
+| Undertale | 3 |
+| Solo Leveling | 3 |
+| Ben 10 | 2 |
+| Doom | 1,5 |
+| Maou Gakuin | 5 |
+| Rick and Morty | 1 |
 
 Escala do Hyper: 10 comum · 30 treinado · 50 elite · 70 topo da obra · 90 ápice · 100 divino (fora do ringue padrão).
 
@@ -179,7 +214,7 @@ Ver `IDEIAS.md`.
 
 ## 11. Técnicas
 
-Catálogo de cerca de 710 técnicas (página **Técnicas** do site). Cada uma tem:
+Catálogo de cerca de 1.050 técnicas (página **Técnicas** do site). Cada uma tem:
 
 | Propriedade | O que é |
 |---|---|
@@ -193,3 +228,10 @@ Catálogo de cerca de 710 técnicas (página **Técnicas** do site). Cada uma te
 **No simulador:** a força em luta é ancorada no Hexis. Cada ponto de Hexis de diferença vira mais dano (fator exp(Δ/28)) e mais acerto (+1,2% por ponto). Os atributos são normalizados pela média do próprio personagem: dizem onde ele é bom (golpe físico, técnica, defesa, esquiva), não o tamanho dele. Sem forma, o personagem luta 40% abaixo do ganho que a forma dá; ao se transformar, chega ao Hexis completo. Curas valem no máximo duas vezes por luta, quem é de fogo não queima, e cada luta sorteia um "dia" (±12% de dano). Uma tabela de calibragem (BAL, gerada por round-robin) corrige vícios de arsenal para o resultado seguir o Hexis: com 1 ponto de diferença o mais forte vence cerca de 65% das vezes; com 3, cerca de 85%.
 
 **No gerador:** o elemento sorteado define uma afinidade (por exemplo, Gelo puxa gelo, água, clima, terra e lâmina). Cerca de 60% do arsenal vem do tema principal e o resto de temas próximos, com técnicas genéricas pesando mais que as exclusivas de um personagem. A raridade limita a potência máxima e o tamanho do arsenal (C: 5 técnicas até 60 de potência · SS: 10 técnicas até 100).
+
+## Personagens alpha (criados por IA, ao vivo)
+
+Na página **Opinião**, ao sugerir um personagem, o visitante pode pedir uma ficha à IA gratuita (Pollinations). Ele vê o que a IA deu em cada atributo, Lei, condição, forma e técnica, e pode colocar o personagem no site na hora com o botão "Colocar no site agora (alpha)". A ficha vai para a tabela `personagens` do Supabase com `alpha: 1` e já aparece em Personagens, Comparar, Batalha e Campeonato, sempre com a etiqueta **alpha**.
+
+- **Correção:** no perfil de um personagem alpha, qualquer visitante manda uma correção curta. A IA confere com a régua do Hexis (recebe exemplos de fichas oficiais) e responde "mantido" ou "corrigido", com o motivo. Ela só muda se a correção apontar um fato da obra que a ficha ignorou ou um número fora da régua; gosto pessoal não conta. Uma correção aceita entra como nova linha com `root` apontando para a ficha original, e o site usa sempre a mais nova. Limite de 3 pedidos por personagem por dia em cada navegador.
+- **Aprovação:** a etiqueta alpha só sai quando a ficha é revisada e reavaliada por uma IA melhor e entra no elenco oficial (`ROSTER` no index.html).
