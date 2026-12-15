@@ -845,6 +845,26 @@ body.opopen{overflow:hidden}
 .btabs{margin-top:22px;width:max-content;max-width:100%}.btabs [aria-selected=true]{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}.btabs .cap{margin-left:4px}
 .bpane{margin-top:12px}.bpane[hidden]{display:none}.bpane .hexp{margin-top:0}.bpane .gauges{margin-top:14px}.bpane .blog{margin-top:0}.bpane .brules{margin-top:12px}
 #b100{display:none}
+.tw{display:grid;place-items:center}.tw[hidden]{display:none}.twb{align-content:center;min-height:min(640px,100%)}.twh .gact{align-items:center}.twh .speed{margin-right:4px}.twh .btn{white-space:nowrap}
+.sgnav{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sgnav button{display:grid;gap:4px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--s1);color:var(--mute);cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.sgnav button b{font:600 16px Geist,sans-serif;color:var(--ink)}.sgnav button span{font-size:13px;line-height:1.35}
+.sgnav button:hover{border-color:var(--line2)}.sgnav button[aria-selected=true]{border-color:#c58bff88;background:linear-gradient(180deg,#c58bff1a,#c58bff08)}
+#sgbox{margin-top:12px}#sgbox .osf{max-width:none;padding:22px}#sgbox .osf>.cap:first-of-type{margin:-4px 0 6px}
+.sgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.sgrow>div,.sgrow{min-width:0}.sgrow .glab{display:block}
+@media(max-width:760px){.sgnav{grid-template-columns:1fr 1fr}}
+.allist{margin-top:16px;display:grid;gap:12px}.alr{display:grid;gap:10px;padding:16px 18px}.alr>div:first-child{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.alnum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.alnum span{width:56px;font-size:13px;color:var(--mute)}.alnum input,.altec input[type=number]{width:62px}
+.alr input,.alr select{background:var(--s2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 8px;font:inherit;font-size:14px}.alr label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}.alr label input{flex:1;min-width:160px}
+.altec{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.altec>input:first-child{flex:1;min-width:160px}.altec label input{min-width:0;flex:none}
+.hxhint{position:fixed;right:18px;bottom:18px;z-index:70;width:min(300px,calc(100vw - 36px));padding:16px 18px 14px;border-radius:16px;border:1px solid #c58bff55;background:linear-gradient(180deg,#1a1424,#111016);box-shadow:0 18px 40px #0009;display:grid;gap:10px;animation:hxin .35s ease}
+.hxhint[hidden]{display:none}.hxhint p{margin:0;padding-right:18px;font-size:14px;line-height:1.45;color:#d8d6e2}.hxhint .btn{justify-self:start}
+.hxx{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer;font-size:18px}.hxx:hover{color:var(--ink);background:#ffffff10}
+@keyframes hxin{from{opacity:0;transform:translateY(8px)}}
+.av,.av *{user-select:none;-webkit-user-select:none}
+.hxpeek{position:fixed;z-index:120;width:240px;padding:10px;border-radius:16px;border:1px solid var(--line2);background:#111016;box-shadow:0 24px 60px #000c;display:grid;gap:4px;pointer-events:none;transform-origin:top left}
+.hxpeek[hidden]{display:none}.hxpeek.on{animation:pkin .28s cubic-bezier(.2,.9,.3,1.2)}.hxpeek img{width:100%;max-height:280px;object-fit:cover;border-radius:10px;background:var(--s2)}.hxpeek b{font:600 15px Geist,sans-serif;margin-top:4px}.hxpeek span{font-size:12px;color:var(--mute)}
+@keyframes pkin{from{opacity:0;transform:scale(.35)}}
 </style>
 </head>
 <body>
@@ -907,7 +927,7 @@ body.opopen{overflow:hidden}
 <header class="top">
   <div class="topin">
     <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#7ff3ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset=".8" stop-color="#c58bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs><g transform="rotate(90 16 16)"><path d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="url(#lgR)" stroke-width="2.2" stroke-linejoin="round"/><path class="flr" d="M16 3 27.3 22.5H4.7Z" fill="none" stroke="#4c7dff" stroke-width="2.6" stroke-linejoin="round"/><path class="fll" d="M16 29 4.7 9.5h22.6Z" fill="none" stroke="#ff4757" stroke-width="2.6" stroke-linejoin="round"/></g><path d="M16 11.8 19.64 18.1H12.36Z" fill="url(#lgR)"><animateTransform attributeName="transform" type="rotate" from="0 16 16" to="360 16 16" dur="7s" repeatCount="indefinite"/></path></svg>Hexis</a>
-    <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#batalha" data-p="batalha">Batalha</a><a href="#tecnicas" data-p="tecnicas">Técnicas</a><a href="#torneio" data-p="torneio">Campeonato</a><a href="#relampago" data-p="relampago">Relâmpago</a><a href="#ranking" data-p="ranking">Ranking</a><a href="#opiniao" data-p="opiniao">Opinião</a><a href="#criar" data-p="criar">Criar</a></nav>
+    <nav class="nav" id="nav"><a href="#inicio" data-p="inicio">Início</a><a href="#personagens" data-p="personagens">Personagens</a><a href="#batalha" data-p="batalha">Batalha</a><a href="#tecnicas" data-p="tecnicas">Técnicas</a><a href="#torneio" data-p="torneio">Campeonato</a><a href="#relampago" data-p="relampago">Relâmpago</a><a href="#ranking" data-p="ranking">Ranking</a><a href="#opiniao" data-p="opiniao">Sugestões</a><a href="#criar" data-p="criar">Criar</a></nav>
     <button class="gbtn acct" id="acct" type="button" aria-haspopup="true"><span class="anm">Entrar</span></button>
     <div class="amenu" id="amenu" hidden><div class="amh" id="amHead"></div><button type="button" id="amDaily" hidden></button><a href="#relampago">Arena Relâmpago</a><button type="button" id="gopen">Glossário <kbd>/</kbd></button><button type="button" id="amNick" hidden>Trocar apelido</button><button type="button" id="amIn">Entrar ou criar conta</button><button type="button" id="amOut" hidden>Sair</button></div>
   </div>
@@ -953,14 +973,29 @@ body.opopen{overflow:hidden}
 </main>
 
 <main class="wrap page" data-page="opiniao">
-  <h1 class="pt">Opinião do público</h1>
-  <p class="lead">Diga se o balanceamento está certo ou sugira quem falta.</p>
+  <h1 class="pt">Sugestões</h1>
+  <p class="lead">Falta alguém, falta golpe, alguém forte ou fraco demais? É aqui.</p>
+  <div class="sgnav" id="sgnav" role="tablist" aria-label="O que sugerir">
+   <button type="button" role="tab" data-t="personagem"><b>Personagem</b><span>Um lutador que falta</span></button>
+   <button type="button" role="tab" data-t="franquia"><b>Obra inteira</b><span>Série, filme, jogo… a IA monta o elenco</span></button>
+   <button type="button" role="tab" data-t="tecnica"><b>Técnicas</b><span>Golpes que faltam em alguém</span></button>
+   <button type="button" role="tab" data-t="forca"><b>Força</b><span>Alguém forte ou fraco demais</span></button>
+  </div>
+  <div id="sgbox"></div>
+  <p class="cap" style="margin-top:10px">Quer ver ou ajustar o que já entrou? <a href="#alpha">Adições alpha</a></p>
+  <h2 class="sec" id="sgvote" style="margin-top:40px">Balanceamento: vote nos personagens</h2>
   <div class="opq"><input id="oq" class="gin" type="search" placeholder="Nome do personagem" autocomplete="off" maxlength="40" aria-label="Nome do personagem"></div>
   <div id="ores"></div>
   <div class="optw"><section><h2 class="sec">Mais pedidos</h2><div id="osug"></div></section><section><h2 class="sec">Balanceamento segundo o público</h2><div id="ovot"></div></section></div>
 </main>
 
 <main class="wrap page" data-page="perfil"><div id="prof"></div></main>
+<main class="wrap page" data-page="alpha">
+  <h1 class="pt">Adições alpha</h1>
+  <p class="lead">Tudo o que a IA criou a partir das sugestões. Ajuste os números, salve uma revisão, oculte o que não presta ou copie para o código oficial.</p>
+  <div class="seg" id="alnav" role="tablist" aria-label="Tipo" style="margin-top:20px"><button type="button" data-v="obras">Obras</button><button type="button" data-v="chars">Personagens</button><button type="button" data-v="tecs">Técnicas</button><button type="button" data-v="leis">Leis, condições e feitos</button></div>
+  <div id="allist" class="allist"></div>
+</main>
 
 <main class="wrap page" data-page="relampago">
   <h1 class="pt">Arena Relâmpago</h1>
@@ -1422,7 +1457,7 @@ const TQ=[
 ["Ifrit Jambe","t",55,50,0,"fogo","","sanji"],
 ["Haki do Armamento","u",25,15,0,"metal corpo","buff","*"],
 ["Haki da Observação","u",35,10,0,"mente","dodge","*"],
-["Haki do Rei","u",0,30,0,"mente","stun","luffy zoro",
+["Haki do Rei","u",0,30,0,"mente","stun","luffy zoro shanks barbabranca kaido",
 ["Boro Breath","k",78,35,0,"fogo cosmo","burn","kaido"],
 ["Forma Híbrida do Dragão","t",70,55,0,"animal corpo","","kaido"],
 ["Haki do Rei de Shanks","u",0,30,0,"mente","stun","shanks"],
@@ -1461,7 +1496,7 @@ const TQ=[
 ["Fênix Azul","c",60,30,0,"fogo cura animal","",""]]],
 ["Homens-Peixe e Clima",[
 ["Karatê Homem-Peixe","f",60,10,0,"água corpo","pierce",""],
-["Maremoto","k",75,45,0,"água","stun",""],
+["Maremoto","k",75,45,0,"água","stun","aquaman"],
 ["Maresia","u",0,10,0,"água clima","weaken",""],
 ["Lança de Água","k",50,15,10,"água","pierce",""],
 ["Thunderbolt Tempo","k",65,30,0,"raio clima","stun",""],
@@ -1478,14 +1513,14 @@ const TQ=[
 ["Bijuudama","k",95,80,-5,"explosão ki","","naruto"],
 ["Barragem Uzumaki","f",55,5,0,"corpo","multi","naruto"],
 ["Chidori","k",65,30,5,"raio","pierce","sasuke"],
-["Goukakyuu","k",60,25,0,"fogo","burn","sasuke"],
+["Goukakyuu","k",60,25,0,"fogo","burn","sasuke madara itachi"],
 ["Amaterasu","k",75,45,5,"fogo sombra","burn","sasuke itachi"],
 ["Susanoo","t",60,60,0,"sombra espaço","","sasuke"],
 ["Rinnegan e Susanoo Perfeito","t",80,75,0,"sombra espaço","","sasuke"],
 ["Susanoo Perfeito (Kamui duplo)","t",60,60,0,"sombra espaço","","kakashi"],
 ["Kirin","k",90,70,0,"raio clima","stun","sasuke"],
 ["Tsukuyomi","u",0,40,0,"mente sombra","stun","sasuke itachi"],
-["Sharingan","u",35,10,0,"mente","dodge","sasuke kakashi"],
+["Sharingan","u",35,10,0,"mente","dodge","sasuke kakashi madara itachi"],
 ["Raikiri","k",70,35,5,"raio lâmina","pierce","kakashi"],
 ["Kamui","k",80,60,0,"espaço vazio","pierce","kakashi"],
 ["Muralha de Terra","d",50,20,0,"terra","","kakashi"],
@@ -1506,7 +1541,7 @@ const TQ=[
 ["Hiraishin","u",40,15,0,"espaço velocidade","fast","minato"],
 ["Rasengan de Minato","f",70,20,5,"ki vento","","minato"],
 ["Shinra Tensei","k",78,40,0,"espaço","stun","pain"],
-["Chibaku Tensei","k",88,60,0,"espaço terra","stun","pain"],
+["Chibaku Tensei","k",88,60,0,"espaço terra","stun","pain madara"],
 ["Mokuton: Floresta","k",75,35,0,"natureza","stun","hashirama"],
 ["Modo Sábio de Hashirama","t",70,55,0,"natureza","","hashirama"]]]],
 ["Bleach",[
@@ -1524,9 +1559,9 @@ const TQ=[
 ["Fusão com o Hogyoku","t",70,60,0,"cosmo","","aizen"],
 ["Shunpo","u",30,10,0,"velocidade","dodge","*"],
 ["Shakkaho","k",45,20,0,"fogo","burn","*"],
-["Danku","d",70,35,0,"luz selo","",""],
+["Danku","d",70,35,0,"luz selo","","byakuya"],
 ["Hyorinmaru: Ryujin","k",70,40,0,"gelo animal","freeze",""],
-["Senbonzakura","k",70,40,0,"lâmina natureza","multi",""],
+["Senbonzakura","k",70,40,0,"lâmina natureza","multi","byakuya"],
 ["Ryujin Jakka","k",95,80,-5,"fogo","burn",""],
 ["Suzumebachi","f",50,10,10,"veneno lâmina","poison",""],
 ["Minazuki","c",65,35,0,"cura água","",""],
@@ -1582,7 +1617,7 @@ const TQ=[
 ["Técnica Reversa","c",60,30,0,"cura","","gojo sukuna"],
 ["Energia Amaldiçoada","u",25,10,0,"maldição","buff","*"],
 ["Sangue Perfurante","k",65,30,10,"sangue","pierce",""],
-["Fala Amaldiçoada","u",0,30,0,"som maldição","stun",""],
+["Fala Amaldiçoada","u",0,30,0,"som maldição","stun","yuta"],
 ["Dez Sombras","f",60,25,0,"sombra animal","multi","megumi"],
 ["Mutação Inerte","k",75,45,0,"maldição corpo","pierce",""],
 ["Construção","u",25,15,0,"metal","buff",""],
@@ -1650,7 +1685,7 @@ const TQ=[
 ["Penas Afiadas","k",50,20,5,"vento lâmina","multi",""],
 ["Heartbeat Fuzz","k",55,25,0,"som","stun",""],
 ["Lavagem Cerebral","u",0,30,0,"mente","stun",""],
-["Apagar","u",0,20,0,"mente","weaken",""],
+["Apagar","u",0,20,0,"mente","weaken","zeno"],
 ["Beijo Curativo","c",50,20,0,"cura","",""],
 ["Gigantificação","t",40,30,0,"corpo","",""],
 ["Manipulação de Sangue","k",55,20,0,"sangue","drain","",
@@ -1733,7 +1768,7 @@ const TQ=[
 ["Punho Fluido Rompe-Rochas","f",65,5,10,"água corpo","",""],
 ["Flash Lampejante","f",70,10,10,"lâmina velocidade","",""],
 ["Canhão Incinerador","k",75,40,0,"fogo explosão","",""],
-["Barreira Psíquica","d",60,25,0,"mente","","",
+["Barreira Psíquica","d",60,25,0,"mente","","tatsumaki",
 ["Modo Monstro Cósmico","t",90,80,0,"cosmo corpo","","garou"],
 ["Punho Fluindo Rocha Quebrada","f",70,10,5,"corpo","pierce","garou"],
 ["Meteoric Burst","t",70,55,0,"cosmo corpo","","boros"],
@@ -2257,7 +2292,7 @@ const TQ=[
 ["Arcthunder","k",60,20,5,"raio","stun","robin"],
 ["Thoron","k",70,30,5,"raio","pierce","robin"],
 ["Nosferatu","k",50,15,5,"sombra","drain","robin"],
-["Forma de Dragão","t",55,45,0,"animal água","","corrin"],
+["Forma de Dragão","t",55,45,0,"animal água","","corrin kaido"],
 ["Presas de Dragão","f",60,10,0,"animal","drain","corrin"],
 ["Espada do Criador","f",65,10,5,"lâmina luz","multi","byleth"],
 ["Pulso Divino","u",0,40,0,"tempo","fast","byleth"]]],
@@ -2483,6 +2518,68 @@ const kchip=x=>`<span class="kch" style="--kc:${KCOL[x.k]}" title="${KIND[x.k]} 
 const KIND={f:"Golpe",k:"Técnica",t:"Transformação",d:"Defesa",c:"Cura",u:"Suporte"};
 const KCOL={f:"#ff4757",k:"#4c7dff",t:"#e7c25a",d:"#9aa6b8",c:"#2ee88a",u:"#c58bff"};
 const FXD={multi:"Vários golpes",stun:"Pode atordoar",pierce:"Ignora a defesa",burn:"Queimadura",poison:"Veneno",freeze:"Pode congelar",drain:"Rouba vida",sure:"Não erra",weaken:"Enfraquece o alvo",fast:"Ação extra",dodge:"Aumenta a esquiva",buff:"Fortalece o próximo golpe"};
+/* técnicas próprias para quem tinha poucas (dez/2026) */
+TQ.push(["Dragon Ball",[
+["Esfera da Destruição","k",80,45,0,"vazio explosão","","beerus"],["Esquiva Divina","u",45,10,0,"velocidade mente","dodge","beerus whis"],["Retrocesso Temporal","c",60,60,0,"espaço cura","","whis"],["Golpe de Bastão","f",60,5,10,"corpo","stun","whis"],
+["Muralha de Pressão","d",60,25,0,"ki","","jiren"],["Golpe de Meditação","f",75,15,5,"corpo ki","","jiren"],
+["Eraser Cannon","k",70,35,0,"ki","burn","broly"],["Fúria Lendária","t",80,70,0,"ki corpo","","broly"],["Garra de Broly","f",65,10,0,"corpo","multi","broly"],
+["Kamehameha Solar","k",85,55,0,"ki luz explosão","","cell"],["Regeneração de Cell","c",55,35,0,"cura corpo","","cell"],["Absorção","u",0,30,0,"sangue","drain","cell buu"],["Cell Júnior","f",55,30,0,"corpo","multi","cell"],
+["Raio Chocolate","k",60,25,0,"mente","weaken","buu"],["Regeneração de Buu","c",65,30,0,"cura corpo","","buu"],["Vapor de Fúria","k",75,45,0,"ki explosão","","buu"],["Grito Dimensional","u",0,40,0,"som espaço","stun","buu"],
+["Apagar Tudo","k",100,100,-10,"vazio espaço","","zeno"],["Presença Absoluta","d",80,20,0,"vazio","","zeno"]]],
+["Naruto",[
+["Katon: Gōka Mekkyaku","k",80,45,0,"fogo explosão","burn","madara"],["Mokuton: Jukai Kōtan","k",70,40,0,"natureza terra","stun","madara hashirama"],["Floresta de Flores","u",0,35,0,"natureza mente","weaken","madara hashirama"],["Shinra Tensei de Madara","k",75,45,0,"espaço","stun","madara"],["Limbo Hengoku","f",70,40,5,"sombra espaço","multi","madara"],["Gudōdama","d",65,40,0,"vazio cosmo","","madara"],["Rikudō Madara","t",95,90,0,"cosmo vazio","","madara"],["Tsukuyomi Infinito","u",0,90,0,"mente cosmo","stun","madara"],["Taijutsu Uchiha","f",60,5,5,"corpo","multi","madara itachi"],
+["Corvos Genjutsu","u",0,20,0,"mente sombra animal","weaken","itachi"],["Totsuka no Tsurugi","k",85,55,0,"selo lâmina","pierce","itachi"],["Espelho de Yata","d",75,40,0,"selo luz","","itachi"],["Susanoo de Itachi","t",70,60,0,"sombra espaço","","itachi"],
+["Kunai Marcada","f",50,5,10,"lâmina espaço","multi","minato"],["Selo do Ceifador","u",0,80,0,"selo maldição","weaken","minato"],
+["Bansho Ten'in","u",0,20,0,"espaço","weaken","pain"],["Seis Caminhos de Pain","f",65,30,0,"corpo espaço","multi","pain"],["Gakidō","d",60,25,0,"vazio","drain","pain"],
+["Mokuton: Mil Mãos","k",90,70,0,"natureza","stun","hashirama"],["Mokuton: Dragão de Madeira","k",70,40,0,"natureza animal","drain","hashirama"],["Regeneração Senju","c",60,25,0,"cura corpo","","hashirama"],
+["Raio Buscador da Verdade","k",80,50,0,"cosmo vazio","pierce","kaguya"],["Palma Celestial","f",65,15,0,"corpo ki","weaken","kaguya"]]],
+["Bleach",[
+["Flechas Sagradas","k",70,35,0,"luz","multi","yhwach"],["Blut Vene","d",65,25,0,"sangue","","yhwach"],
+["Ryūjin Jakka","k",85,55,0,"fogo","burn","yamamoto"],["Ennetsu Jigoku","d",70,40,0,"fogo","burn","yamamoto"],["Ittō Kasō","f",80,35,0,"fogo lâmina","","yamamoto"],
+["Corte Sem Técnica","f",70,5,0,"lâmina corpo","","kenpachi"],["Kendō Kenpachi","f",80,15,5,"lâmina","pierce","kenpachi"],["Reiatsu Selvagem","t",75,40,0,"corpo","","kenpachi"],
+["Byakurai","k",50,15,10,"raio","pierce","byakuya"],["Senkei","t",70,55,0,"lâmina","","byakuya"]]],
+["One Piece",[
+["Bolo Breath","k",80,45,0,"fogo animal","burn","kaido"],["Raimei Hakke","f",90,40,0,"corpo raio","stun","kaido"],["Couro de Dragão","d",70,20,0,"corpo","","kaido"],
+["Kamusari","f",85,30,5,"lâmina","pierce","shanks"],["Haki Envolvente","d",60,15,0,"metal","","shanks"],
+["Tremor no Ar","k",75,35,0,"som espaço","","barbabranca"],["Murakumogiri","f",70,15,0,"lâmina corpo","","barbabranca"],
+["Punho de Magma","k",80,40,0,"fogo terra","burn","akainu"],["Corpo de Magma","d",60,25,0,"fogo","burn","akainu"]]],
+["Jujutsu Kaisen",[
+["Divergent Fist","f",60,10,0,"corpo maldição","","yuji"],["Corte de Sukuna (Yuji)","k",75,40,0,"lâmina maldição","","yuji"],
+["Cães Divinos","f",55,15,0,"sombra animal","multi","megumi"],["Nue","k",55,20,5,"raio animal","stun","megumi"],["Jardim das Sombras","d",60,35,0,"sombra","","megumi"],
+["Nuvem Itinerante","f",75,0,5,"corpo","multi","toji"],["Lança Invertida do Céu","f",80,0,10,"lâmina selo","pierce","toji"],["Corpo Sem Energia","u",45,0,0,"corpo velocidade","dodge","toji"],
+["Copiar Técnica","u",0,30,0,"maldição mente","buff","yuta"],["Raio de Energia Pura","k",85,55,0,"maldição","","yuta"]]],
+["Hunter x Hunter",[
+["Cauda de Meruem","f",80,10,5,"corpo","pierce","meruem"],["Aura Explosiva","k",75,40,0,"ki explosão","","meruem"],["Fotossíntese","c",55,30,0,"cura ki","","meruem"],["Ler o Oponente","u",40,10,0,"mente","dodge","meruem"],
+["Bodhisattva de Cem Tipos","k",85,55,0,"ki luz","multi","netero"],["Palma Zero","k",95,90,0,"ki luz explosão","","netero"],["Agradecimento","u",45,15,0,"velocidade mente","fast","netero"],
+["Cartas Afiadas","f",50,5,10,"lâmina","multi","hisoka"]]],
+["One Punch Man",[
+["Punho Fluindo Rocha","f",70,10,0,"corpo","multi","garou"],["Copiar Estilo","u",40,15,0,"mente","buff","garou"],["Radiação Gamma","k",85,55,0,"cosmo explosão","burn","garou"],
+["Collapsing Star Roaring Cannon","k",95,85,-5,"cosmo explosão","","boros"],["Regeneração de Boros","c",55,25,0,"cura corpo","","boros"],
+["Telecinese de Tatsumaki","k",75,35,0,"mente","stun","tatsumaki"],["Chuva de Destroços","k",80,45,0,"terra mente","multi","tatsumaki"],["Arrancar o Chão","k",85,55,0,"terra mente","stun","tatsumaki"]]],
+["Kimetsu no Yaiba",[
+["Chicotes de Carne","f",70,10,0,"sangue corpo","multi","muzan"],["Sangue Demoníaco","u",0,30,0,"sangue veneno","poison","muzan"],["Regeneração de Muzan","c",70,30,0,"cura sangue","","muzan"],
+["Lâmina Vermelha","f",80,20,0,"fogo lâmina","burn","yoriichi"]]],
+["Boku no Hero",[
+["Roubar Individualidade","u",0,40,0,"sombra","weaken","afo"],["Canhão de Ar","k",75,35,0,"vento ki","","afo"],["Força Multiplicada","f",85,30,0,"corpo","","afo"],
+["Onda de Decadência","k",90,60,0,"vazio terra","","shigaraki"],["Corpo Remodelado","d",60,20,0,"corpo","","shigaraki"],
+["Explosão","k",60,15,0,"explosão fogo","","bakugo"],["Voo por Explosão","u",40,10,0,"explosão velocidade","dodge","bakugo"]]],
+["JoJo",[
+["Star Platinum: Ora Ora","f",80,15,5,"corpo","multi","jotaro"],
+["Dar Vida","c",50,20,0,"cura natureza","","giorno"],["Muda Muda","f",70,15,0,"corpo","multi","giorno"],
+["Whitesnake: Disco","u",0,35,0,"mente","weaken","pucci"],["C-Moon","k",70,40,0,"espaço terra","stun","pucci"],
+["Lâminas Luminosas","f",70,10,0,"luz lâmina","multi","kars"],["Hamon Supremo","k",80,45,0,"luz","burn","kars"]]],
+["Saint Seiya",[["Khan","d",70,30,0,"cosmo luz","","shaka"]]],
+["Nanatsu no Taizai",[["The One","t",90,80,0,"luz fogo","","escanor"]]],
+["Marvel",[
+["Rajada Repulsora","k",60,20,5,"luz","","homemdeferro"],["Unibeam","k",80,45,0,"luz explosão","","homemdeferro"],["Armadura Hulkbuster","d",70,35,0,"metal","","homemdeferro"],["Mísseis da Armadura","k",65,25,0,"explosão","multi","homemdeferro"],
+["Arremesso de Escudo","f",60,5,10,"metal","stun","capitao"],["Bloqueio com Escudo","d",65,10,0,"metal","","capitao"],["Combate Tático","f",55,5,5,"corpo","multi","capitao"],
+["Esmagamento Hulk","f",85,15,0,"corpo terra","stun","hulk"],["Raiva Crescente","u",0,10,0,"corpo","buff","hulk"],
+["Rajada Hexagonal","k",65,25,5,"mente","weaken","feiticeira"],["Escudo de Caos","d",65,30,0,"mente","","feiticeira"]]],
+["DC",[
+["Construto do Anel","k",65,25,0,"luz","","lanterna"],["Escudo de Vontade","d",65,25,0,"luz mente","","lanterna"],["Mãos Gigantes","f",70,30,0,"luz","stun","lanterna"],
+["Flor Ácida","f",30,0,10,"veneno","poison","coringa"],["Revólver Bang","f",40,0,15,"metal","stun","coringa"],
+["Sanção Ômega","u",0,70,0,"cosmo mente","weaken","darkseid"],["Punho de Apokolips","f",80,15,0,"corpo","stun","darkseid"],
+["Tridente de Netuno","f",70,10,5,"água metal","pierce","aquaman"]]]);
 const TECHS=[];
 TQ.forEach(([src,list])=>list.forEach(([n,k,p,c,a,tg,fx,o])=>TECHS.push({n,k,p,c,a,tg:tg.split(" "),fx,o:o?o.split(" "):[],src})));
 const TBYN={};TECHS.forEach(x=>TBYN[x.n]=x);
@@ -2838,11 +2935,11 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let last=0;
 const loop=t=>{if(t-last>90){frame(t);last=t}requestAnimationFrame(loop)};
 /* páginas */
-const pages=["relampago","inicio","comparar","personagens","criar","batalha","tecnicas","torneio","ranking","opiniao","perfil"];
+const pages=["alpha","relampago","inicio","comparar","personagens","criar","batalha","tecnicas","torneio","ranking","opiniao","perfil"];
 function route(){let p=decodeURIComponent(location.hash.slice(1));if(p.startsWith("perfil/")){profId=p.slice(7);p="perfil"}if(p==="comparar")p="batalha";if(!pages.includes(p))p="inicio";
  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.page===p));
  document.querySelectorAll("#nav a").forEach(a=>{a.classList.toggle("on",a.dataset.p===p);if(a.dataset.p===p&&innerWidth<900)a.scrollIntoView({block:"nearest",inline:"center"})});
- closePop();if(p==="batalha"){render();if(typeof bRender==="function")bRender()}if(p==="perfil")renderProfile();if(p==="ranking")drawRank();if(p==="torneio"&&typeof tzStart==="function"&&TZ.size!==tSize)requestAnimationFrame(()=>{TZ.size=tSize;tzStart()});scrollTo(0,0)}
+ closePop();if(p==="batalha"){render();if(typeof bRender==="function")bRender()}if(p==="perfil")renderProfile();if(p==="ranking")drawRank();if(p==="alpha")alDraw();if(p==="torneio"&&typeof tzStart==="function"&&TZ.size!==tSize)requestAnimationFrame(()=>{TZ.size=tSize;tzStart()});scrollTo(0,0)}
 addEventListener("hashchange",route);
 const go=p=>{if(location.hash==="#"+p)route();else location.hash=p};
 
@@ -3506,31 +3603,36 @@ tDraw();
 /* ===== campeonato: modo assistir, luta a luta ===== */
 let tWatch=false;try{tWatch=localStorage.getItem("hxTWatch")==="1"}catch(e){}
 const twEl=document.createElement("div");twEl.className="tw";twEl.hidden=true;twEl.setAttribute("role","dialog");twEl.setAttribute("aria-modal","true");twEl.setAttribute("aria-label","Campeonato ao vivo");document.body.append(twEl);
-twEl.innerHTML=`<div class="twb"><header class="twh"><div><span class="twr" id="twR"></span><b class="twsc" id="twS"></b></div><div class="gact"><button type="button" class="btn" id="twSkip">Pular luta</button><button type="button" class="btn" id="twEnd">Ver só os resultados</button></div></header><div class="twst" id="twSt"></div></div>`;
+twEl.innerHTML=`<div class="twb"><header class="twh"><div><span class="twr" id="twR"></span><b class="twsc" id="twS"></b></div><div class="gact"><div class="seg speed" id="twSpd" role="group" aria-label="Velocidade"><button type="button" data-v="1700">Lento</button><button type="button" data-v="1050">Normal</button><button type="button" data-v="550">Rápido</button></div><button type="button" class="btn" id="twSkip">Pular luta</button><button type="button" class="btn" id="twEnd">Ver só os resultados</button></div></header><div class="twst" id="twSt"></div></div>`;
 const twSt=twEl.querySelector("#twSt");let twTimer=null,twTok=0,TA=null;
 const RNAME=n=>({2:"Final",4:"Semifinal",8:"Quartas de final",16:"Oitavas de final",32:"16 avos de final"})[n]||"Rodada";
-const twWait=(ms,tok)=>new Promise(r=>{twTimer=setTimeout(()=>r(tok===twTok),ms)});
+let twWake=null,twSkipReq=false,twSp=bSpd;
+const twWait=(ms,tok)=>new Promise(r=>{twWake=()=>{clearTimeout(twTimer);twWake=null;r(tok===twTok)};twTimer=setTimeout(()=>{twWake=null;r(tok===twTok)},ms)});
+const twSpdSync=()=>twEl.querySelectorAll("#twSpd button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===twSp));
 function twClose(){twTok++;clearTimeout(twTimer);twEl.hidden=true;document.body.classList.remove("opopen");twSt.innerHTML=""}
 function twExhibit(r,m,ca,cb){const N=tSize>>r,tot=N/2,card=(c,i)=>{const f=mkF(c,i);return `<div class="twc${i?" twcr":""}" style="--fc:${c.c}"><div class="av"><span>${esc(c.n[0])}</span></div><h3><span class="pxn">${esc(c.n)}</span>${tierB(c)}</h3><span class="cap">${esc(c.w)}</span>
   <div class="twn"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(sPot(c))}</b></span><span>Vida<b>${f.hp}</b></span><span>Energia<b>${f.en}</b></span><span>Técnicas<b>${f.kit.length}</b></span></div></div>`};
  twSt.innerHTML=`<div class="twx"><div class="twv">${card(ca,0)}<div class="twvs">VS</div>${card(cb,1)}</div></div>`;pixelize()}
 async function twMatch(idx,tok){const [r,m]=tRes.order[idx].split(":").map(Number),s=tRes.res[r][m],a=tRes.rounds[r][2*m],b=tRes.rounds[r][2*m+1];
  const sb=(x,y,t)=>{document.getElementById("twS").innerHTML=`<span style="color:${P[a].c}">${esc(P[a].n)}</span><em>${x==null?"x":x+" – "+y}</em><span style="color:${P[b].c}">${esc(P[b].n)}</span>`;document.getElementById("twR").textContent=`${RNAME(tSize>>r)} · confronto ${m+1} de ${tSize>>(r+1)}${t?" · "+t:""}`};sb(null,null,"melhor de três");
- twExhibit(r,m,P[a],P[b]);if(!await twWait(still?600:2600,tok))return false;
+ twSkipReq=false;twExhibit(r,m,P[a],P[b]);if(!await twWait(still?600:2600,tok))return false;
  const sc=[0,0];
  for(let g=0;g<s.games.length;g++){const {r:run,sw}=s.games[g],F0=run.F[0].c,F1=run.F[1].c;
   sb(sc[0],sc[1],`luta ${g+1}`);twSt.innerHTML=`<div class="twg" id="twA"></div>`;
-  TA=mkFight(document.getElementById("twA"));TA.label(`Luta ${g+1}`);TA.draw(F0,F1,"Prepare-se…");if(!await twWait(700,tok))return false;
-  const sp=SPD1;window.bSpdNow=sp;
-  for(let k=0;k<run.log.length;k++){TA.step(run.log[k],run.log,k,false,run.win);if(!await twWait(run.log[k].k==="end"?1900:sp,tok))return false}
+  TA=mkFight(document.getElementById("twA"));TA.label(`Luta ${g+1}`);TA.draw(F0,F1,"Prepare-se…");if(!twSkipReq&&!await twWait(700,tok))return false;
+  if(twSkipReq&&g<s.games.length-1){const w0=run.win<0?-1:sw?1-run.win:run.win;if(w0>=0)sc[w0]++;continue}
+  for(let k=0;k<run.log.length;k++){if(twSkipReq){if(g<s.games.length-1)break;const L=run.log;k=Math.max(k,L.length-2);window.bSpdNow=600;TA.label("Golpe final");}
+   else window.bSpdNow=twSp;
+   TA.step(run.log[k],run.log,k,false,run.win);if(!await twWait(run.log[k].k==="end"?1900:twSkipReq?1300:twSp,tok))return false}
   const w=run.win<0?-1:sw?1-run.win:run.win;if(w>=0)sc[w]++}
  const wi=s.win,W=P[wi?b:a];sb(s.w[0],s.w[1],"resultado");
  twSt.innerHTML=`<div class="twx"><div class="twwin" style="--fc:${W.c}"><div class="av"><span>${esc(W.n[0])}</span></div><b>${esc(W.n)}</b><p>Vence por ${Math.max(...s.w)} a ${Math.min(...s.w)} e ${tSize>>r===2?"é o campeão":"segue na chave"}.</p></div></div>`;
- return await twWait(still?500:1800,tok)}
-async function twRun(){const tok=++twTok;twEl.hidden=false;document.body.classList.add("opopen");
+ const ok=await twWait(still?500:2400,tok);twSkipReq=false;return ok}
+async function twRun(){const tok=++twTok;twEl.hidden=false;twSp=bSpd;twSpdSync();document.body.classList.add("opopen");
  while(tShown<tRes.order.length){const ok=await twMatch(tShown,tok);if(tok!==twTok)return;tShown++;tDraw();if(!ok&&tok!==twTok)return}
  twClose()}
-twEl.addEventListener("click",e=>{if(e.target.closest("#twSkip")){const tok=++twTok;clearTimeout(twTimer);tShown=Math.min(tRes.order.length,tShown+1);tDraw();if(tShown<tRes.order.length)setTimeout(()=>{if(tok===twTok)twRun()},0);else twClose()}
+twEl.addEventListener("click",e=>{const sv=e.target.closest("#twSpd [data-v]");if(sv){twSp=+sv.dataset.v;twSpdSync();return}
+ if(e.target.closest("#twSkip")){if(!twSkipReq){twSkipReq=true;if(twWake)twWake()}return}
  if(e.target.closest("#twEnd")){twClose();tShown=tRes.order.length;tDraw()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!twEl.hidden){twClose();tShown=tRes.order.length;tDraw()}});
 const twatch=document.getElementById("twatch");const twSync=()=>twatch.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.w==="1")===tWatch));twSync();
@@ -3561,10 +3663,15 @@ function alphaTechs(d,cid){const names=[];const add=x=>{if(!x||!x.n)return;const
   if(!TBYN[n]){const t={n,k:["f","k","d","c","t","u"].includes(x.k)?x.k:"f",p:cl(x.p,5,100),c:cl(x.c,0,100),a:0,tg:String(x.tg||"corpo").toLowerCase().split(/[\s,]+/).filter(Boolean).slice(0,4),fx:FXL.includes(x.fx)?x.fx:"",o:[cid],src:String(d.w||"Alpha").slice(0,40),alpha:1};TECHS.push(t);TBYN[n]=t}
   names.push(n)};
  (Array.isArray(d.kt)?d.kt:[]).slice(0,12).forEach(add);if(d.fo&&d.fo.n)add({n:d.fo.n,k:"t",p:d.fo.p,c:Math.round(cl(d.fo.p,10,100)*.8),tg:"cosmo",fx:""});if(names.length<5)names.push(...["Golpe Rápido","Investida","Postura Defensiva"].filter(n=>TBYN[n]&&!names.includes(n)));return names}
+let TALPHA=[];
+function tAlphaApply(){TALPHA.forEach(d=>{const c=P[d.alvo];if(!c)return;d.tecs.forEach(t=>{const n=String(t.n||"").slice(0,40);if(!n||badName(n))return;let x=TBYN[n];
+ if(!x){x={n,k:["f","k","d","c","t","u"].includes(t.k)?t.k:"f",p:cl(t.p,5,100),c:cl(t.c,0,100),a:0,tg:String(t.tg||"corpo").toLowerCase().split(/[\s,]+/).filter(Boolean).slice(0,3),fx:FXL.includes(t.fx)?t.fx:"",o:[],src:"Alpha",alpha:1};TECHS.push(x);TBYN[n]=x}
+ if(!x.o.includes(d.alvo))x.o.push(d.alvo);if(Array.isArray(c.k)&&c.k.length&&!c.k.includes(n))c.k.push(n)})})}
 async function dbLoad(){if(!DBOK)return;try{const r=await fetch(DBCFG.url+"/rest/v1/personagens?select=id,data&order=id.desc&limit=1000",{headers:dbH()});if(!r.ok)return;
- const rows=await r.json(),seen=new Set();COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d)||badName(d.n))return null;const root=d.alpha&&+d.root>0?+d.root:x.id;if(seen.has(root))return null;seen.add(root);
+ const rows=await r.json(),seen=new Set();TALPHA=[];rows.forEach(x=>{const d=x&&x.data;if(!d||d.kind!=="tec"||!Array.isArray(d.tecs))return;const root=+d.root>0?+d.root:x.id;if(seen.has("t"+root))return;seen.add("t"+root);if(!d.oculto)TALPHA.push({...d,rowId:x.id,root})});
+ COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d)||badName(d.n))return null;const root=d.alpha&&+d.root>0?+d.root:x.id;if(seen.has(root))return null;seen.add(root);if(d.oculto)return null;
   const cid="db_"+root,k=d.alpha?alphaTechs(d,cid):d.k;const c=clean({...d,k,id:cid});c.mine=0;c.db=1;if(d.alpha){c.alpha=1;c.rowId=x.id;c.ia=String(d.ia||"").slice(0,280);c.src=d}return c}).filter(Boolean);
- COMM.forEach(c=>{P[c.id]=c;HX.delete(c)});refreshCustom();if(typeof listRoster==="function")listRoster()}catch(e){}}
+ COMM.forEach(c=>{P[c.id]=c;HX.delete(c)});PKN=null;PKW=null;tAlphaApply();refreshCustom();if(typeof listRoster==="function")listRoster()}catch(e){}}
 /* publica uma ficha alpha (nova ou revisada) no banco do site */
 function alphaData(al,prev){const c=al.c;return {n:c.n,w:al.obra||"Original",c:prev&&prev.c||"#c58bff",t:c.t,a:c.a,h:c.h,r:al.r||2,l:c.l,x:c.x,race:"",el:"",rar:"C",ep:"",k:[],alpha:1,kt:c.k.map(t=>({n:t.n,k:t.k,p:t.p,c:t.c,tg:t.tg,fx:t.fx})),fo:c.fo||null,root:prev&&prev.root||0,ia:al.ia||""}}
 async function alphaPost(data){const r=await fetch(DBCFG.url+"/rest/v1/personagens",{method:"POST",headers:{...dbH(),Prefer:"return=representation"},body:JSON.stringify({data})});if(!r.ok)throw new Error(r.status);const j=await r.json().catch(()=>null);return j&&j[0]&&j[0].id}
@@ -3608,7 +3715,7 @@ function opSearch(){const q=oq.value.trim(),nq=normN(q);
  const all=allIds().filter(id=>P[id]);
  const ids=(nq.length>=2?all.filter(id=>normN(P[id].n+" "+P[id].w).includes(nq)):all).sort((a,b)=>sPot(P[b])-sPot(P[a]));
  const exact=nq.length>=2&&ids.some(id=>normN(P[id].n)===nq);
- ores.innerHTML=(!exact?sugForm(nq.length>=2?q:""):"")+(ids.length?`<p class="cap">${nq.length>=2?(exact?"Esse personagem já está no Hexis.":ids.length+" parecido"+(ids.length>1?"s":"")+" no Hexis."):all.length+" personagens. Passe o mouse nos botões para ver o que cada um significa."}</p><div class="ogrid">${ids.map(id=>{const c=P[id];return `<article class="card oc" data-oid="${esc(id)}" tabindex="0" role="button" aria-label="Abrir opinião sobre ${esc(c.n)}" style="--fc:${c.c}"><div class="ocm"><div class="och">${mini(c)}<div><b>${esc(c.n)}${tierB(c)}</b><small class="cap">${esc(c.w)}${c.db?" · Comunidade":c.mine?" · Criado por você":""}</small></div><a class="btn" href="#perfil/${esc(id)}">Perfil</a></div>
+ ores.innerHTML=(ids.length?`<p class="cap">${nq.length>=2?(exact?"Esse personagem já está no Hexis.":ids.length+" parecido"+(ids.length>1?"s":"")+" no Hexis."):all.length+" personagens. Passe o mouse nos botões para ver o que cada um significa."}</p><div class="ogrid">${ids.map(id=>{const c=P[id];return `<article class="card oc" data-oid="${esc(id)}" tabindex="0" role="button" aria-label="Abrir opinião sobre ${esc(c.n)}" style="--fc:${c.c}"><div class="ocm"><div class="och">${mini(c)}<div><b>${esc(c.n)}${tierB(c)}</b><small class="cap">${esc(c.w)}${c.db?" · Comunidade":c.mine?" · Criado por você":""}</small></div><a class="btn" href="#perfil/${esc(id)}">Perfil</a></div>
   <div class="ocn"><span>Tellus<b>${fmt(sTel(c))}</b></span><span>Aether<b>${fmt(sAet(c))}</b></span><span>Hexis<b class="pg">${fmt(sPot(c))}</b></span></div>${pubSug(id)?`<span class="cap">O público sugere ${pubSug(id)>0?"+":""}${pubSug(id)}% de ajuste</span>`:""}</div>${voteMini(id)}</article>`}).join("")}</div>`:`<p class="cap">Ninguém com esse nome no Hexis ainda.</p>`);
  pixelize()}
 /* ===== tela completa de opinião ===== */
@@ -3661,13 +3768,19 @@ const SUGT={personagem:"Personagem",franquia:"Franquia",tecnica:"Técnica"};let 
 const NARN={p:"Efeito Protagonista",c:"Efeito Cartoon",k:"Efeito Cômico",v:"Vilão Final",a:"Poder da Amizade",s:"Vontade Inabalável"};
 const FXL=["","multi","stun","pierce","burn","poison","freeze","drain","sure","weaken","fast","dodge","buff"];
 const FEATN={cidade:"1",continente:"2",planeta:"3",estelar:"4",dimensional:"5"};
-function sugForm(q){return `<form class="card osf" id="osf"><h3>Sugerir algo novo</h3>
- <div class="seg" id="sgtipo" role="group" aria-label="Tipo">${Object.entries(SUGT).map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===sgTipo}">${l}</button>`).join("")}</div>
- <label class="glab" for="osnome">${sgTipo==="franquia"?"Nome da franquia":sgTipo==="tecnica"?"Nome da técnica":"Nome do personagem"}</label><input id="osnome" class="gin" maxlength="40" value="${esc(q||"")}" required>
- ${sgTipo==="franquia"?"":`<label class="glab" for="osobra">De qual obra?</label><input id="osobra" class="gin" maxlength="40" placeholder="Ex.: Solo Leveling">`}
- <label class="glab" for="osnota">Algo a dizer? (opcional)</label><textarea id="osnota" class="gin" rows="2" maxlength="280" placeholder="${sgTipo==="tecnica"?"Quem usa, o que faz…":"Forma mais forte, feitos, técnicas marcantes…"}"></textarea>
- <div class="gact"><button type="button" class="btn" id="osai">Gerar versão alpha com IA</button><button type="submit" class="btn pri"${DBOK?"":" disabled"}>Enviar sugestão</button></div>
- <div id="osalpha"></div><span class="cap" id="osst">A versão alpha é opcional: uma IA gratuita monta um rascunho no formato do Hexis, e depois ele é revisado antes de entrar no site.</span></form>`}
+const MIDIA=["Anime","Série","Filme","Desenho","Jogo","Visual novel","Mangá ou HQ","Livro"];
+function sgField(id,lab,ph,v,extra){return `<div><label class="glab" for="${id}">${lab}</label><input id="${id}" class="gin" maxlength="40" placeholder="${ph||""}" value="${esc(v||"")}"${extra||""}></div>`}
+function sugForm(q){const t=sgTipo;
+ const head={personagem:["Sugerir um personagem","Diga quem falta. Se quiser, a IA monta uma ficha alpha na hora e ele já entra para lutar."],franquia:["Sugerir uma obra inteira","Anime, série, filme, desenho, jogo, visual novel… a IA escolhe os personagens principais e monta todos como alpha."],tecnica:["Técnicas para quem já está no site","Escolha o personagem e diga o que falta. A IA cria as técnicas, só dele ou comuns da obra, e elas entram como alpha."]}[t];
+ const body=t==="franquia"?`<div class="sgrow">${sgField("osnome","Nome da obra","Ex.: Solo Leveling",q," required")}<div><label class="glab" for="osmid">É um…</label><select id="osmid" class="gin">${MIDIA.map(m=>`<option>${m}</option>`).join("")}</select></div><div><label class="glab" for="osqt">Quantos personagens</label><select id="osqt" class="gin"><option>3</option><option selected>5</option><option>8</option></select></div></div>`
+  :t==="tecnica"?`<div class="sgrow">${sgField("osnome","Personagem","Ex.: Madara",q,' required list="sgchars"')}${sgField("osobra","Técnica específica (opcional)","Em branco: a IA sugere várias","")}</div><datalist id="sgchars">${allIds().map(id=>`<option value="${esc(P[id].n)}">`).join("")}</datalist>`
+  :`<div class="sgrow">${sgField("osnome","Nome do personagem","Ex.: Sung Jin-Woo",q," required")}${sgField("osobra","De qual obra?","Ex.: Solo Leveling","")}</div>`;
+ const ph=t==="tecnica"?"Ex.: Madara tem poucas técnicas, coloca os poderes que são só dele e os que outros ninjas também usam":t==="franquia"?"Quem não pode faltar, qual arco usar…":"Forma mais forte, feitos, técnicas marcantes…";
+ const ai=t==="tecnica"?"Criar técnicas com IA":t==="franquia"?"Montar elenco com IA":"Gerar ficha alpha com IA";
+ return `<form class="card osf" id="osf"><h3>${head[0]}</h3><p class="cap">${head[1]}</p>${body}
+ <label class="glab" for="osnota">${t==="tecnica"?"O que está faltando?":"Algo a dizer? (opcional)"}</label><textarea id="osnota" class="gin" rows="2" maxlength="280" placeholder="${ph}"></textarea>
+ <div class="gact"><button type="button" class="btn pri" id="osai">${ai}</button>${t==="tecnica"?"":`<button type="submit" class="btn"${DBOK?"":" disabled"}>Só enviar a sugestão</button>`}</div>
+ <div id="osalpha"></div><span class="cap" id="osst">${t==="tecnica"?"Tudo o que a IA cria entra como alpha e é revisado depois.":"A IA é gratuita e às vezes demora. Tudo o que ela cria entra como alpha e é revisado depois."}</span></form>`}
 const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
 function alphaClean(tipo,j,nome,obra){if(!j||typeof j!=="object")return null;const s=(v,n)=>String(v==null?"":v).slice(0,n);
  const tech=x=>x&&typeof x==="object"?{n:s(x.nome,40),k:["f","k","d","c","t"].includes(x.tipo)?x.tipo:"f",p:cl(x.potencia,5,100),c:cl(x.custo,0,100),tg:s(x.temas,40),fx:FXL.includes(x.efeito)?x.efeito:""}:null;
@@ -3675,9 +3788,9 @@ function alphaClean(tipo,j,nome,obra){if(!j||typeof j!=="object")return null;con
  const esc100=v=>{const n=(Array.isArray(v)?v:[]).map(Number);if(n.length!==6||n.some(isNaN))return null;const m=Math.max(...n);const k=m<=1?100:m<=10?10:1;return n.map(x=>cl(x*k,1,100))};
  const ch=x=>{if(!x||typeof x!=="object")return null;const t=esc100(x.tellus),a=esc100(x.aether);if(!t||!a)return null;const hy=+x.hyper;x={...x,hyper:hy>0&&hy<=1?hy*100:hy>1&&hy<=10&&Math.max(...a)>10?hy*10:hy};
   return {n:s(x.nome||nome,28),t,a,h:cl(x.hyper,1,100),l:(Array.isArray(x.leis)?x.leis:[]).filter(l=>LAWD[l]).slice(0,2),x:(Array.isArray(x.condicoes)?x.condicoes:[]).map(n=>Object.keys(NARN).find(k=>NARN[k]===n)).filter(Boolean).join("")+(FEATN[x.feito]||""),fo:x.forma&&x.forma.nome?{n:s(x.forma.nome,40),p:cl(x.forma.potencia,10,100)}:null,k:(Array.isArray(x.tecnicas)?x.tecnicas:[]).map(tech).filter(Boolean).slice(0,12)}};
- if(tipo==="tecnica")return {tipo,obra:s(j.obra||obra,40),tec:tech(j)};
+ if(tipo==="tecnica"){const L=(Array.isArray(j.tecnicas)?j.tecnicas:[j]).map(tech).filter(x=>x&&x.n).slice(0,8);return L.length?{tipo,obra:s(obra,40),tecs:L}:null}
  const r=Math.max(.5,Math.min(5,Math.round((+j.refino||2)*2)/2));
- if(tipo==="franquia")return {tipo,obra:s(j.obra||nome,40),r,por:s(j.justificativa,280),chars:(Array.isArray(j.personagens)?j.personagens:[]).map(ch).filter(Boolean).slice(0,4)};
+ if(tipo==="franquia")return {tipo,obra:s(j.obra||nome,40),r,por:s(j.justificativa,280),chars:(Array.isArray(j.personagens)?j.personagens:[]).map(ch).filter(Boolean).slice(0,8)};
  const c=ch(j);return c?{tipo,obra:s(j.obra||obra,40),r,c}:null}
 /* fichas de referência: até 4 da mesma obra (se já houver) e 4 âncoras de outras obras */
 function alphaRefs(obra){const no=normN(obra||"");const off=ROSTER.map(x=>P[x[0]]).filter(Boolean);
@@ -3694,35 +3807,102 @@ Régua do Hexis (siga junto com o seu próprio julgamento da obra):
 ${alphaRefs(obra).map(c=>`${c.n} (${c.w}): tellus ${JSON.stringify(c.t)}, aether ${JSON.stringify(c.a)}, hyper ${c.h}, leis ${JSON.stringify(c.l)}, Hexis ${fmt(sPot(c))}`).join("\n")}
 Responda só JSON.`;
  const ficha=`{"nome","obra","tellus":[6 números],"aether":[6 números],"hyper":n,"leis":[...],"condicoes":[...],"feito":"...","forma":{"nome","potencia"} ou null,"tecnicas":[até 10 técnicas]}`;
- if(tipo==="tecnica")return base+`\nCrie a técnica "${nome}" da obra "${obra}". ${nota}\nFormato: {"nome","obra","tipo","potencia","custo","temas","efeito"}`;
- if(tipo==="franquia")return base+`\nCrie a franquia "${nome}". ${nota}\nFormato: {"obra","refino","justificativa","personagens":[até 4 fichas no formato ${ficha}]}`;
+ if(tipo==="tecnica"){const c=P[sgAlvo]||{},has=sgAlvo?kitOf(c,sgAlvo).map(t=>t.n):[];return base+`\nCrie técnicas para ${c.n||nome} (${c.w||""}), que já está no site com Hexis ${c.id?fmt(sPot(c)):"?"}. Ele já tem: ${has.join(", ")||"quase nada"}. ${obra?`Inclua a técnica "${obra}". `:"Crie de 4 a 6 técnicas que façam sentido para ele: as que são só dele e as comuns da obra que ele também usa. "}Não repita as que ele já tem. ${nota}
+Tipos: f = golpe físico, k = energia/ataque à distância, d = defesa, c = cura, t = transformação, u = suporte. Potência 5-100 (dano relativo; 90+ só para golpes finais), custo 0-100 (% da energia). Temas: 1 a 3 palavras entre ${Object.keys(CL).map(x=>x.toLowerCase()).join(", ")}, corpo, lâmina, ki, cosmo, espaço, mente, maldição, natureza, animal, metal, explosão, selo. Efeito: um de ${FXL.filter(Boolean).join(", ")} ou "".
+Formato: {"tecnicas":[{"nome","tipo","potencia","custo","temas","efeito"}]}`}
+ if(tipo==="franquia")return base+`\nA obra é "${nome}" (${obra||"obra"}). Escolha os ${sgQt} personagens mais importantes e fortes dela e monte a ficha de cada um. ${nota}\nFormato: {"obra","refino","justificativa","personagens":[${sgQt} fichas no formato ${ficha}]}`;
  return base+`\nCrie a ficha de "${nome}" da obra "${obra}". ${nota}\nFormato: ${ficha.replace('"obra",','"obra","refino",')}`}
 function alphaView(al){if(!al)return "";const cv=(c,r)=>{const o={id:"alpha",w:al.obra,c:"#c58bff",t:c.t,a:c.a,h:c.h,r:r||2,l:c.l,x:c.x,k:[]};return `<div class="alc"><b>${esc(c.n)}</b><span class="cap">Tellus ${fmt(sTel(o))} · Aether ${fmt(sAet(o))} · Hexis base ${fmt(sBase(o))}${c.fo?` · forma ${esc(c.fo.n)}`:""}</span><span class="cap">${[...c.l,...[...c.x].map(k=>NAR[k]?NAR[k].k:"")].filter(Boolean).map(esc).join(" · ")||"sem Leis nem condições"}</span>${c.k.length?`<span class="cap">Técnicas: ${c.k.map(t=>esc(t.n)).join(", ")}</span>`:""}</div>`};
- return `<div class="alpha"><span class="alb">Alpha · rascunho da IA, ainda será revisado</span>${al.tipo==="tecnica"&&al.tec?`<div class="alc"><b>${esc(al.tec.n)}</b><span class="cap">${esc(al.obra)} · potência ${al.tec.p} · custo ${al.tec.c}% · ${esc(al.tec.tg)}${al.tec.fx?" · "+esc(al.tec.fx):""}</span></div>`:al.tipo==="franquia"?`<p class="cap">${esc(al.obra)} · Refino ${fmt(al.r)}${al.por?" · "+esc(al.por):""}</p>${al.chars.map(c=>cv(c,al.r)).join("")}`:cv(al.c,al.r)}</div>`}
-ores.addEventListener("click",async e=>{const pb=e.target.closest("#ospub");if(pb){const st=document.getElementById("osst");if(!sgAlpha||!sgAlpha.c)return;
-  const nn=normN(sgAlpha.c.n);const ex=allIds().find(id=>normN(P[id].n)===nn);if(ex){st.innerHTML=`${esc(P[ex].n)} já está no site${P[ex].alpha?" como alpha. Abra o perfil dele para mandar uma correção.":"."}`;return}
-  pb.disabled=true;pb.textContent="Publicando…";try{const id=await alphaPost(alphaData(sgAlpha));await dbLoad();pb.textContent="No site ✓";const cid=id&&P["db_"+id]?"db_"+id:allIds().find(i=>normN(P[i].n)===nn);
-   st.innerHTML=`Pronto: ${esc(sgAlpha.c.n)} já pode batalhar e ser comparado, com a etiqueta alpha.${cid?` <button type="button" class="btn" data-prof="${cid}">Abrir o perfil</button>`:""}`}catch(err){pb.disabled=false;pb.textContent="Colocar no site agora (alpha)";st.textContent="Não deu para publicar agora. Tente de novo mais tarde."}return}
- const tb=e.target.closest("#sgtipo [data-t]");if(tb){sgTipo=tb.dataset.t;sgAlpha=null;const nm=document.getElementById("osnome").value;document.getElementById("osf").outerHTML=sugForm(nm);return}
- if(!e.target.closest("#osai"))return;const b=e.target.closest("#osai"),st=document.getElementById("osst"),nome=document.getElementById("osnome").value.trim(),obra=(document.getElementById("osobra")||{}).value||"",nota=document.getElementById("osnota").value.trim();
- if(nome.length<2){st.textContent="Escreva o nome primeiro.";return}if(badName(nome)||badName(obra)||badName(nota)){st.textContent="A sugestão tem uma ofensa que não é permitida aqui.";return}
- b.disabled=true;st.textContent="A IA está montando o rascunho…";
- try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),40000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:alphaPrompt(sgTipo,nome,obra.trim(),nota)}]}),signal:ctl.signal});clearTimeout(tm);
-  const tx=await r.text(),m=tx.match(/\{[\s\S]*\}/);sgAlpha=alphaClean(sgTipo,m?JSON.parse(m[0]):null,nome,obra.trim());if(!sgAlpha)throw 0;
-  document.getElementById("osalpha").innerHTML=alphaView(sgAlpha)+(sgTipo==="personagem"&&DBOK?`<div class="gact"><button type="button" class="btn pri" id="ospub">Colocar no site agora (alpha)</button></div>`:"");st.textContent=sgTipo==="personagem"?"Rascunho pronto. Você pode colocar ele no site agora, como alpha, ou só enviar a sugestão.":"Rascunho pronto. Se estiver bom, envie a sugestão com ele."}
- catch(err){st.textContent="A IA gratuita não respondeu agora. Você pode enviar a sugestão sem a versão alpha."}b.disabled=false});
-
-ores.addEventListener("submit",async e=>{if(e.target.id!=="osf")return;e.preventDefault();const st=document.getElementById("osst"),nome=document.getElementById("osnome").value.trim().slice(0,40),obra=((document.getElementById("osobra")||{}).value||"").trim().slice(0,40),nota=document.getElementById("osnota").value.trim().slice(0,280);
- if(nome.length<2){st.textContent="Escreva o nome.";return}
- if(badName(nome)||badName(obra)||badName(nota)){st.textContent="A sugestão tem uma ofensa que não é permitida aqui.";return}
- if(sgTipo!=="franquia"&&!obra){st.textContent="Diga de qual obra é.";return}
+ return `<div class="alpha"><span class="alb">Alpha · rascunho da IA, ainda será revisado</span>${al.tipo==="tecnica"&&al.tecs?al.tecs.map(t=>`<div class="alc"><b>${esc(t.n)}</b><span class="cap">${TKN[t.k]||t.k} · potência ${t.p} · custo ${t.c}% · ${esc(t.tg)}${t.fx?" · "+esc(t.fx):""}</span></div>`).join(""):al.tipo==="franquia"?`<p class="cap">${esc(al.obra)} · Refino ${fmt(al.r)}${al.por?" · "+esc(al.por):""}</p>${al.chars.map(c=>cv(c,al.r)).join("")}`:cv(al.c,al.r)}</div>`}
+const sgbox=document.getElementById("sgbox"),sgnav=document.getElementById("sgnav");let sgAlvo="",sgQt=5;
+const TKN={f:"Golpe",k:"Energia",d:"Defesa",c:"Cura",t:"Transformação",u:"Suporte"};
+function sgShow(t){if(t==="forca"){document.getElementById("sgvote").scrollIntoView({behavior:"smooth"});oq.focus({preventScroll:true});return}
+ sgTipo=t;sgAlpha=null;sgnav.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));sgbox.innerHTML=sugForm("")}
+sgnav.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)sgShow(b.dataset.t)});
+const findChar=n=>{const nn=normN(n);return allIds().find(id=>normN(P[id].n)===nn)||allIds().find(id=>normN(P[id].n).includes(nn))};
+async function askAI(prompt){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),50000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:prompt}]}),signal:ctl.signal});clearTimeout(tm);const tx=await r.text(),m=tx.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}
+sgbox.addEventListener("click",async e=>{const st=document.getElementById("osst");
+ const pb=e.target.closest("#ospub");if(pb){if(!sgAlpha)return;pb.disabled=true;pb.textContent="Publicando…";
+  try{if(sgAlpha.tipo==="tecnica"){const c=P[sgAlvo];await alphaPost({n:"Técnicas de "+c.n,kind:"tec",alvo:sgAlvo,alvoN:c.n,w:c.w,alpha:1,tecs:sgAlpha.tecs,ia:document.getElementById("osnota").value.trim().slice(0,280)});await dbLoad();
+    st.innerHTML=`Pronto: ${sgAlpha.tecs.length} técnicas alpha entraram para ${esc(c.n)}. <button type="button" class="btn" data-prof="${esc(sgAlvo)}">Abrir o perfil</button>`}
+   else{const list=sgAlpha.tipo==="franquia"?sgAlpha.chars:[sgAlpha.c];let n=0,skip=[];for(const ch of list){if(findChar(ch.n)&&normN(P[findChar(ch.n)].n)===normN(ch.n)){skip.push(ch.n);continue}await alphaPost(alphaData({obra:sgAlpha.obra,r:sgAlpha.r,c:ch,ia:""}));n++}await dbLoad();
+    st.textContent=`Pronto: ${n} personagem${n===1?"":"s"} alpha no site, já lutando.${skip.length?" Já existiam: "+skip.join(", ")+".":""}`}
+   pb.textContent="No site ✓"}catch(err){pb.disabled=false;pb.textContent="Colocar no site (alpha)";st.textContent="Não deu para publicar agora. Tente de novo mais tarde."}return}
+ const b=e.target.closest("#osai");if(!b)return;const nome=document.getElementById("osnome").value.trim(),obra=((document.getElementById("osobra")||{}).value||(document.getElementById("osmid")||{}).value||"").trim(),nota=document.getElementById("osnota").value.trim();
+ if(nome.length<2){st.textContent="Escreva o nome primeiro.";return}if(badName(nome)||badName(obra)||badName(nota)){st.textContent="Tem uma ofensa que não é permitida aqui.";return}
+ if(sgTipo==="tecnica"){sgAlvo=findChar(nome);if(!sgAlvo){st.textContent="Esse personagem ainda não está no site. Sugira ele na aba Personagem.";return}}
+ if(sgTipo==="franquia")sgQt=+document.getElementById("osqt").value||5;
+ b.disabled=true;st.textContent=sgTipo==="franquia"?"A IA está montando o elenco… pode levar até um minuto.":"A IA está trabalhando…";
+ try{sgAlpha=alphaClean(sgTipo,await askAI(alphaPrompt(sgTipo,nome,obra,nota)),nome,sgTipo==="tecnica"?(P[sgAlvo]||{}).w:obra);if(!sgAlpha)throw 0;
+  if(sgTipo==="tecnica"){const has=new Set(kitOf(P[sgAlvo],sgAlvo).map(t=>normN(t.n)));sgAlpha.tecs=sgAlpha.tecs.filter(t=>!has.has(normN(t.n)));if(!sgAlpha.tecs.length)throw 0}
+  document.getElementById("osalpha").innerHTML=alphaView(sgAlpha)+(DBOK?`<div class="gact"><button type="button" class="btn pri" id="ospub">Colocar no site (alpha)</button></div>`:"");
+  st.textContent="Pronto. Se gostou, coloque no site: entra com a etiqueta alpha e pode ser corrigido depois."}
+ catch(err){st.textContent="A IA gratuita não respondeu direito agora. Tente de novo em instantes."}b.disabled=false});
+sgbox.addEventListener("submit",async e=>{if(e.target.id!=="osf")return;e.preventDefault();const st=document.getElementById("osst"),nome=document.getElementById("osnome").value.trim().slice(0,40),obra=((document.getElementById("osobra")||{}).value||(document.getElementById("osmid")||{}).value||"").trim().slice(0,40),nota=document.getElementById("osnota").value.trim().slice(0,280);
+ if(nome.length<2){st.textContent="Escreva o nome.";return}if(badName(nome)||badName(obra)||badName(nota)){st.textContent="Tem uma ofensa que não é permitida aqui.";return}
+ if(sgTipo==="personagem"&&!obra){st.textContent="Diga de qual obra é.";return}
  if(MYS.includes(sgTipo+":"+normN(nome))){st.textContent="Você já enviou essa sugestão. Obrigado!";return}
  const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;st.textContent="Enviando…";
- const row={nome,obra:obra||nome,nota},post=body=>fetch(DBCFG.url+"/rest/v1/sugestoes",{method:"POST",headers:{...dbH(),Prefer:"return=minimal"},body:JSON.stringify(body)});
- try{let r=await post({...row,tipo:sgTipo,alpha:sgAlpha});if(!r.ok&&r.status===400)r=await post({...row,nota:(nota+(sgTipo!=="personagem"?" ["+sgTipo+"]":"")).slice(0,280)});if(!r.ok)throw 0;
-  MYS.push(sgTipo+":"+normN(nome));try{localStorage.setItem("hxSugs",JSON.stringify(MYS))}catch(err){}SUGS.unshift({nome,obra:obra||nome});sgAlpha=null;opLists();
-  e.target.outerHTML=`<div class="card osf"><h3>Sugestão enviada</h3><p class="cap">${esc(SUGT[sgTipo])} "${esc(nome)}" entrou na fila. Ela é revisada antes de entrar no Hexis.</p></div>`}
+ try{const r=await fetch(DBCFG.url+"/rest/v1/sugestoes",{method:"POST",headers:{...dbH(),Prefer:"return=minimal"},body:JSON.stringify({nome,obra:obra||nome,nota,tipo:sgTipo,alpha:sgAlpha})});if(!r.ok)throw 0;
+  MYS.push(sgTipo+":"+normN(nome));try{localStorage.setItem("hxSugs",JSON.stringify(MYS))}catch(err){}SUGS.unshift({nome,obra:obra||nome});opLists();st.textContent="Sugestão enviada. Obrigado!"}
  catch(err){btn.disabled=false;st.textContent="Não deu para enviar agora. Tente de novo mais tarde."}});
+sgShow("personagem");
+/* ===== adições alpha: tela de revisão ===== */
+let alTab="chars";const allist=document.getElementById("allist"),alnav=document.getElementById("alnav");
+const alChars=()=>allIds().map(id=>P[id]).filter(c=>c&&c.alpha&&c.src);
+const nums=(arr,cls)=>arr.map((v,i)=>`<input type="number" min="1" max="100" value="${v}" data-${cls}="${i}" aria-label="${cls} ${i+1}">`).join("");
+function alDraw(){alnav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===alTab));const C=alChars();
+ if(alTab==="obras"){const g={};C.forEach(c=>(g[c.w]=g[c.w]||[]).push(c));const k=Object.keys(g).sort();allist.innerHTML=k.length?k.map(w=>`<div class="card alr"><div><b>${esc(w)}</b><span class="cap">${g[w].length} personagem${g[w].length>1?"s":""} · Refino ${fmt(g[w][0].r)}</span></div><span class="cap">${g[w].map(c=>esc(c.n)).join(", ")}</span><div class="gact"><button type="button" class="btn" data-alw="${esc(w)}">Ver personagens</button></div></div>`).join(""):`<p class="cap">Nenhuma obra alpha ainda.</p>`;return}
+ if(alTab==="chars"||alTab==="leis"){const L=alW?C.filter(c=>c.w===alW):C;
+  allist.innerHTML=(alW?`<p class="cap">Obra: <b>${esc(alW)}</b> · <button type="button" class="lnk" data-alw="">ver todas</button></p>`:"")+(L.length?L.map(c=>alTab==="leis"?`<div class="card alr"><div><b>${esc(c.n)}</b><span class="cap">${esc(c.w)}</span></div><label>Leis<input data-f="l" value="${esc(c.l.join(", "))}" placeholder="${esc(LAWS.slice(0,4).join(", "))}…"></label><label>Condições e feito<input data-f="x" value="${esc(c.x)}" title="${esc(Object.entries(NAR).map(([k,v])=>k+" = "+v.k).join(" · "))}"></label><span class="cap">${[...c.x].map(k=>NAR[k]?NAR[k].k:"").filter(Boolean).map(esc).join(" · ")||"sem condições"}</span>${alAct(c.id)}</div>`
+   :`<div class="card alr" data-aid="${esc(c.id)}"><div><b>${esc(c.n)}</b><span class="cap">${esc(c.w)} · Hexis ${fmt(sPot(c))}${c.ia?" · pedido: "+esc(c.ia):""}</span></div>
+   <div class="alnum"><span>Tellus</span>${nums(c.t,"t")}</div><div class="alnum"><span>Aether</span>${nums(c.a,"a")}</div>
+   <div class="alnum"><span>Hyper</span><input type="number" min="1" max="100" value="${c.h}" data-f="h"><span>Refino</span><input type="number" min=".5" max="5" step=".5" value="${c.r}" data-f="r"></div>
+   <span class="cap">Técnicas: ${kitOf(c,c.id).map(t=>esc(t.n)).join(", ")}</span>${alAct(c.id)}</div>`).join(""):`<p class="cap">Nenhum personagem alpha ainda.</p>`);
+  allist.querySelectorAll(".alr").forEach((el,i)=>{if(!el.dataset.aid)el.dataset.aid=L[i].id});return}
+ allist.innerHTML=TALPHA.length?TALPHA.map((d,i)=>`<div class="card alr" data-ti="${i}"><div><b>${esc(d.alvoN||d.alvo)}</b><span class="cap">${esc(d.w||"")}${d.ia?" · pedido: "+esc(d.ia):""}</span></div>
+  ${d.tecs.map((t,j)=>`<div class="altec" data-j="${j}"><input data-g="n" value="${esc(t.n)}" maxlength="40"><select data-g="k">${Object.entries(TKN).map(([k,l])=>`<option value="${k}"${k===t.k?" selected":""}>${l}</option>`).join("")}</select><label>Pot.<input type="number" data-g="p" min="5" max="100" value="${t.p}"></label><label>Custo<input type="number" data-g="c" min="0" max="100" value="${t.c}"></label><select data-g="fx">${FXL.map(f=>`<option${f===t.fx?" selected":""}>${f}</option>`).join("")}</select></div>`).join("")}
+  <div class="gact"><button type="button" class="btn pri" data-alts>Salvar revisão</button><button type="button" class="btn" data-alth>Ocultar</button><button type="button" class="btn" data-altc>Copiar para o código</button></div></div>`).join(""):`<p class="cap">Nenhuma técnica alpha ainda.</p>`}
+let alW="";const alAct=id=>`<div class="gact"><button type="button" class="btn pri" data-als>Salvar revisão</button><button type="button" class="btn" data-alh>Ocultar</button><button type="button" class="btn" data-alc>Copiar para o código</button><button type="button" class="btn" data-prof="${esc(id)}">Perfil</button></div>`;
+alnav.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){alTab=b.dataset.v;alDraw()}});
+const alCode=c=>{const id=normN(c.n).replace(/[^a-z0-9]/g,"").slice(0,16);return ` ["${id}","${c.n}","${c.w}","${c.c}",[${c.t}],[${c.a}],${c.h},${JSON.stringify(c.l)},"${c.x}"],\n`+(c.src.kt||[]).map(t=>`["${t.n}","${t.k}",${t.p},${t.c},0,"${t.tg}","${t.fx||""}","${id}"],`).join("\n")};
+const copy=(t,b)=>{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiado ✓"},()=>{prompt("Copie:",t)})};
+allist.addEventListener("click",async e=>{const w=e.target.closest("[data-alw]");if(w){alW=w.dataset.alw;alTab="chars";alDraw();return}
+ const row=e.target.closest(".alr");if(!row)return;
+ if(row.dataset.ti!=null){const d=TALPHA[+row.dataset.ti];const tecs=[...row.querySelectorAll(".altec")].map(x=>{const g=k=>x.querySelector(`[data-g=${k}]`).value;return {...d.tecs[+x.dataset.j],n:g("n").slice(0,40),k:g("k"),p:cl(g("p"),5,100),c:cl(g("c"),0,100),fx:g("fx")}});
+  const b=e.target.closest("[data-alts],[data-alth],[data-altc]");if(!b)return;
+  if(b.matches("[data-altc]")){copy(tecs.map(t=>`["${t.n}","${t.k}",${t.p},${t.c},0,"${t.tg}","${t.fx||""}","${d.alvo}"],`).join("\n"),b);return}
+  const {rowId,...rest}=d;b.disabled=true;try{await alphaPost({...rest,tecs,root:d.root,...(b.matches("[data-alth]")?{oculto:1}:{})});await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent="Falhou"}return}
+ const c=P[row.dataset.aid];const b=e.target.closest("[data-als],[data-alh],[data-alc]");if(!c||!b)return;
+ if(b.matches("[data-alc]")){copy(alCode(c),b);return}
+ const g=k=>{const el=row.querySelector(`[data-f=${k}]`);return el?el.value:null},arr=k=>[...row.querySelectorAll(`[data-${k}]`)].map(x=>cl(x.value,1,100));
+ const nd={...c.src,root:+c.src.root>0?+c.src.root:c.rowId};
+ if(alTab==="chars"){nd.t=arr("t");nd.a=arr("a");nd.h=cl(g("h"),1,100);nd.r=Math.max(.5,Math.min(5,+g("r")||2))}
+ else{nd.l=String(g("l")||"").split(",").map(x=>x.trim()).filter(x=>LAWD[x]).slice(0,2);nd.x=String(g("x")||"").replace(/[^a-z0-9]/gi,"").slice(0,6)}
+ if(b.matches("[data-alh]"))nd.oculto=1;
+ b.disabled=true;try{await alphaPost(nd);await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent="Falhou"}});
+/* ===== imagem da internet ao passar o mouse (Wikipédia, sem chave) ===== */
+const peek=document.createElement("div");peek.className="hxpeek";peek.hidden=true;document.body.append(peek);const PKC={};let pkT=0,pkKey="";
+async function pkImg(q){if(q in PKC)return PKC[q];const u="https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch="+encodeURIComponent(q)+"&prop=pageimages&piprop=thumbnail&pithumbsize=420&pilicense=any";
+ try{const j=await (await fetch(u)).json(),p=j.query&&Object.values(j.query.pages)[0];PKC[q]=p&&p.thumbnail?{src:p.thumbnail.source,t:p.title}:null}catch(e){PKC[q]=null}return PKC[q]}
+const pkNames=()=>{const m={};allIds().forEach(id=>{const c=P[id];if(c)m[c.n]=c});return m};let PKN=null,PKW=null;
+function pkFind(el){PKN=PKN||pkNames();if(!PKW){PKW=new Set(Object.values(PKN).map(c=>c.w))}
+ if(el.closest(".av")){let a=el.closest(".av");for(let i=0;i<5&&a;i++,a=a.parentElement){for(const n of a.querySelectorAll("b,h3,.bnm,.pxn,strong,span")){const t=n.textContent.trim();if(PKN[t])return {q:t+" "+PKN[t].w,cap:t,sub:PKN[t].w}}}return null}
+ if(el.children.length)return null;const t=el.textContent.trim(),w=t.split(" · ").find(x=>PKW.has(x));return w&&w.length<40?{q:w,cap:w,sub:""}:null}
+document.addEventListener("mouseover",e=>{if(matchMedia("(hover:none)").matches)return;const el=e.target;const f=el.closest&&pkFind(el);if(!f){return}
+ const key=f.q;if(key===pkKey)return;pkKey=key;clearTimeout(pkT);const x=e.clientX,y=e.clientY;
+ pkT=setTimeout(async()=>{const im=await pkImg(f.q);if(pkKey!==key||!im)return;peek.innerHTML=`<img src="${esc(im.src)}" alt=""><b>${esc(f.cap)}</b>${f.sub?`<span>${esc(f.sub)}</span>`:""}`;
+  const W=240;peek.style.left=Math.min(innerWidth-W-12,Math.max(12,x+16))+"px";peek.style.top=Math.min(innerHeight-360,Math.max(12,y-40))+"px";peek.hidden=false;peek.classList.remove("on");void peek.offsetWidth;peek.classList.add("on")},380)});
+document.addEventListener("mouseout",e=>{const f=e.target.closest&&(e.target.closest(".av")||e.target);if(!e.relatedTarget||!f.contains(e.relatedTarget)){pkKey="";clearTimeout(pkT);peek.hidden=true}});
+addEventListener("scroll",()=>{peek.hidden=true;pkKey=""},{passive:true});
+/* ===== assistente no canto: leva para as sugestões ===== */
+const hint=document.createElement("aside");hint.className="hxhint";hint.hidden=true;hint.innerHTML=`<button type="button" class="hxx" aria-label="Fechar">×</button><p>Sentiu falta de uma técnica ou personagem? Achou alguém forte ou fraco demais?</p><button type="button" class="btn pri" id="hxgo">Sugerir</button>`;document.body.append(hint);
+let hintT=0,hintOff=false;try{hintOff=sessionStorage.getItem("hxHint")==="0"}catch(e){}
+function hintRoute(p){clearTimeout(hintT);hint.hidden=true;if(hintOff||!["batalha","personagens","perfil","tecnicas","ranking","torneio"].includes(p))return;
+ hintT=setTimeout(()=>{const go=hint.querySelector("#hxgo");go.textContent=p==="perfil"&&P[profId]?"Sugerir técnicas para "+P[profId].n:"Sugerir";go.dataset.c=p==="perfil"?profId:"";hint.hidden=false},9000)}
+hint.addEventListener("click",e=>{if(e.target.closest(".hxx")){hint.hidden=true;hintOff=true;try{sessionStorage.setItem("hxHint","0")}catch(x){}return}
+ const g=e.target.closest("#hxgo");if(!g)return;hint.hidden=true;const cid=g.dataset.c;go("opiniao");sgShow(cid?"tecnica":"personagem");if(cid&&P[cid])document.getElementById("osnome").value=P[cid].n;scrollTo(0,0)});
+addEventListener("hashchange",()=>hintRoute(decodeURIComponent(location.hash.slice(1)).split("/")[0]));hintRoute(decodeURIComponent(location.hash.slice(1)).split("/")[0]);
 oq.addEventListener("input",opSearch);
 function opLists(){const os=document.getElementById("osug"),ov=document.getElementById("ovot");
  const g={};SUGS.forEach(x=>{const k=normN(x.nome);if(!g[k])g[k]={n:x.nome,o:{},c:0};g[k].c++;g[k].o[x.obra]=(g[k].o[x.obra]||0)+1});
