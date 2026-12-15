@@ -3963,8 +3963,9 @@ allist.addEventListener("click",async e=>{const w=e.target.closest("[data-alw]")
  b.disabled=true;try{await alphaPost(nd);await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent="Falhou"}});
 /* ===== imagem da internet ao passar o mouse (Wikipédia, sem chave) ===== */
 const peek=document.createElement("div");peek.className="hxpeek";peek.hidden=true;document.body.append(peek);const PKC={};let pkT=0,pkKey="";
+const PKEN={"A Verdade":"Truth","Pai (Homúnculo)":"Father","Mulher-Maravilha":"Wonder Woman","Homem-Aranha":"Spider-Man","Homem de Ferro":"Iron Man","Capitão América":"Captain America","Lanterna Verde":"Green Lantern","Coringa":"Joker","Feiticeira Escarlate":"Scarlet Witch","Doutor Estranho":"Doctor Strange","Bob Esponja":"SpongeBob SquarePants","Patrick Estrela":"Patrick Star","Sandy Bochechas":"Sandy Cheeks","Pato Donald":"Donald Duck","Pateta":"Goofy","Princesa Peach":"Princess Peach","Rei Dedede":"King Dedede","Barba Branca":"Whitebeard","Mestre Oogway":"Master Oogway","Tigresa":"Tigress","Thor (God of War)":"Thor","Treinador Pokémon":"Pokémon Trainer","Aldeão":"Villager","Mark Grayson":"Invincible","Bob Esponja":"SpongeBob","Pai":"Father"};
 async function pkImg(q0,kind){const key=q0+"|"+(kind||"");if(key in PKC)return PKC[key];
- const nm=kind==="c"?q0.split("|")[0]:q0,w=kind==="c"?String(q0.split("|")[1]||"").replace(nm,"").trim():"";
+ const nm0=kind==="c"?q0.split("|")[0]:q0,nm=PKEN[nm0]||nm0,w=kind==="c"?String(q0.split("|")[1]||"").replace(nm0,"").trim():"";
  const L=[],add=u=>{if(u&&!L.includes(u)&&L.length<3)L.push(u)};
  const J=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch(e){return null}};
  /* só aceita página cujo título tem o nome (ou a obra) que procuramos */
