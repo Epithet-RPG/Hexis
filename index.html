@@ -3963,14 +3963,29 @@ allist.addEventListener("click",async e=>{const w=e.target.closest("[data-alw]")
  b.disabled=true;try{await alphaPost(nd);await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent="Falhou"}});
 /* ===== imagem da internet ao passar o mouse (Wikipédia, sem chave) ===== */
 const peek=document.createElement("div");peek.className="hxpeek";peek.hidden=true;document.body.append(peek);const PKC={};let pkT=0,pkKey="";
-async function pkImg(q0,kind){const key=q0+"|"+(kind||"");const q=kind==="c"?q0.split("|")[1]:q0;if(key in PKC)return PKC[key];const L=[],add=u=>{if(u&&!L.includes(u)&&L.length<3)L.push(u)};
+async function pkImg(q0,kind){const key=q0+"|"+(kind||"");if(key in PKC)return PKC[key];
+ const nm=kind==="c"?q0.split("|")[0]:q0,w=kind==="c"?String(q0.split("|")[1]||"").replace(nm,"").trim():"";
+ const L=[],add=u=>{if(u&&!L.includes(u)&&L.length<3)L.push(u)};
  const J=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch(e){return null}};
- const wiki=async(host,qq)=>{const j=await J("https://"+host+(host.includes("fandom")?"/api.php?":"/w/api.php?")+"action=query&format=json&origin=*&generator=search&gsrlimit=6&gsrsearch="+encodeURIComponent(qq)+"&prop=pageimages&piprop=thumbnail&pithumbsize=480&pilicense=any");(j&&j.query?Object.values(j.query.pages).sort((x,y)=>x.index-y.index):[]).forEach(p=>p.thumbnail&&add(p.thumbnail.source))};
- if(kind==="c"){const nm=q0.split("|")[0];await wiki("vsbattles.fandom.com",nm);}
- await wiki("en.wikipedia.org",q);
- if(L.length<3){const nm=kind==="c"?q0.split("|")[0]:q;const j=await J("https://api.jikan.moe/v4/"+(kind==="c"?"characters":"anime")+"?limit=3&q="+encodeURIComponent(nm.slice(0,60)));(j&&j.data||[]).forEach(d=>{const i=d.images&&(d.images.webp||d.images.jpg);add(i&&(i.large_image_url||i.image_url))})}
- if(L.length<3){const j=await J("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch="+encodeURIComponent(q)+"&prop=imageinfo&iiprop=url&iiurlwidth=480");(j&&j.query?Object.values(j.query.pages).sort((x,y)=>x.index-y.index):[]).forEach(p=>{const i=p.imageinfo&&p.imageinfo[0];if(i&&/\.(jpe?g|png|webp)$/i.test(i.url))add(i.thumburl||i.url)})}
- if(L.length<3)await wiki("pt.wikipedia.org",q);
+ /* só aceita página cujo título tem o nome (ou a obra) que procuramos */
+ const key0=normN(nm).split(" ").filter(x=>x.length>1),ok=t=>{const n=normN(t||"");return key0.length&&key0.every(k=>n.includes(k))};
+ const api=h=>"https://"+h+(h.includes("fandom")?"/api.php?":"/w/api.php?")+"action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=480&pilicense=any&";
+ const pages=j=>j&&j.query&&j.query.pages?Object.values(j.query.pages).filter(p=>!p.missing).sort((x,y)=>(x.index||0)-(y.index||0)):[];
+ const exact=async(h,titles)=>{pages(await J(api(h)+"titles="+encodeURIComponent(titles.join("|")))).forEach(p=>p.thumbnail&&ok(p.title)&&add(p.thumbnail.source))};
+ const search=async(h,q)=>{pages(await J(api(h)+"generator=search&gsrlimit=8&gsrsearch="+encodeURIComponent(q))).forEach(p=>p.thumbnail&&ok(p.title)&&add(p.thumbnail.source))};
+ if(kind==="c"){
+  await exact("vsbattles.fandom.com",[nm,`${nm} (${w})`]);
+  if(L.length<3)await search("vsbattles.fandom.com",`${nm} ${w}`);
+  if(L.length<3)await exact("en.wikipedia.org",[`${nm} (${w})`,`${nm} (character)`]);
+  if(L.length<3)await search("en.wikipedia.org",`${nm} ${w} character`);
+  if(L.length<3){const j=await J("https://api.jikan.moe/v4/characters?limit=8&q="+encodeURIComponent(nm.slice(0,60)));(j&&j.data||[]).filter(d=>ok(d.name)||ok(d.name_kanji)).forEach(d=>{const i=d.images&&(d.images.webp||d.images.jpg);add(i&&(i.image_url))})}
+  if(L.length<3)await search("pt.wikipedia.org",`${nm} ${w}`);
+ }else{
+  await exact("en.wikipedia.org",[nm,`${nm} (franchise)`,`${nm} (manga)`,`${nm} (video game)`]);
+  if(L.length<3)await search("en.wikipedia.org",nm);
+  if(L.length<3){const j=await J("https://api.jikan.moe/v4/anime?limit=6&q="+encodeURIComponent(nm.slice(0,60)));(j&&j.data||[]).filter(d=>ok(d.title)||ok(d.title_english)).forEach(d=>{const i=d.images&&(d.images.webp||d.images.jpg);add(i&&(i.large_image_url||i.image_url))})}
+  if(L.length<3)await search("pt.wikipedia.org",nm);
+ }
  PKC[key]=L.length?L:null;return PKC[key]}
 const pkNames=()=>{const m={};allIds().forEach(id=>{const c=P[id];if(c)m[c.n]=c});return m};let PKN=null,PKW=null;
 function pkFind(el){PKN=PKN||pkNames();if(!PKW){PKW=new Set(Object.values(PKN).map(c=>c.w))}
