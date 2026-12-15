@@ -136,16 +136,14 @@ begin
 end $$;
 
 create or replace function public.hx_apostar(rodada_id bigint, lado int, valor int) returns jsonb language plpgsql security definer set search_path = public as $$
-declare u uuid := auth.uid(); r record; s int; lim int;
+declare u uuid := auth.uid(); r record; s int;
 begin
   if u is null then raise exception 'Entre na sua conta para palpitar.'; end if;
   select * into r from rodadas where id = rodada_id;
   if r is null or now() >= r.fecha then raise exception 'Os palpites desta rodada já fecharam.'; end if;
   if lado not in (0,1) then raise exception 'Lado inválido.'; end if;
   select saldo into s from perfis where id = u for update;
-  lim := greatest(10, least(1000, floor(s * .2)::int));
   if valor < 10 then raise exception 'O palpite mínimo é 10 Fragmentos.'; end if;
-  if valor > lim then raise exception 'O máximo agora é % Fragmentos (20%% do saldo, até 1.000).', lim; end if;
   if valor > s then raise exception 'Saldo insuficiente.'; end if;
   insert into palpites(uid, rodada, lado, valor, odd) values (u, rodada_id, lado, valor, case when lado = 0 then r.odd_a else r.odd_b end);
   update perfis set saldo = saldo - valor where id = u;

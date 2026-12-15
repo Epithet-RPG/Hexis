@@ -40,7 +40,7 @@ Meta de saúde: um jogador ativo ganha uns 300 a 500 ◆ por dia, e um buff méd
   - `p` é a chance de vitória, calculada com 500 simulações já com a condição aplicada;
   - odd = `0,95 / p`, limitada entre 1,05 e 15;
   - um azarão com 8% de chance paga 11,9×.
-- **Limite de aposta:** 20% do saldo ou 1.000 ◆, o que for menor. Ninguém zera tudo numa rodada só.
+- **Limite de aposta:** nenhum além do saldo (mínimo 10 ◆). Pode apostar tudo.
 - **Resultado no servidor:** o resultado sai de uma semente secreta do servidor. Se saísse de um cálculo no navegador, daria para descobrir o vencedor antes.
 
 ## 3. Arena às cegas (contra quem decora os valores)
