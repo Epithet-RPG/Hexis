@@ -894,6 +894,8 @@ body.opopen{overflow:hidden}
 .tform[data-tf=gigante] .av{transform:scale(1.1);transition:transform .4s cubic-bezier(.2,1.5,.4,1)}.tform[data-tf=gigante] .av>.tfx{background:radial-gradient(circle,color-mix(in srgb,var(--tc) 50%,transparent),transparent 70%);animation:tfpulse 1.6s ease-in-out infinite}
 @keyframes tfsteam{0%{transform:translateY(6px);opacity:.3}50%{opacity:.9}100%{transform:translateY(-14px) scale(1.15);opacity:0}}
 .tpick[hidden]{display:none!important}.tview{scrollbar-width:none!important}.tview::-webkit-scrollbar{display:none}
+.hxpeek{pointer-events:auto!important}.hxpeek b{margin-top:0!important}.hxpeek .pkims{margin-top:8px}.hxpeek img{cursor:zoom-in;transition:filter .15s}.hxpeek img:hover{filter:brightness(1.15)}
+.pkbig{position:fixed;inset:0;z-index:130;display:grid;place-items:center;align-content:center;gap:10px;background:#000c;backdrop-filter:blur(4px);cursor:zoom-out;animation:pkin .25s ease}.pkbig[hidden]{display:none}.pkbig img{max-width:min(90vw,720px);max-height:80vh;border-radius:16px;box-shadow:0 30px 80px #000}
 </style>
 </head>
 <body>
@@ -3943,18 +3945,30 @@ allist.addEventListener("click",async e=>{const w=e.target.closest("[data-alw]")
  b.disabled=true;try{await alphaPost(nd);await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent="Falhou"}});
 /* ===== imagem da internet ao passar o mouse (Wikipédia, sem chave) ===== */
 const peek=document.createElement("div");peek.className="hxpeek";peek.hidden=true;document.body.append(peek);const PKC={};let pkT=0,pkKey="";
-async function pkImg(q){if(q in PKC)return PKC[q];const u="https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6&gsrsearch="+encodeURIComponent(q)+"&prop=pageimages&piprop=thumbnail&pithumbsize=360&pilicense=any";
- try{const j=await (await fetch(u)).json(),ps=j.query?Object.values(j.query.pages).sort((a,b)=>a.index-b.index):[];const L=[...new Set(ps.filter(p=>p.thumbnail).map(p=>p.thumbnail.source))].slice(0,3);PKC[q]=L.length?L:null}catch(e){PKC[q]=null}return PKC[q]}
+async function pkImg(q0,kind){const key=q0+"|"+(kind||"");const q=kind==="c"?q0.split("|")[1]:q0;if(key in PKC)return PKC[key];const L=[],add=u=>{if(u&&!L.includes(u)&&L.length<3)L.push(u)};
+ const J=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch(e){return null}};
+ const wiki=async(host,qq)=>{const j=await J("https://"+host+"/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6&gsrsearch="+encodeURIComponent(qq)+"&prop=pageimages&piprop=thumbnail&pithumbsize=480&pilicense=any");(j&&j.query?Object.values(j.query.pages).sort((x,y)=>x.index-y.index):[]).forEach(p=>p.thumbnail&&add(p.thumbnail.source))};
+ await wiki("en.wikipedia.org",q);
+ if(L.length<3){const nm=kind==="c"?q0.split("|")[0]:q;const j=await J("https://api.jikan.moe/v4/"+(kind==="c"?"characters":"anime")+"?limit=3&q="+encodeURIComponent(nm.slice(0,60)));(j&&j.data||[]).forEach(d=>{const i=d.images&&(d.images.webp||d.images.jpg);add(i&&(i.large_image_url||i.image_url))})}
+ if(L.length<3){const j=await J("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch="+encodeURIComponent(q)+"&prop=imageinfo&iiprop=url&iiurlwidth=480");(j&&j.query?Object.values(j.query.pages).sort((x,y)=>x.index-y.index):[]).forEach(p=>{const i=p.imageinfo&&p.imageinfo[0];if(i&&/\.(jpe?g|png|webp)$/i.test(i.url))add(i.thumburl||i.url)})}
+ if(L.length<3)await wiki("pt.wikipedia.org",q);
+ PKC[key]=L.length?L:null;return PKC[key]}
 const pkNames=()=>{const m={};allIds().forEach(id=>{const c=P[id];if(c)m[c.n]=c});return m};let PKN=null,PKW=null;
 function pkFind(el){PKN=PKN||pkNames();if(!PKW){PKW=new Set(Object.values(PKN).map(c=>c.w))}
- const cd=el.closest("[data-cid]");if(cd&&P[cd.dataset.cid]&&el.closest(".mini,.av,.wn b")){const c=P[cd.dataset.cid];return {q:c.n+" "+c.w,cap:c.n,sub:c.w}}
- if(el.closest(".av,.mini")){let a=el.closest(".av,.mini");for(let i=0;i<5&&a;i++,a=a.parentElement){for(const sel of ["h1",".bnm,.arn",".pxn,h2,h3",".wn b,b,strong"]){for(const n of a.querySelectorAll(sel)){if(n.closest(".av,.mini,.hxpeek"))continue;const t=n.textContent.trim().replace(/ \(.*\)$/,"");if(PKN[t])return {q:t+" "+PKN[t].w,cap:t,sub:PKN[t].w}}}}return null}
+ const cd=el.closest("[data-cid]");if(cd&&P[cd.dataset.cid]&&el.closest(".mini,.av,.wn b")){const c=P[cd.dataset.cid];return {q:c.n+" "+c.w,cap:c.n,sub:c.w,k:"c",nm:c.n}}
+ if(el.closest(".av,.mini")){let a=el.closest(".av,.mini");for(let i=0;i<5&&a;i++,a=a.parentElement){for(const sel of ["h1",".bnm,.arn",".pxn,h2,h3",".wn b,b,strong"]){for(const n of a.querySelectorAll(sel)){if(n.closest(".av,.mini,.hxpeek"))continue;const t=n.textContent.trim().replace(/ \(.*\)$/,"");if(PKN[t])return {q:t+" "+PKN[t].w,cap:t,sub:PKN[t].w,k:"c",nm:t}}}}return null}
  if(el.children.length)return null;const t=el.textContent.trim(),w=t.split(" · ").find(x=>PKW.has(x));if(w&&w.length<40){el.classList.add("pkw");return {q:w,cap:w,sub:""}}return null}
-document.addEventListener("mouseover",e=>{if(matchMedia("(hover:none)").matches)return;const el=e.target;const f=el.closest&&pkFind(el);if(!f){return}
+document.addEventListener("mouseover",e=>{if(matchMedia("(hover:none)").matches)return;const el=e.target;if(el.closest&&el.closest(".hxpeek,.pkbig"))return;const f=el.closest&&pkFind(el);if(!f){return}
  const key=f.q;if(key===pkKey)return;pkKey=key;clearTimeout(pkT);const x=e.clientX,y=e.clientY;
- pkT=setTimeout(async()=>{const im=await pkImg(f.q);if(pkKey!==key||!im)return;peek.innerHTML=`<div class="pkims n${im.length}">${im.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div><b>${esc(f.cap)}</b>${f.sub?`<span>${esc(f.sub)}</span>`:""}`;
+ pkT=setTimeout(async()=>{const im=await pkImg(f.k==="c"?f.nm+"|"+f.q:f.q,f.k);if(pkKey!==key||!im)return;peek.innerHTML=`<b>${esc(f.cap)}</b>${f.sub?`<span>${esc(f.sub)}</span>`:""}<div class="pkims n${im.length}">${im.map(u=>`<img src="${esc(u)}" alt="Ampliar" title="Clique para ampliar">`).join("")}</div>`;
   const W=300;peek.style.left=Math.min(innerWidth-W-12,Math.max(12,x+16))+"px";peek.style.top=Math.min(innerHeight-360,Math.max(12,y-40))+"px";peek.hidden=false;peek.classList.remove("on");void peek.offsetWidth;peek.classList.add("on")},380)});
-document.addEventListener("mouseout",e=>{const f=e.target.closest&&(e.target.closest(".av")||e.target);if(!e.relatedTarget||!f.contains(e.relatedTarget)){pkKey="";clearTimeout(pkT);peek.hidden=true}});
+let pkH=0;const pkHide=()=>{pkH=setTimeout(()=>{pkKey="";clearTimeout(pkT);peek.hidden=true},260)};
+document.addEventListener("mouseout",e=>{if(peek.contains(e.target)){if(!peek.contains(e.relatedTarget))pkHide();return}const f=e.target.closest&&(e.target.closest(".av")||e.target);if(!e.relatedTarget||!f.contains(e.relatedTarget))pkHide()});
+peek.addEventListener("mouseenter",()=>clearTimeout(pkH));
+document.addEventListener("mouseover",e=>{if(e.target.closest&&e.target.closest(".av,.mini,.pkw"))clearTimeout(pkH)},true);
+const pkBig=document.createElement("div");pkBig.className="pkbig";pkBig.hidden=true;document.body.append(pkBig);
+peek.addEventListener("click",e=>{const im=e.target.closest("img");if(!im)return;pkBig.innerHTML=`<img src="${esc(im.src)}" alt=""><span class="cap">Clique para fechar</span>`;pkBig.hidden=false;peek.hidden=true;pkKey=""});
+pkBig.addEventListener("click",()=>pkBig.hidden=true);addEventListener("keydown",e=>{if(e.key==="Escape")pkBig.hidden=true});
 addEventListener("scroll",()=>{peek.hidden=true;pkKey=""},{passive:true});
 /* ===== assistente no canto: leva para as sugestões ===== */
 const hint=document.createElement("aside");hint.className="hxhint";hint.hidden=true;hint.innerHTML=`<button type="button" class="hxx" aria-label="Fechar">×</button><p>Sentiu falta de uma técnica ou personagem? Achou alguém forte ou fraco demais?</p><button type="button" class="btn pri" id="hxgo">Sugerir</button>`;document.body.append(hint);
