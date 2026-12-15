@@ -3085,10 +3085,10 @@ Responda SOMENTE com JSON válido, sem texto extra, neste formato:
 Regras: cada número vai de -1 a 1 (o quanto as respostas puxam aquele atributo para baixo ou para cima). "leis": até 3 nomes exatamente desta lista: ${LAWS.join(", ")}. "elemento": um destes ou null: ${ELS.join(", ")}. "raca": um destes ou null: ${RACES.map(r=>r[0]).join(", ")}. "cor_aura": cor hexadecimal #rrggbb que combine com a personalidade. "epiteto": título curto e épico em português, de 2 a 4 palavras.`;
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
  try{
-  const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:prompt}]}),signal:ctl.signal});
-  if(!r.ok)throw 0;
-  const txt=await r.text(),m=txt.match(/\{[\s\S]*\}/);if(!m)throw 0;
-  const j=JSON.parse(m[0]),num=v=>clamp(Number(v)||0,-1,1);
+  const j=await askAI(prompt);if(!j)throw 0;
+
+
+  const num=v=>clamp(Number(v)||0,-1,1);
   const tv=j.tellus||{},av=j.aether||{};
   return {src:"ia",t:["durabilidade","forca","velocidade","instinto","folego","capacidade"].map(k=>num(tv[k])),a:["aura","impacto","impeto","ressonancia","fluxo","dominio"].map(k=>num(av[k])),h:num(j.hyper),
    laws:(Array.isArray(j.leis)?j.leis:[]).filter(l=>LAWD[l]).slice(0,3),el:ELS.includes(j.elemento)?j.elemento:null,race:RACES.some(x=>x[0]===j.raca)?j.raca:null,
@@ -3561,8 +3561,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("#alfxgo");
  const key="hxFix_"+c.id,today=new Date().toISOString().slice(0,10);let n=0;try{const v=JSON.parse(localStorage.getItem(key)||"{}");n=v.d===today?v.n:0}catch(x){}
  if(n>=3){st.textContent="Você já pediu 3 reavaliações deste personagem hoje. Tente amanhã.";return}
  b.disabled=true;st.textContent="A IA está conferindo…";
- try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:fixPrompt(c,nota)}]}),signal:ctl.signal});clearTimeout(tm);
-  const tx=await r.text(),m=tx.match(/\{[\s\S]*\}/),j=m?JSON.parse(m[0]):null;if(!j||!j.decisao)throw 0;
+ try{const j=await askAI(fixPrompt(c,nota),sec=>{st.textContent=sec>1?`A IA gratuita está ocupada. Tentando de novo em ${sec} s…`:"A IA está conferindo…"});
+  if(!j||!j.decisao)throw 0;
   try{localStorage.setItem(key,JSON.stringify({d:today,n:n+1}))}catch(x){}
   const motivo=String(j.motivo||"").slice(0,240);
   if(j.decisao!=="corrigido"||!j.ficha){st.innerHTML=`<b>Mantido.</b> ${esc(motivo||"A ficha já segue a régua do Hexis.")}`;b.disabled=false;return}
@@ -3897,10 +3897,18 @@ function sgShow(t){if(t==="forca"){document.getElementById("sgvote").scrollIntoV
  sgTipo=t;sgAlpha=null;sgnav.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));sgbox.innerHTML=sugForm("")}
 sgnav.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)sgShow(b.dataset.t)});
 const findChar=n=>{const nn=normN(n);return allIds().find(id=>normN(P[id].n)===nn)||allIds().find(id=>normN(P[id].n).includes(nn))};
-/* a IA gratuita aceita 1 pedido a cada ~45 s por rede: espera e tenta de novo sozinha */
-async function askAI(prompt,onWait){for(let tent=0;tent<4;tent++){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:prompt}]}),signal:ctl.signal});clearTimeout(tm);const tx=await r.text();
- if(r.status===402||r.status===429||/FREE_LIMIT|rate.?limit/i.test(tx)){const m=tx.match(/after (\d+)\s*s/i);let sec=Math.min(60,(m?+m[1]:45)+2);while(sec>0){if(onWait)onWait(sec);await new Promise(z=>setTimeout(z,1000));sec--}continue}
- const m=tx.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}throw new Error("limite")}
+/* IA gratuita sem chave: vários atendentes em sequência; se todos pedirem espera, conta o tempo e tenta de novo */
+const AIS=[
+ {n:"pollinations",go:(p,sg)=>fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:p}]}),signal:sg}),txt:t=>t},
+ {n:"pollinations-openai",go:(p,sg)=>fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"user",content:p}]}),signal:sg}),txt:t=>{try{return JSON.parse(t).choices[0].message.content}catch(e){return t}}},
+ {n:"pollinations-get",go:(p,sg)=>fetch("https://text.pollinations.ai/"+encodeURIComponent(p.slice(0,5500))+"?json=true",{signal:sg}),txt:t=>t},
+ {n:"llm7",go:(p,sg)=>fetch("https://api.llm7.io/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"default",messages:[{role:"user",content:p}]}),signal:sg}),txt:t=>{try{return JSON.parse(t).choices[0].message.content}catch(e){return t}}}];
+const isLimit=(r,t)=>r.status===402||r.status===429||r.status>=500||/FREE_LIMIT|rate.?limit|quota|allowance/i.test(t);
+async function askAI(prompt,onWait){for(let volta=0;volta<3;volta++){let espera=45;
+  for(const ai of AIS){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);const r=await ai.go(prompt,ctl.signal);clearTimeout(tm);const raw=await r.text();
+    if(isLimit(r,raw)){const m=raw.match(/after (\d+)\s*s/i);if(m)espera=Math.min(espera,+m[1]+2);continue}
+    const tx=ai.txt(raw),m=String(tx).match(/\{[\s\S]*\}/);if(!m)continue;const j=JSON.parse(m[0]);if(j&&!j.error)return j}catch(e){}}
+  for(let sec=espera;sec>0;sec--){if(onWait)onWait(sec);await new Promise(z=>setTimeout(z,1000))}}throw new Error("limite")}
 sgbox.addEventListener("click",async e=>{const st=document.getElementById("osst");
  const pb=e.target.closest("#ospub");if(pb){if(!sgAlpha)return;pb.disabled=true;pb.textContent="Publicando…";
   try{if(sgAlpha.tipo==="tecnica"){const ids=sgAlvo?[sgAlvo]:sgAlpha.quem,c=P[ids[0]];await alphaPost({n:"Técnicas de "+ids.map(i=>P[i].n).join(", "),kind:"tec",alvo:ids[0],alvos:ids,alvoN:ids.map(i=>P[i].n).join(", "),w:c.w,alpha:1,tecs:sgAlpha.tecs,ia:document.getElementById("osnota").value.trim().slice(0,280)});await dbLoad();
