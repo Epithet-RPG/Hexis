@@ -492,9 +492,10 @@ svg text{font-family:Geist,sans-serif}
 #blog li.heal b{color:#2ee88a}
 #blog li.end{background:linear-gradient(90deg,rgba(127,243,255,.07),rgba(197,139,255,.08),rgba(255,122,200,.07));font-weight:600}
 @keyframes bin{from{opacity:0;transform:translateY(4px)}}
-.brules{margin-top:16px;padding:14px 18px}
-.brules summary{cursor:pointer;font-weight:600}
-.brules ul{margin:10px 0 0;padding-left:18px;color:#c9c9d2;font-size:14px;line-height:1.6}
+.brules{margin:56px auto 0;max-width:640px;text-align:center}
+.brules summary{cursor:pointer;list-style:none;display:inline-block;font-size:13px;color:var(--mute);padding:6px 10px;border-radius:8px}.brules summary::-webkit-details-marker{display:none}.brules summary:hover{color:var(--ink)}.brules[open] summary{color:var(--ink)}
+.brules ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:#c9c9d2;font-size:14px;line-height:1.6}
+.blog:not(:has(li)){display:none}.bempty{margin:0;padding:18px;text-align:center;color:var(--mute);font-size:14px}.blog:has(li)+.bempty{display:none}
 @media(max-width:620px){.bpick{grid-template-columns:minmax(0,1fr)}.bvs{justify-self:center}.bctl .btn{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#blog li{animation:none}.bfil{transition:none}}
 .logo{width:28px;height:28px;overflow:visible;animation:lhue 9s ease-in-out infinite,lflt 4.5s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(127,243,255,.5))}
@@ -1005,7 +1006,7 @@ body.opopen{overflow:hidden}
   <div class="codds" id="codds" aria-live="polite"></div>
   <div class="bctl"><button type="button" class="btn pri" id="bgo">Simular luta</button><button type="button" class="btn" id="bskip" hidden>Pular para o fim</button><button type="button" class="btn" id="b100" hidden>Simular 100 lutas</button><div class="rbox" title="Alternar o tipo de luta"><button type="button" class="psw" role="switch" aria-checked="true" aria-label="Luta pura"><i></i></button><span class="rbt"><b>Pura</b><small>só Tellus e Aether</small></span><button type="button" class="rinfo" data-info="Luta pura" aria-label="O que é luta pura?">?</button></div><div class="seg speed" id="bspd" role="group" aria-label="Velocidade"><button type="button" data-v="1700">Lento</button><button type="button" data-v="1050">Normal</button><button type="button" data-v="550">Rápido</button></div></div>
   <div class="bstats" id="bstats"></div>
-  <div class="seg btabs" id="btabs" role="tablist" aria-label="Painel"><button type="button" role="tab" data-t="cmp" aria-selected="true">Comparativo</button><button type="button" role="tab" data-t="log" aria-selected="false">Registro do combate <span class="cap" id="bturn"></span></button></div>
+  <div class="seg btabs" id="btabs" role="tablist" aria-label="Painel"><button type="button" role="tab" data-t="log" aria-selected="false">Registro do combate <span class="cap" id="bturn"></span></button><button type="button" role="tab" data-t="cmp" aria-selected="true">Comparativo</button></div>
   <div class="bpane" id="bpCmp" role="tabpanel"><section class="card hexp" id="hexp">
     <div class="bar0">
       <div class="bar0l"><div class="seg sys" id="segSys" role="group" aria-label="Sistema">
@@ -1023,8 +1024,8 @@ body.opopen{overflow:hidden}
     <div class="tbl" id="tbl"></div>
   </section>
   <div class="gauges" id="gs"></div></div>
-  <div class="bpane" id="bpLog" role="tabpanel" hidden><div class="card blog"><ol id="blog"></ol></div>
-  <details class="card brules"><summary>Como a simulação calcula</summary>
+  <div class="bpane" id="bpLog" role="tabpanel" hidden><div class="card blog"><ol id="blog"></ol></div><p class="bempty">Os turnos aparecem aqui assim que a luta começar.</p></div>
+  <details class="brules" id="brules"><summary>Como a luta é calculada</summary>
     <ul>
       <li><b>O Hexis manda.</b> Cada ponto de Hexis a mais vira mais dano e mais acerto. Os atributos dizem onde o lutador é bom, não o tamanho dele.</li>
       <li><b>Forma</b>: sem se transformar, luta um pouco abaixo do ápice; ao se transformar, chega ao Hexis completo. Forma gasta energia a cada turno.</li>
@@ -1032,7 +1033,7 @@ body.opopen{overflow:hidden}
       <li><b>Leis e condições</b> têm efeitos próprios: crise, regeneração, escalada, protagonista que se recusa a cair. Quem é de fogo não queima.</li>
       <li>Cada luta tem sorte (dia bom, dia ruim, críticos). Após 40 turnos, vence quem tiver mais vida em proporção.</li>
     </ul>
-  </details></div>
+  </details>
 </main>
 
 <main class="wrap page" data-page="criar">
@@ -3302,6 +3303,7 @@ const SPD1=1050;let bSpd=1050;try{bSpd=+(localStorage.getItem("hxSpd")||1050)||1
 function arDraw(){BA.draw(bget(0),bget(1))}
 function bRender(){if(bTimer)return;bCard(bfa,0);bCard(bfb,1);arDraw()}
 function bTab(t){document.querySelectorAll("#btabs [data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.getElementById("bpCmp").hidden=t!=="cmp";document.getElementById("bpLog").hidden=t!=="log";if(t==="cmp")hexPanel()}
+{const d=document.getElementById("brules");new IntersectionObserver(es=>{if(!es[0].isIntersecting&&d.open)d.open=false}).observe(d)}
 document.getElementById("btabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)bTab(b.dataset.t)});
 function pSync(){document.querySelectorAll(".rbox").forEach(b=>{b.querySelector(".psw").setAttribute("aria-checked",PUREM);b.querySelector(".rbt b").textContent=PUREM?"Pura":"Completa";b.querySelector(".rbt small").textContent=PUREM?"só Tellus e Aether":"com Leis e Condições"})}
 document.addEventListener("click",e=>{const bx=e.target.closest(".rbox");if(!bx||e.target.closest(".rinfo"))return;PUREM=!PUREM;try{localStorage.setItem("hxPure",PUREM?"1":"0")}catch(x){}st.pure=PUREM;rPure=PUREM;bPure=PUREM;pSync();closePop();render();listRoster();bStop();bRender()});
