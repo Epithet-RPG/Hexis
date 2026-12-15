@@ -896,8 +896,8 @@ body.opopen{overflow:hidden}
 .tpick[hidden]{display:none!important}.tview{scrollbar-width:none!important}.tview::-webkit-scrollbar{display:none}
 .hxpeek{pointer-events:auto!important}.hxpeek b{margin-top:0!important}.hxpeek .pkims{margin-top:8px}.hxpeek img{cursor:zoom-in;transition:filter .15s}.hxpeek img:hover{filter:brightness(1.15)}
 .pkbig{position:fixed;inset:0;z-index:130;display:grid;place-items:center;align-content:center;gap:10px;background:#000c;backdrop-filter:blur(4px);cursor:zoom-out;animation:pkin .25s ease}.pkbig[hidden]{display:none}.pkbig img{max-width:min(90vw,720px);max-height:80vh;border-radius:16px;box-shadow:0 30px 80px #000}
-.wpair.done::after{border-color:var(--p)!important;border-width:2.5px;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--p) 60%,transparent))}.ws.win{box-shadow:inset 0 0 0 2px var(--fc),0 0 14px color-mix(in srgb,var(--fc) 35%,transparent)}
-.wc{position:relative}.tln{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}.wcol{position:relative;z-index:1}.wpair::after{display:none!important}.tln .tlw{filter:drop-shadow(0 0 4px currentColor)}
+.wpair.done::after{border-color:var(--p)!important;border-width:2.5px;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--p) 60%,transparent))}.ws.win{box-shadow:inset 0 0 0 1.5px var(--fc),0 0 6px color-mix(in srgb,var(--fc) 18%,transparent)}
+.wc{position:relative}.tln{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}.wcol{position:relative;z-index:1}.wpair::after{display:none!important}.tln .tlw{filter:drop-shadow(0 0 2px color-mix(in srgb,currentColor 45%,transparent))}
 .tview #brk .wc{gap:34px}.tview #brk{width:calc(var(--bw,1100px) + 120px)!important}
 </style>
 </head>
@@ -3599,13 +3599,13 @@ function wslot(id,r,i,opt){const c=id&&P[id];const sc=opt.score;
  return `<button type="button" class="ws${opt.sel?" sel":""}${opt.st?" "+opt.st:""}${opt.lock?" lk":""}" style="--fc:${c.c}" data-cid="${esc(id)}" data-r="${r}" data-i="${i}"${opt.lock?' aria-disabled="true"':""}>${mini(c)}<span class="wn"><b>${esc(c.n)}</b><small>${tLV[id]?`<i class="buff">▲ ${tLV[id].buff}%</i> `:""}${esc(c.w)}</small></span><b class="wh pg">${fmt(sPot(tLV[id]||c))}</b>${sc!=null?`<em>${sc}</em>`:""}</button>`}
 /* traços da chave: cada dupla liga na vaga seguinte; o caminho do vencedor fica na cor dele */
 function tLines(){const wc=brk.querySelector(".wc");if(!wc||!wc.offsetWidth)return;const o=wc.getBoundingClientRect(),W=wc.scrollWidth,H=wc.scrollHeight;let p="";
- const seg=(d,col,w)=>{p+=`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"${w>1.5?' class="tlw"':""}/>`};
+ const seg=(d,col,w)=>{p+=`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"${w>1.5?` class="tlw" style="color:${col}"`:""}/>`};
  wc.querySelectorAll(".wpair:not(.fin)").forEach(pr=>{const sl=pr.querySelectorAll(".ws");if(sl.length<2)return;const r=+sl[0].dataset.r,m=+sl[0].dataset.i>>1,tg=wc.querySelector(`.ws[data-r="${r+1}"][data-i="${m}"]`);if(!tg)return;
   const rr=!!pr.closest(".wcol.rr"),b=[...sl].map(x=>x.getBoundingClientRect()),t=tg.getBoundingClientRect();
   const ex=rr?b[0].left-o.left:b[0].right-o.left,tx=rr?t.right-o.left:t.left-o.left,xm=(ex+tx)/2,ys=b.map(x=>x.top-o.top+x.height/2),yt=t.top-o.top+t.height/2;
   const wi=sl[0].classList.contains("win")?0:sl[1].classList.contains("win")?1:-1,dim="rgba(255,255,255,.16)",wc2=wi>=0?getComputedStyle(sl[wi]).getPropertyValue("--fc").trim():"";
-  ys.forEach((y,i)=>{if(i!==wi)seg(`M${ex} ${y}H${xm}V${yt}`,dim,1.2)});seg(`M${xm} ${yt}H${tx}`,wi>=0?wc2:dim,wi>=0?3:1.2);
-  if(wi>=0)seg(`M${ex} ${ys[wi]}H${xm}V${yt}H${tx}`,wc2,3)});
+  ys.forEach((y,i)=>{if(i!==wi)seg(`M${ex} ${y}H${xm}V${yt}`,dim,1.2)});seg(`M${xm} ${yt}H${tx}`,wi>=0?wc2:dim,wi>=0?2:1.2);
+  if(wi>=0)seg(`M${ex} ${ys[wi]}H${xm}V${yt}H${tx}`,wc2,2)});
  let sv=wc.querySelector("svg.tln");if(!sv){wc.insertAdjacentHTML("afterbegin",'<svg class="tln" aria-hidden="true"></svg>');sv=wc.querySelector("svg.tln")}
  sv.setAttribute("width",W);sv.setAttribute("height",H);sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=p}
 addEventListener("resize",()=>requestAnimationFrame(tLines));
