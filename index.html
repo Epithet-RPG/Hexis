@@ -3897,7 +3897,10 @@ function sgShow(t){if(t==="forca"){document.getElementById("sgvote").scrollIntoV
  sgTipo=t;sgAlpha=null;sgnav.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));sgbox.innerHTML=sugForm("")}
 sgnav.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)sgShow(b.dataset.t)});
 const findChar=n=>{const nn=normN(n);return allIds().find(id=>normN(P[id].n)===nn)||allIds().find(id=>normN(P[id].n).includes(nn))};
-async function askAI(prompt){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),50000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:prompt}]}),signal:ctl.signal});clearTimeout(tm);const tx=await r.text(),m=tx.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}
+/* a IA gratuita aceita 1 pedido a cada ~45 s por rede: espera e tenta de novo sozinha */
+async function askAI(prompt,onWait){for(let tent=0;tent<4;tent++){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);const r=await fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:prompt}]}),signal:ctl.signal});clearTimeout(tm);const tx=await r.text();
+ if(r.status===402||r.status===429||/FREE_LIMIT|rate.?limit/i.test(tx)){const m=tx.match(/after (\d+)\s*s/i);let sec=Math.min(60,(m?+m[1]:45)+2);while(sec>0){if(onWait)onWait(sec);await new Promise(z=>setTimeout(z,1000));sec--}continue}
+ const m=tx.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}throw new Error("limite")}
 sgbox.addEventListener("click",async e=>{const st=document.getElementById("osst");
  const pb=e.target.closest("#ospub");if(pb){if(!sgAlpha)return;pb.disabled=true;pb.textContent="Publicando…";
   try{if(sgAlpha.tipo==="tecnica"){const ids=sgAlvo?[sgAlvo]:sgAlpha.quem,c=P[ids[0]];await alphaPost({n:"Técnicas de "+ids.map(i=>P[i].n).join(", "),kind:"tec",alvo:ids[0],alvos:ids,alvoN:ids.map(i=>P[i].n).join(", "),w:c.w,alpha:1,tecs:sgAlpha.tecs,ia:document.getElementById("osnota").value.trim().slice(0,280)});await dbLoad();
@@ -3913,7 +3916,7 @@ sgbox.addEventListener("click",async e=>{const st=document.getElementById("osst"
    if(!sgAlvo||ex.o.includes(sgAlvo)||ex.o.includes("*")&&P[sgAlvo]&&UNI[P[sgAlvo].w]===ex.src){st.textContent=`${ex.n} já existe no site${own?" (usada por "+own+")":""}.`;return}}}}
  if(sgTipo==="franquia")sgQt=+document.getElementById("osqt").value||5;
  b.disabled=true;st.textContent=sgTipo==="franquia"?"A IA está montando o elenco… pode levar até um minuto.":"A IA está trabalhando…";
- try{sgAlpha=alphaClean(sgTipo,await askAI(alphaPrompt(sgTipo,nome,obra,nota)),nome,sgTipo==="tecnica"?(P[sgAlvo]||{}).w:obra);if(!sgAlpha)throw 0;
+ try{sgAlpha=alphaClean(sgTipo,await askAI(alphaPrompt(sgTipo,nome,obra,nota),sec=>{st.textContent=sec>1?`A IA gratuita atende um pedido por vez. Sua vez em ${sec} s…`:"A IA está trabalhando…"}),nome,sgTipo==="tecnica"?(P[sgAlvo]||{}).w:obra);if(!sgAlpha)throw 0;
   if(sgTipo==="tecnica"){if(sgAlvo){const has=new Set(kitOf(P[sgAlvo],sgAlvo).map(t=>normN(t.n)));sgAlpha.tecs=sgAlpha.tecs.filter(t=>!has.has(normN(t.n)))}else{sgAlpha.tecs=sgAlpha.tecs.filter(t=>!TBYN[t.n]);if(!sgAlpha.quem.length)throw 0}if(!sgAlpha.tecs.length)throw 0}
   document.getElementById("osalpha").innerHTML=alphaView(sgAlpha)+(sgAlpha.quem&&sgAlpha.quem.length&&!sgAlvo?`<p class="cap">Vai para: ${sgAlpha.quem.map(i=>esc(P[i].n)).join(", ")}</p>`:"")+(DBOK?`<div class="gact"><button type="button" class="btn pri" id="ospub">Colocar no site (alpha)</button></div>`:"");
   st.textContent="Pronto. Se gostou, coloque no site: entra com a etiqueta alpha e pode ser corrigido depois."}
