@@ -133,8 +133,8 @@ begin
         select * into A from (select * from hx_base order by hexis asc limit greatest(3, n * 35 / 100)) z order by random() limit 1;
         select * into B from (select * from hx_base order by hexis desc limit greatest(3, n * 35 / 100)) z where id <> A.id order by random() limit 1;
         gap := B.hexis - A.hexis;
-        xa := round(gap * (.33 + random() * .12), 1);   -- buff no mais fraco
-        xb := -round(gap * (.33 + random() * .12), 1);  -- nerf no mais forte
+        xa := round((gap * (.33 + random() * .12))::numeric, 1);   -- buff no mais fraco
+        xb := -round((gap * (.33 + random() * .12))::numeric, 1);  -- nerf no mais forte
       end if;
       c := floor(random() * 5)::int;
       fa := round((random() * 3 - 1.5)::numeric, 2); fb := round((random() * 3 - 1.5)::numeric, 2);
