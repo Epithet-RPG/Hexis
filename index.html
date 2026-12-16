@@ -921,6 +921,8 @@ body.opopen{overflow:hidden}
 .rlhb #codds,.rlhb #bstats,.rlhb #bpCmp,.rlhb #b100{display:none!important}.rlhb .bf2>*:not(:first-child){filter:blur(7px);pointer-events:none;user-select:none}
 .card.pc.rlhc>*:not(.hd2){filter:blur(7px);pointer-events:none;user-select:none}
 .rlhp #prof>*:not(.pfh):not([data-rlh]){display:none!important}.rlhp .pfh .pills{filter:blur(7px)}
+.ajg{font:500 12px Geist,sans-serif;font-style:normal;color:#c58bff;padding-left:7px;margin-left:2px;border-left:1px solid rgba(255,255,255,.14);white-space:nowrap}.acct .anm{max-width:160px}
+@media(max-width:700px){.ajg{display:none}}
 </style>
 </head>
 <body>
@@ -4102,11 +4104,11 @@ async function api(path,opt={}){const t=await ecoTok(),h={apikey:DBCFG.key,"Cont
  if(!r.ok){const e=new Error(j&&(j.message||j.msg)||("Erro "+r.status));e.status=r.status;throw e}return j}
 const rpc=(fn,body)=>api("/rest/v1/rpc/"+fn,{method:"POST",body:JSON.stringify(body||{})});
 async function ecoPerf(){if(!ECO.s){ECO.perf=null;ecoHead();return}
- try{const j=await api(`/rest/v1/perfis?id=eq.${ECO.s.uid}&select=*`);ECO.perf=j&&j[0]||null}catch(e){if(e.status===401){ecoSave(null)}ECO.perf=null}ecoHead()}
+ try{const j=await api(`/rest/v1/perfis?id=eq.${ECO.s.uid}&select=*`);ECO.perf=j&&j[0]||null;const ab=await api(`/rest/v1/palpites?select=valor&uid=eq.${ECO.s.uid}&pago=is.null`).catch(()=>[]);ECO.jogo=(ab||[]).reduce((t,x)=>t+(+x.valor||0),0)}catch(e){if(e.status===401){ecoSave(null)}ECO.perf=null}ecoHead()}
 /* cabeçalho */
 const acct=document.getElementById("acct"),amenu=document.getElementById("amenu");
 function ecoHead(){const p=ECO.perf;
- acct.innerHTML=ECO.s?`<span class="afr"><svg><use href="#i-frag"/></svg><b>${p?fmtF(p.saldo):"…"}</b></span><span class="anm">${p?esc(p.apelido):"Conta"}</span>`:`<svg class="aic"><use href="#i-user"/></svg><span class="anm">Entrar</span>`;
+ acct.innerHTML=ECO.s?`<span class="afr"><svg><use href="#i-frag"/></svg><b>${p?fmtF(p.saldo):"…"}</b>${ECO.jogo?`<i class="ajg" title="Fragmentos em palpites abertos (já descontados do saldo)">+${fmtF(ECO.jogo)} em jogo</i>`:""}</span><span class="anm">${p?esc(p.apelido):"Conta"}</span>`:`<svg class="aic"><use href="#i-user"/></svg><span class="anm">Entrar</span>`;
  acct.setAttribute("aria-label",ECO.s?"Minha conta":"Entrar ou criar conta");
  const hoje=new Date().toISOString().slice(0,10),pode=p&&p.ultimo_diario!==hoje;
  document.getElementById("amHead").innerHTML=ECO.s&&p?`<b>${esc(p.apelido)}</b><span><svg><use href="#i-frag"/></svg>${fmtF(p.saldo)} Fragmentos</span><small>${p.acertos} acertos · ${p.erros} erros · ${fmtF(p.pontos)} pontos</small>`:`<b>Sem conta</b><small>Entre para guardar Fragmentos e palpitar.</small>`;
