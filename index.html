@@ -899,6 +899,20 @@ body.opopen{overflow:hidden}
 .wpair.done::after{border-color:var(--p)!important;border-width:2.5px;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--p) 60%,transparent))}.ws.win{box-shadow:inset 0 0 0 1.5px var(--fc),0 0 6px color-mix(in srgb,var(--fc) 18%,transparent)}
 .wc{position:relative}.tln{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}.wcol{position:relative;z-index:1}.wpair::after{display:none!important}.tln .tlw{filter:drop-shadow(0 0 2px color-mix(in srgb,currentColor 45%,transparent))}
 .tview #brk .wc{gap:34px}.tview #brk{width:calc(var(--bw,1100px) + 120px)!important}
+.rlmodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 12px}.rlmodes:empty{display:none}
+.rlmodes button{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.03));color:var(--mute);display:grid;gap:3px;cursor:pointer;min-width:0}
+.rlmodes button b{color:var(--ink,#fff);font-size:14px;display:flex;align-items:center;gap:6px}.rlmodes button span{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlmodes button[aria-selected="true"]{border-color:color-mix(in srgb,#c58bff 60%,transparent);background:linear-gradient(180deg,rgba(197,139,255,.12),transparent)}
+.rldot{width:6px;height:6px;border-radius:50%;background:#7ff3ff;display:inline-block}
+.rlaj{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;justify-self:center}.rlaj.up{color:#7ff3ff;background:rgba(127,243,255,.1)}.rlaj.dn{color:#ff7ac8;background:rgba(255,122,200,.1)}
+@media(max-width:560px){.rlmodes{grid-template-columns:1fr}}
+.rl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rl3c{display:grid;gap:10px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.015);min-width:0}
+.rl3c header{display:grid;gap:2px;text-align:center}.rl3c header b{font-size:15px}.rlcond3{font-size:12px;color:#c58bff;margin-top:2px}
+.rl3c .rlv{grid-template-columns:1fr;gap:6px}.rl3c .rlvs{font-size:12px;padding:0;text-align:center}
+.rl3c .rlc{padding:10px;gap:4px}.rl3c .rlc .av{width:40px;height:40px}.rl3c .rlc h3{font-size:15px}.rl3c .rlt{display:none}
+.rlpm{margin-bottom:10px}
+@media(max-width:900px){.rl3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1033,7 +1047,7 @@ body.opopen{overflow:hidden}
 
 <main class="wrap page" data-page="relampago">
   <h1 class="pt">Arena Relâmpago</h1>
-  <p class="lead">Uma luta nova a cada 5 minutos. Os números ficam escondidos: palpite pelo que você conhece dos personagens.</p>
+  <p class="lead">Três lutas novas a cada 5 minutos. Os números ficam escondidos: palpite pelo que você conhece dos personagens.</p>
   <div class="card rlbox" id="rlBox"></div>
   <div class="rlgrid"><div class="card rlprev" id="rlPrev" hidden></div><div class="card rlmine"><div class="blh"><b>Seus palpites</b></div><ol id="rlHist"><p class="cap">Entre na sua conta para palpitar.</p></ol></div></div>
 </main>
@@ -4117,31 +4131,43 @@ authD.querySelector("form").addEventListener("submit",async e=>{e.preventDefault
 /* ===== Arena Relâmpago ===== */
 const CONDS=[["Campo aberto","Nada muda. Vence quem é melhor."],["Supressão de energia","Aether −6%. Técnicas de energia rendem menos."],["Terreno brutal","Tellus +4%. Força física pesa mais."],["Tempestade de Aether","Aether +6%. Quem domina energia cresce."],["Gravidade intensa","Tellus −4%. Corpos pesados sofrem."]];
 const condW=c=>[[0,0],[0,-.06],[.04,0],[0,.06],[-.04,0]][c]||[0,0];
-let RL={cur:null,prev:null,off:0,mine:null,busy:false,replay:null},rlTimer=null;
+let RL={cur:null,prev:null,off:0,mine:null,busy:false,replay:null,all:[],prevs:[],mines:[],k:(()=>{try{return +(localStorage.getItem("hxRlK")||0)}catch(e){return 0}})()},rlTimer=null;
+const RLM=[["Mesmo nível","Lutadores de força parecida"],["Aleatória","Qualquer um contra qualquer um"],["Equalizada","O fraco ganha buff, o forte leva nerf"]];
+const rlMode=r=>r&&r.modo!=null?+r.modo:1,rlModes=null;
+function rlPick(){const all=RL.all.length?RL.all:[RL.cur].filter(Boolean);RL.cur=all.find(r=>rlMode(r)===RL.k)||all[0]||null;
+ const pv=RL.prevs.find(r=>rlMode(r)===RL.k)||RL.prevs[0]||null;if(pv&&(!RL.prev||RL.prev.id!==pv.id)){RL.prev=pv;RL.replay=null}
+ RL.mine=RL.cur&&RL.mines.find(x=>x.rodada===RL.cur.id)||null;
+ if(rlModes)rlModes.innerHTML=RL.all.length>1?RL.all.map(r=>{const m=rlMode(r),bet=RL.mines.some(x=>x.rodada===r.id);return `<button type="button" role="tab" data-m="${m}" aria-selected="${m===RL.k}"><b>${RLM[m][0]}${bet?' <i class="rldot" title="Você palpitou"></i>':""}</b><span>${P[r.a]&&P[r.b]?esc(P[r.a].n)+" × "+esc(P[r.b].n):RLM[m][1]}</span></button>`}).join(""):"";
+ rlPrevDraw()}
+rlModes&&rlModes.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;RL.k=+b.dataset.m;try{localStorage.setItem("hxRlK",RL.k)}catch(x){}rlPick();rlDraw()});
 const rlEl=document.getElementById("rlBox"),rlPrev=document.getElementById("rlPrev"),rlHist=document.getElementById("rlHist");
-async function rlLoad(){try{const j=await rpc("hx_rodada");RL.cur=j.atual;RL.off=new Date(j.atual.agora)-Date.now();
-  const np=j.anterior;if(np&&(!RL.prev||RL.prev.id!==np.id)){RL.prev=np;RL.replay=null;rlPrevDraw()}
-  RL.mine=null;if(ECO.s){const m=await api(`/rest/v1/palpites?select=*&order=rodada.desc&limit=8`).catch(()=>[]);RL.mine=m.find(x=>x.rodada===RL.cur.id)||null;rlHistDraw(m)}
-  RL.err=null}catch(e){RL.err=e.status===404?"off":e.message}rlDraw()}
+async function rlLoad(){try{const j=await rpc("hx_rodada");RL.all=Array.isArray(j.atuais)&&j.atuais.length?j.atuais:[j.atual].filter(Boolean);RL.prevs=Array.isArray(j.anteriores)?j.anteriores:[j.anterior].filter(Boolean);
+  RL.off=new Date(RL.all[0].agora)-Date.now();RL.mines=[];
+  if(ECO.s){const m=await api(`/rest/v1/palpites?select=*&order=rodada.desc&limit=12`).catch(()=>[]);RL.mines=m;rlHistDraw(m)}
+  rlPick();RL.err=null}catch(e){RL.err=e.status===404?"off":e.message}rlDraw()}
 function rlTech(c){const f=mkF(c,0);return f.kit.filter(k=>k.k!=="t").sort((a,b)=>b.p-a.p).slice(0,3).map(k=>k.n)}
-function rlCard(id,i,r){const c=P[id];if(!c)return "";const odd=i?r.odd_b:r.odd_a,dica=i?r.dica_b:r.dica_a,mine=RL.mine&&RL.mine.lado===i;
+function rlCard(id,i,r){const c=P[id];if(!c)return "";const odd=i?r.odd_b:r.odd_a,dica=i?r.dica_b:r.dica_a,my=RL.mines.find(x=>x.rodada===r.id)||(RL.cur&&r.id===RL.cur.id?RL.mine:null),mine=my&&my.lado===i;
  return `<div class="rlc${mine?" mine":""}" style="--fc:${c.c}"><div class="av"><span>${esc(c.n[0])}</span></div><h3><span class="pxn">${esc(c.n)}</span></h3><span class="cap">${esc(c.w)}</span>
+ ${(()=>{const aj=+(i?r.aj_b:r.aj_a)||0;return aj?`<span class="rlaj ${aj>0?"up":"dn"}">${aj>0?"Buff +":"Nerf −"}${String(Math.abs(aj)).replace(".",",")} de Hexis</span>`:""})()}
  <span class="rlf ${dica==="em alta"?"up":dica==="em baixa"?"dn":""}">${dica==="em alta"?"▲ Em boa forma":dica==="em baixa"?"▼ Fora de forma":"● Forma normal"}</span>
  <ul class="rlt">${rlTech(c).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
- <button type="button" class="rlo" data-lado="${i}" ${RL.mine||!rlOpen()?"disabled":""}><small>${mine?"Seu palpite":"Pagamento"}</small><b>×${String(odd).replace(".",",")}</b></button></div>`}
+ <button type="button" class="rlo" data-lado="${i}" data-rid="${r.id}" ${my||!rlOpen()?"disabled":""}><small>${mine?"Seu palpite":"Pagamento"}</small><b>×${String(odd).replace(".",",")}</b></button></div>`}
 const rlNow=()=>Date.now()+RL.off,rlOpen=()=>RL.cur&&rlNow()<new Date(RL.cur.fecha);
 function rlDraw(){if(!rlEl)return;
  if(RL.err==="off"){rlEl.innerHTML=`<div class="rlx"><b>A Arena Relâmpago ainda não foi ativada.</b><p>Falta rodar o arquivo <code>supabase/economia.sql</code> no Supabase.</p></div>`;return}
  if(RL.err){rlEl.innerHTML=`<div class="rlx"><b>Não deu para carregar a rodada.</b><p>${esc(RL.err)}</p></div>`;return}
  const r=RL.cur;if(!r){rlEl.innerHTML=`<div class="rlx"><p>Carregando…</p></div>`;return}
  const cd=CONDS[r.cond]||CONDS[0],tot=r.total_a+r.total_b,pa=tot?Math.round(r.total_a/tot*100):50,s=ECO.perf?ECO.perf.saldo:0,lim=Math.max(10,s);
- rlEl.innerHTML=`<div class="rlh"><div><span class="cap">Rodada #${r.id%100000}</span><b id="rlCd">--:--</b></div><div class="rlcond"><b>${cd[0]}</b><span>${cd[1]}</span></div></div>
- <div class="rlv">${rlCard(r.a,0,r)}<div class="rlvs">VS</div>${rlCard(r.b,1,r)}</div>
- <div class="rlpool"><span>${fmtF(r.total_a)} ◆</span><div><i style="width:${pa}%"></i></div><span>${fmtF(r.total_b)} ◆</span></div>
+ const all=RL.all.length?RL.all:[r],col=x=>{const c2=CONDS[x.cond]||CONDS[0],t2=x.total_a+x.total_b,p2=t2?Math.round(x.total_a/t2*100):50,m=rlMode(x);
+  return `<section class="rl3c"><header><b>${x.modo!=null?RLM[m][0]:"Luta"}</b><span class="cap">${x.modo!=null?RLM[m][1]:""}</span><span class="rlcond3" title="${esc(c2[1])}">${c2[0]}</span></header>
+  <div class="rlv">${rlCard(x.a,0,x)}<div class="rlvs">VS</div>${rlCard(x.b,1,x)}</div>
+  <div class="rlpool"><span>${fmtF(x.total_a)} ◆</span><div><i style="width:${p2}%"></i></div><span>${fmtF(x.total_b)} ◆</span></div></section>`};
+ rlEl.innerHTML=`<div class="rlh"><div><span class="cap">Rodada #${(r.id>1e7?Math.floor(r.id/10):r.id)%100000}</span><b id="rlCd">--:--</b></div><div class="rlcond"><b>${all.length>1?"3 lutas ao mesmo tempo":cd[0]}</b><span>${all.length>1?"Um palpite por luta. Pode palpitar nas três.":cd[1]}</span></div></div>
+ <div class="rl3">${all.map(col).join("")}</div>`+`
  <div class="rlbet">${!ECO.s?`<button type="button" class="btn pri" id="rlLogin">Entrar para palpitar</button><span class="cap">Contas novas começam com 500 Fragmentos.</span>`
-  :RL.mine?`<span class="rlok">Palpite feito: <b>${fmtF(RL.mine.valor)} ◆</b> em ${esc(P[RL.mine.lado?r.b:r.a].n)}, retorno de <b>${fmtF(Math.floor(RL.mine.valor*RL.mine.odd))} ◆</b> se acertar.</span>`
+  :all.every(x=>RL.mines.some(y=>y.rodada===x.id))?`<span class="rlok">Você já palpitou nas ${all.length>1?"três lutas":"luta"} desta rodada.</span>`
   :!rlOpen()?`<span class="cap">Palpites fechados. A luta sai quando o relógio zerar.</span>`
-  :`<label>Valor<input type="number" id="rlVal" min="10" max="${lim}" step="10" value="${Math.min(lim,Math.max(10,Math.round(lim/4/10)*10))}"></label><div class="seg rlq">${[10,50,100].filter(v=>v<=lim).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}<button type="button" data-v="${lim}">Tudo</button></div><span class="cap">Escolha um lado acima para confirmar · saldo ${fmtF(s)} ◆</span>`}</div>`;
+  :`<label>Valor<input type="number" id="rlVal" min="10" max="${lim}" step="10" value="${Math.min(lim,Math.max(10,Math.round(lim/4/10)*10))}"></label><div class="seg rlq">${[10,50,100].filter(v=>v<=lim).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}<button type="button" data-v="${lim}">Tudo</button></div><span class="cap">Escolha um lado em qualquer luta para confirmar · saldo ${fmtF(s)} ◆</span>`}</div>`;
  rlTick()}
 function rlTick(){const r=RL.cur,el=document.getElementById("rlCd");if(!r||!el)return;const open=rlOpen(),t=Math.max(0,(open?new Date(r.fecha):new Date(r.fim))-rlNow()),m=Math.floor(t/60000),sx=Math.floor(t/1000)%60;
  el.textContent=`${open?"Fecha em":"Luta em"} ${m}:${String(sx).padStart(2,"0")}`;el.classList.toggle("hot",!open);
@@ -4149,9 +4175,9 @@ function rlTick(){const r=RL.cur,el=document.getElementById("rlCd");if(!r||!el)r
 rlEl&&rlEl.addEventListener("click",async e=>{if(e.target.closest("#rlLogin")){authOpen();return}
  const q=e.target.closest(".rlq button");if(q){document.getElementById("rlVal").value=q.dataset.v;return}
  const b=e.target.closest(".rlo");if(!b||b.disabled)return;if(!ECO.s){authOpen();return}
- const v=Math.floor(+document.getElementById("rlVal").value||0),lado=+b.dataset.lado,c=P[lado?RL.cur.b:RL.cur.a];
- {const odd=lado?RL.cur.odd_b:RL.cur.odd_a,ret=Math.floor(v*odd);if(!confirm(`Palpitar ${fmtF(v)} Fragmentos em ${c.n}?\n\nSe acertar, voltam ${fmtF(ret)} (lucro de ${fmtF(ret-v)}). Se errar, perde ${fmtF(v)}.`))return}
- try{await rpc("hx_apostar",{rodada_id:RL.cur.id,lado,valor:v});ecoToast(`Palpite registrado em ${c.n}.`);await ecoPerf();await rlLoad()}catch(x){ecoToast(x.message,1)}});
+ const rd=RL.all.find(x=>x.id===+b.dataset.rid)||RL.cur,vi=document.getElementById("rlVal"),v=Math.floor(+(vi&&vi.value)||0),lado=+b.dataset.lado,c=P[lado?rd.b:rd.a];
+ {const odd=lado?rd.odd_b:rd.odd_a,ret=Math.floor(v*odd);if(!confirm(`Palpitar ${fmtF(v)} Fragmentos em ${c.n}?\n\nSe acertar, voltam ${fmtF(ret)} (lucro de ${fmtF(ret-v)}). Se errar, perde ${fmtF(v)}.`))return}
+ try{await rpc("hx_apostar",{rodada_id:rd.id,lado,valor:v});ecoToast(`Palpite registrado em ${c.n}.`);await ecoPerf();await rlLoad()}catch(x){ecoToast(x.message,1)}});
 /* resultado anterior: luta reproduzida com a semente do servidor + explicação */
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function rlReplay(pr){const A=P[pr.a],B=P[pr.b],keep=Math.random;let out=null;
@@ -4171,17 +4197,17 @@ function rlExplain(pr,run){const A=P[pr.a],B=P[pr.b],w=pr.vencedor,W=w?B:A,L=w?A
  return {txt,F,pw}}
 function rlPrevDraw(){const pr=RL.prev;if(!rlPrev||!pr||!P[pr.a]||!P[pr.b]){if(rlPrev)rlPrev.hidden=true;return}rlPrev.hidden=false;
  const run=RL.replay||(RL.replay=rlReplay(pr)),W=P[pr.vencedor?pr.b:pr.a],ex=rlExplain(pr,run),A=P[pr.a],B=P[pr.b];
- rlPrev.innerHTML=`<div class="blh"><b>Última luta</b><span class="cap">${CONDS[pr.cond][0]} · rodada #${pr.id%100000}</span></div>
+ rlPrev.innerHTML=`${RL.prevs.length>1?`<div class="seg rlpm">${RL.prevs.map(x=>`<button type="button" data-pm="${rlMode(x)}" aria-pressed="${x.id===pr.id}">${RLM[rlMode(x)][0]}</button>`).join("")}</div>`:""}<div class="blh"><b>Última luta</b><span class="cap">${pr.modo!=null?RLM[rlMode(pr)][0]+" · ":""}${CONDS[pr.cond][0]} · rodada #${(pr.id>1e7?Math.floor(pr.id/10):pr.id)%100000}</span></div>
  <div class="rlres" style="--fc:${W.c}"><div class="av"><span>${esc(W.n[0])}</span></div><div><b><span class="pxn">${esc(W.n)}</span></b><span class="cap">venceu · tinha ${Math.round(ex.pw*100)}% de chance · ${esc(A.n)} ${String(pr.odd_a).replace(".",",")}× · ${esc(B.n)} ${String(pr.odd_b).replace(".",",")}×</span></div><button type="button" class="btn" id="rlWatch">Assistir a luta</button></div>
  <p class="rlwhy">${ex.txt}</p>
  <div class="rlfac">${ex.F.map(f=>`<div><span>${f.n}</span><b style="color:${f.s<0?"var(--mute)":(f.s?B:A).c}">${f.s<0?"Empate":esc((f.s?B:A).n)}</b></div>`).join("")}</div>
  <div id="rlArena" hidden></div>`}
-rlPrev&&rlPrev.addEventListener("click",async e=>{if(!e.target.closest("#rlWatch"))return;const pr=RL.prev,run=RL.replay,box=document.getElementById("rlArena");box.hidden=false;e.target.disabled=true;
+rlPrev&&rlPrev.addEventListener("click",async e=>{const pm=e.target.closest("[data-pm]");if(pm){RL.k=+pm.dataset.pm;try{localStorage.setItem("hxRlK",RL.k)}catch(x){}rlPick();return}if(!e.target.closest("#rlWatch"))return;const pr=RL.prev,run=RL.replay,box=document.getElementById("rlArena");box.hidden=false;e.target.disabled=true;
  const AR=mkFight(box);AR.draw(P[pr.a],P[pr.b],"Prepare-se…");window.bSpdNow=SPD1;await new Promise(r=>setTimeout(r,600));
  for(let k=0;k<run.log.length;k++){if(!document.body.contains(box))return;AR.step(run.log[k],run.log,k,false,run.win);await new Promise(r=>setTimeout(r,still?60:run.log[k].k==="end"?0:SPD1))}
  const bt=document.getElementById("rlWatch");if(bt)bt.disabled=false});
 function rlHistDraw(m){if(!rlHist)return;if(!m||!m.length){rlHist.innerHTML=`<p class="cap">Seus palpites aparecem aqui.</p>`;return}
- rlHist.innerHTML=m.map(x=>`<li><span>#${x.rodada%100000}</span><b>${fmtF(x.valor)} ◆ ×${String(x.odd).replace(".",",")}</b><em class="${x.pago==null?"":x.pago>0?"win":"lose"}">${x.pago==null?"em aberto":x.pago>0?"voltou "+fmtF(x.pago)+" (+"+fmtF(x.pago-x.valor)+")":"perdeu"}</em></li>`).join("")}
+ rlHist.innerHTML=m.map(x=>`<li><span>${x.rodada>1e7?RLM[x.rodada%10][0]+" ":""}#${(x.rodada>1e7?Math.floor(x.rodada/10):x.rodada)%100000}</span><b>${fmtF(x.valor)} ◆ ×${String(x.odd).replace(".",",")}</b><em class="${x.pago==null?"":x.pago>0?"win":"lose"}">${x.pago==null?"em aberto":x.pago>0?"voltou "+fmtF(x.pago)+" (+"+fmtF(x.pago-x.valor)+")":"perdeu"}</em></li>`).join("")}
 setInterval(()=>{if(document.querySelector('.page.on[data-page="relampago"]'))rlTick()},1000);
 addEventListener("hashchange",()=>{if(location.hash==="#relampago")rlLoad()});
 if(DBOK){ecoHead();ecoPerf();if(location.hash==="#relampago")rlLoad()}
