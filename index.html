@@ -914,6 +914,13 @@ body.opopen{overflow:hidden}
 .rlpm{margin-bottom:10px}
 @media(max-width:900px){.rl3{grid-template-columns:1fr}}
 .rl3:has(> .rl3c:only-child){grid-template-columns:minmax(0,620px);justify-content:center}.rl3:has(> .rl3c:only-child) .rlv{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.rl3c .rlc{grid-template-rows:auto auto auto auto 1fr;padding:16px 14px 14px;gap:6px}.rl3c .rlc .av{width:52px;height:52px}.rl3c .rlc h3{font-size:16px}
+.rl3c .rlo{border-radius:12px!important;padding:12px 16px;align-self:end}.rl3c .rlvs{font-size:14px;margin:2px 0}
+.rltags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:28px}
+.rlhid-note{padding:14px 16px;border:1px dashed color-mix(in srgb,#c58bff 50%,transparent);border-radius:14px;color:var(--mute);font-size:13.5px;text-align:center;margin:10px 0}.rlhid-note b{color:#c58bff}
+.rlhb #codds,.rlhb #bstats,.rlhb #bpCmp,.rlhb #b100{display:none!important}.rlhb .bf2>*:not(:first-child){filter:blur(7px);pointer-events:none;user-select:none}
+.card.pc.rlhc>*:not(.hd2){filter:blur(7px);pointer-events:none;user-select:none}
+.rlhp #prof>*:not(.pfh):not([data-rlh]){display:none!important}.rlhp .pfh .pills{filter:blur(7px)}
 </style>
 </head>
 <body>
@@ -4133,7 +4140,7 @@ authD.querySelector("form").addEventListener("submit",async e=>{e.preventDefault
 const CONDS=[["Campo aberto","Nada muda. Vence quem é melhor."],["Supressão de energia","Aether −6%. Técnicas de energia rendem menos."],["Terreno brutal","Tellus +4%. Força física pesa mais."],["Tempestade de Aether","Aether +6%. Quem domina energia cresce."],["Gravidade intensa","Tellus −4%. Corpos pesados sofrem."]];
 const condW=c=>[[0,0],[0,-.06],[.04,0],[0,.06],[-.04,0]][c]||[0,0];
 let RL={cur:null,prev:null,off:0,mine:null,busy:false,replay:null,all:[],prevs:[],mines:[],k:(()=>{try{return +(localStorage.getItem("hxRlK")||0)}catch(e){return 0}})()},rlTimer=null;
-const RLM=[["Mesmo nível","Lutadores de força parecida"],["Aleatória","Qualquer um contra qualquer um"],["Equalizada","O fraco ganha buff, o forte leva nerf"]];
+const RLM=[["Mesmo nível","Lutadores de força parecida"],["Aleatória","Qualquer um contra qualquer um"],["Às cegas","Luta pura, pagamento escondido"]];
 const rlMode=r=>r&&r.modo!=null?+r.modo:1,rlModes=null;
 function rlPick(){const all=RL.all.length?RL.all:[RL.cur].filter(Boolean);RL.cur=all.find(r=>rlMode(r)===RL.k)||all[0]||null;
  const pv=RL.prevs.find(r=>rlMode(r)===RL.k)||RL.prevs[0]||null;if(pv&&(!RL.prev||RL.prev.id!==pv.id)){RL.prev=pv;RL.replay=null}
@@ -4142,17 +4149,26 @@ function rlPick(){const all=RL.all.length?RL.all:[RL.cur].filter(Boolean);RL.cur
  rlPrevDraw()}
 rlModes&&rlModes.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;RL.k=+b.dataset.m;try{localStorage.setItem("hxRlK",RL.k)}catch(x){}rlPick();rlDraw()});
 const rlEl=document.getElementById("rlBox"),rlPrev=document.getElementById("rlPrev"),rlHist=document.getElementById("rlHist");
+/* personagens lutando agora na Relâmpago: números escondidos no site até a luta acabar */
+let RLHIDE=new Set(),RLHIDE_FIM=0;
+async function rlHideLoad(){if(!DBOK)return;try{let j;try{j=await rpc("hx_rodada3")}catch(e){j=await rpc("hx_rodada")}const all=Array.isArray(j.atuais)?j.atuais:[j.atual].filter(Boolean);RLHIDE=new Set(all.flatMap(r=>[r.a,r.b]));RLHIDE_FIM=all.length?new Date(all[0].fim)-new Date(all[0].agora)+Date.now():0;rlMask()}catch(e){}}
+function rlMask(){const on=id=>RLHIDE.has(id);const note='<div class="rlhid-note" data-rlh><b>Em luta na Arena Relâmpago.</b> Os números deste personagem ficam escondidos até a luta acabar.</div>';
+ const bm=document.querySelector('.page[data-page="batalha"]');if(bm){const hid=[bfa,bfb].some(el=>el&&el.__c&&on(el.__c.id));bm.classList.toggle("rlhb",hid);const old=bm.querySelector("[data-rlh]");if(hid&&!old)document.getElementById("codds").insertAdjacentHTML("beforebegin",note);if(!hid&&old)old.remove();if(bgo)bgo.disabled=hid}
+ document.querySelectorAll(".card.pc[data-cid]").forEach(a=>a.classList.toggle("rlhc",on(a.dataset.cid)));
+ const pm=document.querySelector('.page[data-page="perfil"]');if(pm){const hid=on(profId);pm.classList.toggle("rlhp",hid);const old=pm.querySelector("[data-rlh]");if(hid&&!old)document.getElementById("prof").insertAdjacentHTML("beforeend",note);if(!hid&&old)old.remove()}}
+setInterval(()=>{if(RLHIDE_FIM&&Date.now()>RLHIDE_FIM+3000){RLHIDE_FIM=0;rlHideLoad()}rlMask()},1500);
+addEventListener("hashchange",()=>setTimeout(rlMask,50));
 async function rlLoad(){try{let j;try{j=await rpc("hx_rodada3")}catch(e3){j=await rpc("hx_rodada")}RL.all=Array.isArray(j.atuais)&&j.atuais.length?j.atuais:[j.atual].filter(Boolean);RL.prevs=Array.isArray(j.anteriores)?j.anteriores:[j.anterior].filter(Boolean);
-  RL.off=new Date(RL.all[0].agora)-Date.now();RL.mines=[];
+  RL.off=new Date(RL.all[0].agora)-Date.now();RL.mines=[];RLHIDE=new Set(RL.all.flatMap(r=>[r.a,r.b]));RLHIDE_FIM=new Date(RL.all[0].fim)-new Date(RL.all[0].agora)+Date.now();
   if(ECO.s){const m=await api(`/rest/v1/palpites?select=*&order=rodada.desc&limit=12`).catch(()=>[]);RL.mines=m;rlHistDraw(m)}
   rlPick();RL.err=null}catch(e){RL.err=e.status===404?"off":e.message}rlDraw()}
 function rlTech(c){const f=mkF(c,0);return f.kit.filter(k=>k.k!=="t").sort((a,b)=>b.p-a.p).slice(0,3).map(k=>k.n)}
 function rlCard(id,i,r){const c=P[id];if(!c)return "";const odd=i?r.odd_b:r.odd_a,dica=i?r.dica_b:r.dica_a,my=RL.mines.find(x=>x.rodada===r.id)||(RL.cur&&r.id===RL.cur.id?RL.mine:null),mine=my&&my.lado===i;
  return `<div class="rlc${mine?" mine":""}" style="--fc:${c.c}"><div class="av"><span>${esc(c.n[0])}</span></div><h3><span class="pxn">${esc(c.n)}</span></h3><span class="cap">${esc(c.w)}</span>
- ${(()=>{const aj=+(i?r.aj_b:r.aj_a)||0;return aj?`<span class="rlaj ${aj>0?"up":"dn"}">${aj>0?"Buff +":"Nerf −"}${String(Math.abs(aj)).replace(".",",")} de Hexis</span>`:""})()}
- <span class="rlf ${dica==="em alta"?"up":dica==="em baixa"?"dn":""}">${dica==="em alta"?"▲ Em boa forma":dica==="em baixa"?"▼ Fora de forma":"● Forma normal"}</span>
+ <div class="rltags">${(()=>{const aj=+(i?r.aj_b:r.aj_a)||0;return aj?`<span class="rlaj ${aj>0?"up":"dn"}">${aj>0?"Buff +":"Nerf −"}${String(Math.abs(aj)).replace(".",",")} de Hexis</span>`:""})()}
+ <span class="rlf ${dica==="em alta"?"up":dica==="em baixa"?"dn":""}">${dica==="em alta"?"▲ Em boa forma":dica==="em baixa"?"▼ Fora de forma":"● Forma normal"}</span></div>
  <ul class="rlt">${rlTech(c).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
- <button type="button" class="rlo" data-lado="${i}" data-rid="${r.id}" ${my||!rlOpen()?"disabled":""}><small>${mine?"Seu palpite":"Pagamento"}</small><b>×${String(odd).replace(".",",")}</b></button></div>`}
+ <button type="button" class="rlo" data-lado="${i}" data-rid="${r.id}" ${my||!rlOpen()?"disabled":""}><small>${mine?"Seu palpite":"Pagamento"}</small><b>${odd==null?"×?":"×"+String(odd).replace(".",",")}</b></button></div>`}
 const rlNow=()=>Date.now()+RL.off,rlOpen=()=>RL.cur&&rlNow()<new Date(RL.cur.fecha);
 function rlDraw(){if(!rlEl)return;
  if(RL.err==="off"){rlEl.innerHTML=`<div class="rlx"><b>A Arena Relâmpago ainda não foi ativada.</b><p>Falta rodar o arquivo <code>supabase/economia.sql</code> no Supabase.</p></div>`;return}
@@ -4177,7 +4193,7 @@ rlEl&&rlEl.addEventListener("click",async e=>{if(e.target.closest("#rlLogin")){a
  const q=e.target.closest(".rlq button");if(q){document.getElementById("rlVal").value=q.dataset.v;return}
  const b=e.target.closest(".rlo");if(!b||b.disabled)return;if(!ECO.s){authOpen();return}
  const rd=RL.all.find(x=>x.id===+b.dataset.rid)||RL.cur,vi=document.getElementById("rlVal"),v=Math.floor(+(vi&&vi.value)||0),lado=+b.dataset.lado,c=P[lado?rd.b:rd.a];
- {const odd=lado?rd.odd_b:rd.odd_a,ret=Math.floor(v*odd);if(!confirm(`Palpitar ${fmtF(v)} Fragmentos em ${c.n}?\n\nSe acertar, voltam ${fmtF(ret)} (lucro de ${fmtF(ret-v)}). Se errar, perde ${fmtF(v)}.`))return}
+ {const odd=lado?rd.odd_b:rd.odd_a,ret=Math.floor(v*odd);if(!confirm(odd==null?`Palpitar ${fmtF(v)} Fragmentos em ${c.n}?\n\nLuta às cegas: o pagamento só aparece quando a luta acabar. Se errar, perde ${fmtF(v)}.`:`Palpitar ${fmtF(v)} Fragmentos em ${c.n}?\n\nSe acertar, voltam ${fmtF(ret)} (lucro de ${fmtF(ret-v)}). Se errar, perde ${fmtF(v)}.`))return}
  try{await rpc("hx_apostar",{rodada_id:rd.id,lado,valor:v});ecoToast(`Palpite registrado em ${c.n}.`);await ecoPerf();await rlLoad()}catch(x){ecoToast(x.message,1)}});
 /* resultado anterior: luta reproduzida com a semente do servidor + explicação */
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -4208,10 +4224,10 @@ rlPrev&&rlPrev.addEventListener("click",async e=>{const pm=e.target.closest("[da
  for(let k=0;k<run.log.length;k++){if(!document.body.contains(box))return;AR.step(run.log[k],run.log,k,false,run.win);await new Promise(r=>setTimeout(r,still?60:run.log[k].k==="end"?0:SPD1))}
  const bt=document.getElementById("rlWatch");if(bt)bt.disabled=false});
 function rlHistDraw(m){if(!rlHist)return;if(!m||!m.length){rlHist.innerHTML=`<p class="cap">Seus palpites aparecem aqui.</p>`;return}
- rlHist.innerHTML=m.map(x=>`<li><span>${x.rodada>1e7?RLM[x.rodada%10][0]+" ":""}#${(x.rodada>1e7?Math.floor(x.rodada/10):x.rodada)%100000}</span><b>${fmtF(x.valor)} ◆ ×${String(x.odd).replace(".",",")}</b><em class="${x.pago==null?"":x.pago>0?"win":"lose"}">${x.pago==null?"em aberto":x.pago>0?"voltou "+fmtF(x.pago)+" (+"+fmtF(x.pago-x.valor)+")":"perdeu"}</em></li>`).join("")}
+ rlHist.innerHTML=m.map(x=>`<li><span>${x.rodada>1e7?RLM[x.rodada%10][0]+" ":""}#${(x.rodada>1e7?Math.floor(x.rodada/10):x.rodada)%100000}</span><b>${fmtF(x.valor)} ◆ ${x.rodada>1e7&&x.rodada%10===2&&x.pago==null?"×?":"×"+String(x.odd).replace(".",",")}</b><em class="${x.pago==null?"":x.pago>0?"win":"lose"}">${x.pago==null?"em aberto":x.pago>0?"voltou "+fmtF(x.pago)+" (+"+fmtF(x.pago-x.valor)+")":"perdeu"}</em></li>`).join("")}
 setInterval(()=>{if(document.querySelector('.page.on[data-page="relampago"]'))rlTick()},1000);
 addEventListener("hashchange",()=>{if(location.hash==="#relampago")rlLoad()});
-if(DBOK){ecoHead();ecoPerf();if(location.hash==="#relampago")rlLoad()}
+if(DBOK){ecoHead();ecoPerf();rlHideLoad();if(location.hash==="#relampago")rlLoad()}
 
 window.HX_DEBUG={P,simulate,sPot,sBase,conds,mkF,sTel,sAet,ROSTER};
 }

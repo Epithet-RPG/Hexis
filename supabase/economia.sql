@@ -129,15 +129,14 @@ begin
       elsif m = 1 then
         select * into A from hx_base order by random() limit 1;
         select * into B from hx_base where id <> A.id order by random() limit 1;
-      else
-        select * into A from (select * from hx_base order by hexis asc limit greatest(3, n * 35 / 100)) z order by random() limit 1;
-        select * into B from (select * from hx_base order by hexis desc limit greatest(3, n * 35 / 100)) z where id <> A.id order by random() limit 1;
-        gap := B.hexis - A.hexis;
-        xa := round((gap * (.33 + random() * .12))::numeric, 1);   -- buff no mais fraco
-        xb := -round((gap * (.33 + random() * .12))::numeric, 1);  -- nerf no mais forte
+      else  -- às cegas: luta pura, sem condição nem forma; o pagamento só aparece no fim
+        select * into A from hx_base order by random() limit 1;
+        select * into B from hx_base where id <> A.id order by random() limit 1;
       end if;
-      c := floor(random() * 5)::int;
-      fa := round((random() * 3 - 1.5)::numeric, 2); fb := round((random() * 3 - 1.5)::numeric, 2);
+      if m = 2 then c := 0; fa := 0; fb := 0;
+      else c := floor(random() * 5)::int;
+        fa := round((random() * 3 - 1.5)::numeric, 2); fb := round((random() * 3 - 1.5)::numeric, 2);
+      end if;
       pa := 1 / (1 + exp(-(hx_forca(A.tel, A.aet, A.hexis + xa, c, fa) - hx_forca(B.tel, B.aet, B.hexis + xb, c, fb)) / 1.75));
       pa := least(.97, greatest(.03, pa));
       if random() < .5 then  -- sorteia quem fica à esquerda
@@ -157,6 +156,7 @@ begin
   end loop;
 
   select coalesce(jsonb_agg(to_jsonb(x) - 'semente' - 'vencedor' - 'p_a' - 'forma_a' - 'forma_b'
+         || case when x.modo = 2 then jsonb_build_object('odd_a', null, 'odd_b', null) else '{}'::jsonb end
          || jsonb_build_object('dica_a', case when x.forma_a > .5 then 'em alta' when x.forma_a < -.5 then 'em baixa' else 'normal' end,
                                'dica_b', case when x.forma_b > .5 then 'em alta' when x.forma_b < -.5 then 'em baixa' else 'normal' end,
                                'agora', now()) order by x.modo), '[]'::jsonb)
