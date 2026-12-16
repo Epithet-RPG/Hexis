@@ -166,6 +166,9 @@ begin
   return jsonb_build_object('atuais', atuais, 'anteriores', ants, 'atual', atuais -> 0, 'anterior', ants -> 0);
 end $$;
 
+create or replace function public.hx_rodada() returns jsonb language sql security definer set search_path = public as $ select public.hx_rodada3() $;
+grant execute on function public.hx_rodada3() to anon, authenticated;
+
 create or replace function public.hx_apostar(rodada_id bigint, lado int, valor int) returns jsonb language plpgsql security definer set search_path = public as $$
 declare u uuid := auth.uid(); r record; s int;
 begin
