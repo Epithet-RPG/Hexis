@@ -3899,6 +3899,7 @@ sgnav.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)sgS
 const findChar=n=>{const nn=normN(n);return allIds().find(id=>normN(P[id].n)===nn)||allIds().find(id=>normN(P[id].n).includes(nn))};
 /* IA gratuita sem chave: vários atendentes em sequência; se todos pedirem espera, conta o tempo e tenta de novo */
 const AIS=[
+ {n:"hexis",go:(p,sg)=>fetch(DBCFG.url+"/functions/v1/ia",{method:"POST",headers:{"Content-Type":"application/json",apikey:DBCFG.key},body:JSON.stringify({prompt:p}),signal:sg}),txt:t=>{try{return JSON.parse(t).text||""}catch(e){return ""}}},
  {n:"pollinations",go:(p,sg)=>fetch("https://text.pollinations.ai/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",jsonMode:true,messages:[{role:"user",content:p}]}),signal:sg}),txt:t=>t},
  {n:"pollinations-openai",go:(p,sg)=>fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"user",content:p}]}),signal:sg}),txt:t=>{try{return JSON.parse(t).choices[0].message.content}catch(e){return t}}},
  {n:"pollinations-get",go:(p,sg)=>fetch("https://text.pollinations.ai/"+encodeURIComponent(p.slice(0,5500))+"?json=true",{signal:sg}),txt:t=>t},
