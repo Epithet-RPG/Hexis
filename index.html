@@ -3567,7 +3567,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("#alfxgo");
   const motivo=String(j.motivo||"").slice(0,240);
   if(j.decisao!=="corrigido"||!j.ficha){st.innerHTML=`<b>Mantido.</b> ${esc(motivo||"A ficha já segue a régua do Hexis.")}`;b.disabled=false;return}
   const al=alphaClean("personagem",{...j.ficha,refino:j.ficha.refino||c.r},c.n,c.w);if(!al)throw 0;al.c.n=c.n;al.obra=c.w;al.ia="corrigido: "+motivo;
-  await alphaPost(alphaData(al,{c:c.c,root:+c.id.replace("db_","")}));HX.delete(c);await dbLoad();
+  try{await alphaPost(alphaData(al,{c:c.c,root:+c.id.replace("db_","")}))}catch(e){if(!e.dono)throw e;await fetch(DBCFG.url+"/rest/v1/sugestoes",{method:"POST",headers:{...dbH(),Prefer:"return=minimal"},body:JSON.stringify({nome:c.n,obra:c.w,nota:"Correção da IA: "+motivo,tipo:"correcao",alpha:al})});st.innerHTML=`<b>Correção enviada.</b> ${esc(motivo)} O dono do site revisa antes de valer.`;return}HX.delete(c);await dbLoad();
   const msg=`<b>Corrigido.</b> ${esc(motivo)} A ficha nova já está valendo.`;if(location.hash.startsWith("#perfil"))renderProfile();const st2=document.getElementById("alfxst");if(st2)st2.innerHTML=msg}
  catch(err){b.disabled=false;st.textContent="A IA gratuita não respondeu agora. Tente de novo daqui a pouco."}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prof],[data-pcmp],[data-pbat]");if(!b)return;
@@ -3747,7 +3747,7 @@ async function dbLoad(){if(!DBOK)return;try{const r=await fetch(DBCFG.url+"/rest
  COMM.forEach(c=>{P[c.id]=c;HX.delete(c)});PKN=null;PKW=null;tAlphaApply();refreshCustom();if(typeof listRoster==="function")listRoster()}catch(e){}}
 /* publica uma ficha alpha (nova ou revisada) no banco do site */
 function alphaData(al,prev){const c=al.c;return {n:c.n,w:al.obra||"Original",c:prev&&prev.c||"#c58bff",t:c.t,a:c.a,h:c.h,r:al.r||2,l:c.l,x:c.x,race:"",el:"",rar:"C",ep:"",k:[],alpha:1,kt:c.k.map(t=>({n:t.n,k:t.k,p:t.p,c:t.c,tg:t.tg,fx:t.fx})),fo:c.fo||null,root:prev&&prev.root||0,ia:al.ia||""}}
-async function alphaPost(data){const r=await fetch(DBCFG.url+"/rest/v1/personagens",{method:"POST",headers:{...dbH(),Prefer:"return=representation"},body:JSON.stringify({data})});if(!r.ok)throw new Error(r.status);const j=await r.json().catch(()=>null);return j&&j[0]&&j[0].id}
+async function alphaPost(data){const tk=await ecoTok().catch(()=>null);const r=await fetch(DBCFG.url+"/rest/v1/personagens",{method:"POST",headers:{...dbH(),...(tk?{Authorization:"Bearer "+tk}:{}),Prefer:"return=representation"},body:JSON.stringify({data})});if(!r.ok){const e=new Error(r.status);e.dono=/dono|42501/.test(await r.text().catch(()=>""));throw e}const j=await r.json().catch(()=>null);return j&&j[0]&&j[0].id}
 async function dbSave(c){const r=await fetch(DBCFG.url+"/rest/v1/personagens",{method:"POST",headers:{...dbH(),Prefer:"return=minimal"},body:JSON.stringify({data:{...clean(c),id:undefined}})});if(!r.ok)throw new Error(r.status)}
 function showAsk(){const card=gres.querySelector(".gcard");if(!card||card.querySelector(".gask"))return;
  card.insertAdjacentHTML("beforeend",`<div class="gask"><b>Salvar no banco de personagens do site?</b><span class="cap">Ele fica disponível para todo mundo que usar o site, no elenco e nos campeonatos.</span><div class="gact"><button type="button" class="btn pri" id="gdbyes"${DBOK?"":" disabled"}>Sim, publicar</button><button type="button" class="btn" id="gdbno">Não, só gerar o código</button></div>${DBOK?"":`<span class="cap">O banco do site ainda não foi configurado; por enquanto, use o código.</span>`}<textarea id="gcode" class="gin" rows="3" readonly hidden></textarea></div>`)}
@@ -3964,7 +3964,7 @@ allist.addEventListener("click",async e=>{const w=e.target.closest("[data-alw]")
  if(row.dataset.ti!=null){const d=TALPHA[+row.dataset.ti];const tecs=[...row.querySelectorAll(".altec")].map(x=>{const g=k=>x.querySelector(`[data-g=${k}]`).value;return {...d.tecs[+x.dataset.j],n:g("n").slice(0,40),k:g("k"),p:cl(g("p"),5,100),c:cl(g("c"),0,100),fx:g("fx")}});
   const b=e.target.closest("[data-alts],[data-alth],[data-altc]");if(!b)return;
   if(b.matches("[data-altc]")){copy(tecs.map(t=>`["${t.n}","${t.k}",${t.p},${t.c},0,"${t.tg}","${t.fx||""}","${d.alvo}"],`).join("\n"),b);return}
-  const {rowId,...rest}=d;b.disabled=true;try{await alphaPost({...rest,tecs,root:d.root,...(b.matches("[data-alth]")?{oculto:1}:{})});await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent="Falhou"}return}
+  const {rowId,...rest}=d;b.disabled=true;try{await alphaPost({...rest,tecs,root:d.root,...(b.matches("[data-alth]")?{oculto:1}:{})});await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent=x&&x.dono?"Só o dono (entre na conta)":"Falhou"}return}
  const c=P[row.dataset.aid];const b=e.target.closest("[data-als],[data-alh],[data-alc]");if(!c||!b)return;
  if(b.matches("[data-alc]")){copy(alCode(c),b);return}
  const g=k=>{const el=row.querySelector(`[data-f=${k}]`);return el?el.value:null},arr=k=>[...row.querySelectorAll(`[data-${k}]`)].map(x=>cl(x.value,1,100));
@@ -3972,7 +3972,7 @@ allist.addEventListener("click",async e=>{const w=e.target.closest("[data-alw]")
  if(alTab==="chars"){nd.t=arr("t");nd.a=arr("a");nd.h=cl(g("h"),1,100);nd.r=Math.max(.5,Math.min(5,+g("r")||2))}
  else{nd.l=String(g("l")||"").split(",").map(x=>x.trim()).filter(x=>LAWD[x]).slice(0,2);nd.x=String(g("x")||"").replace(/[^a-z0-9]/gi,"").slice(0,6)}
  if(b.matches("[data-alh]"))nd.oculto=1;
- b.disabled=true;try{await alphaPost(nd);await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent="Falhou"}});
+ b.disabled=true;try{await alphaPost(nd);await dbLoad();alDraw()}catch(x){b.disabled=false;b.textContent=x&&x.dono?"Só o dono (entre na conta)":"Falhou"}});
 /* ===== imagem da internet ao passar o mouse (Wikipédia, sem chave) ===== */
 const peek=document.createElement("div");peek.className="hxpeek";peek.hidden=true;document.body.append(peek);const PKC={};let pkT=0,pkKey="";
 const PKEN={"A Verdade":"Truth","Pai (Homúnculo)":"Father","Mulher-Maravilha":"Wonder Woman","Homem-Aranha":"Spider-Man","Homem de Ferro":"Iron Man","Capitão América":"Captain America","Lanterna Verde":"Green Lantern","Coringa":"Joker","Feiticeira Escarlate":"Scarlet Witch","Doutor Estranho":"Doctor Strange","Bob Esponja":"SpongeBob SquarePants","Patrick Estrela":"Patrick Star","Sandy Bochechas":"Sandy Cheeks","Pato Donald":"Donald Duck","Pateta":"Goofy","Princesa Peach":"Princess Peach","Rei Dedede":"King Dedede","Barba Branca":"Whitebeard","Mestre Oogway":"Master Oogway","Tigresa":"Tigress","Thor (God of War)":"Thor","Treinador Pokémon":"Pokémon Trainer","Aldeão":"Villager","Mark Grayson":"Invincible","Bob Esponja":"SpongeBob","Pai":"Father"};
