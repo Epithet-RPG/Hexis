@@ -96,7 +96,7 @@ alter table public.rodadas add column if not exists modo smallint not null defau
 alter table public.rodadas add column if not exists aj_a numeric not null default 0;
 alter table public.rodadas add column if not exists aj_b numeric not null default 0;
 
-create or replace function public.hx_rodada() returns jsonb language plpgsql security definer set search_path = public as $$
+create or replace function public.hx_rodada3() returns jsonb language plpgsql security definer set search_path = public as $$
 declare slot bigint := floor(extract(epoch from now()) / 300); r record; p record; c int; fa numeric; fb numeric;
         A record; B record; pa numeric; w int; ganho int; atuais jsonb; ants jsonb; m int; rid bigint; n int; gap numeric; xa numeric; xb numeric;
 begin

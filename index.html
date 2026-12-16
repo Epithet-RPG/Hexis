@@ -4142,7 +4142,7 @@ function rlPick(){const all=RL.all.length?RL.all:[RL.cur].filter(Boolean);RL.cur
  rlPrevDraw()}
 rlModes&&rlModes.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;RL.k=+b.dataset.m;try{localStorage.setItem("hxRlK",RL.k)}catch(x){}rlPick();rlDraw()});
 const rlEl=document.getElementById("rlBox"),rlPrev=document.getElementById("rlPrev"),rlHist=document.getElementById("rlHist");
-async function rlLoad(){try{const j=await rpc("hx_rodada");RL.all=Array.isArray(j.atuais)&&j.atuais.length?j.atuais:[j.atual].filter(Boolean);RL.prevs=Array.isArray(j.anteriores)?j.anteriores:[j.anterior].filter(Boolean);
+async function rlLoad(){try{let j;try{j=await rpc("hx_rodada3")}catch(e3){j=await rpc("hx_rodada")}RL.all=Array.isArray(j.atuais)&&j.atuais.length?j.atuais:[j.atual].filter(Boolean);RL.prevs=Array.isArray(j.anteriores)?j.anteriores:[j.anterior].filter(Boolean);
   RL.off=new Date(RL.all[0].agora)-Date.now();RL.mines=[];
   if(ECO.s){const m=await api(`/rest/v1/palpites?select=*&order=rodada.desc&limit=12`).catch(()=>[]);RL.mines=m;rlHistDraw(m)}
   rlPick();RL.err=null}catch(e){RL.err=e.status===404?"off":e.message}rlDraw()}
