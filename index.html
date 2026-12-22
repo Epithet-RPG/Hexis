@@ -3254,7 +3254,7 @@ const nm=f=>`<b style="color:${f.c.c}">${esc(f.c.n)}</b>`;
    o Hexis define o tamanho. Sem forma, luta no Hexis sem a forma; ao se transformar, sobe até o ápice. */
 function potNoForm(c){const L=conds(c).filter(x=>x.h>0&&x.g!=="Forma"&&x.g!=="Ajuste do público"),b=sBase(c);return b+(100-b)*(1-L.reduce((m,x)=>m*(1-x.h/100),1))}
 function mkF(c,side){const [dur,fr,vel,ins,fol,cap]=c.t,[aura,imp,ime,res,flu,dom]=c.a;
- const m=Math.max(1,(mean(c.t)+mean(c.a))/2),n=v=>v/m,bal=c.pure?0:(window.HX_BAL||BAL)[c.id]||0,full=sPot(c)+bal,nf=full-.4*Math.max(0,sPot(c)-potNoForm(c)),fm=formOf(c);
+ const m=Math.max(1,(mean(c.t)+mean(c.a))/2),n=v=>v/m,bal=c.pure?0:c.alpha?alphaBal(c):(window.HX_BAL||BAL)[c.id]||0,full=sPot(c)+bal,nf=full-.4*Math.max(0,sPot(c)-potNoForm(c)),fm=formOf(c);
  const hp=Math.round(170+c.h*.6+60*n((dur+aura)/2));
  const en=Math.round(90+hypo(c)/4);
  return {c,side,kit:kitOf(c,c.id),L:new Set(c.l),x:c.x,dur,fr,vel,ins,fol,cap,aura,imp,ime,res,flu,dom,m,n,hp,mhp:hp,en,men:en,spent:0,teto:Math.max(5,fol),pot:full,pw:nf,day:ri(.88,1.12),fire:kitOf(c,c.id).filter(x=>x.tg.includes("fogo")).length>=2,pw0:nf,fmax:fm?fm.p:100,saved:false,awake:false,sev:false,terr:c.l.includes("Território"),
@@ -3338,6 +3338,8 @@ function simulate(ca,cb,keep){
   if(d.guard){dmg*=1-d.guard;d.guard=0}
   let note="";
   if(d.x.includes("c")&&Math.random()<.08){dmg/=2;note+=` ${nm(d)} amassa feito desenho e sofre metade.`}
+  /* ficha alpha ainda não foi revisada: um golpe só nunca tira mais que 45% da vida */
+  if(a.c.alpha)dmg=Math.min(dmg,d.mhp*ALB.golpe);
   dmg=Math.max(1,Math.round(dmg));
   d.hp-=dmg;a.hits++;a.dmg+=dmg;if(crit)a.crit++;
   if(d.x.includes("s")&&d.hp>0&&d.will<.5){d.will=Math.min(.5,d.will+.05);if(d.will===.25||d.will===.5)note+=` A vontade de ${nm(d)} cresce (+${Math.round(d.will*100)}%).`}
@@ -3755,19 +3757,63 @@ drawRank();
 const DBCFG={url:"https://ytaqnaezvvsrjujzxduv.supabase.co",key:"sb_publishable_m2YohzyyJPE_Niyd5DateA_qJLx5X-u"};/* preencher com a Project URL e a chave anon pública do Supabase */
 const DBOK=!!(DBCFG.url&&DBCFG.key);
 const dbH=()=>({apikey:DBCFG.key,...(DBCFG.key.startsWith("eyJ")?{Authorization:"Bearer "+DBCFG.key}:{}),"Content-Type":"application/json"});
+/* ===== balanceador alpha =====
+   A IA costuma exagerar: só golpes fortes, custo baixo, forma no máximo. Toda ficha alpha, nova ou já
+   salva no banco, passa por aqui e fica no padrão do elenco oficial (média dos golpes perto de 57). */
+const ALB={media:60,topo:90,forma:80,defesa:70,cura:60,suporte:40,golpe:.45};
+function alphaTech(t){const k=t.k,p=Math.min(+t.p||0,k==="d"?ALB.defesa:k==="c"?ALB.cura:k==="u"?ALB.suporte:k==="t"?ALB.forma:ALB.topo);
+ const min=k==="k"?p-50:k==="f"?(p-55)*.6:k==="t"?p*.8:k==="c"||k==="d"?p*.4:0;return {...t,p,c:Math.max(+t.c||0,Math.round(Math.max(0,min)))}}
+function alphaKit(kt){const L=(Array.isArray(kt)?kt:[]).filter(t=>t&&t.n).slice(0,12).map(alphaTech);
+ const at=L.filter(t=>t.k==="f"||t.k==="k").sort((a,b)=>b.p-a.p),m=at.length?mean(at.map(t=>t.p)):0;
+ /* o golpe mais forte fica como está; os outros dividem o que sobra */
+ if(at.length>1&&m>ALB.media+1){const rest=at.slice(1),q=(ALB.media*at.length-at[0].p)/rest.reduce((s,t)=>s+t.p,0);rest.forEach(t=>{t.p=Math.max(25,Math.round(t.p*q))})}
+ else if(at.length===1)at[0].p=Math.min(at[0].p,75);
+ /* no máximo 2 golpes que tiram a vez do rival e 1 que nunca erra */
+ let st=0,su=0;at.forEach(t=>{if((t.fx==="stun"||t.fx==="freeze")&&++st>2)t.fx="";if(t.fx==="sure"&&++su>1)t.fx=""});return L}
+const alphaHx=d=>{const b=sBase(d),h=[d.fo?d.fo.p/2:0,...[...new Set(d.x)].map(k=>NAR[k]?NAR[k].h:0)];return b+(100-b)*(1-h.reduce((m,x)=>m*(1-x/100),1))};
+/* sobe ou desce corpo, energia e Hyper juntos até o Hexis pedido, sem mudar o estilo */
+function alphaShift(d,alvo){const mv=k=>({...d,t:d.t.map(v=>cl(v+k,5,99)),a:d.a.map(v=>cl(v+k,5,99)),h:cl(d.h+k,5,99)});let lo=-95,hi=95;for(let i=0;i<18;i++){const m=(lo+hi)/2;alphaHx(mv(m))<alvo?lo=m:hi=m}return mv((lo+hi)/2)}
+const obraKey=w=>{const n=normN(w||"").trim();if(n.length<2)return "";const K=Object.keys(RF);return K.find(k=>normN(k)===n)||K.filter(k=>normN(k).length>3&&n.startsWith(normN(k)+" ")).sort((a,b)=>b.length-a.length)[0]||""};
+const obraCast=w=>{const k=obraKey(w);return k?ROSTER.map(x=>P[x[0]]).filter(c=>c&&c.w===k).sort((a,b)=>sPot(b)-sPot(a)):[]};
+function alphaFit(d){const cast=obraCast(d.w),teto=cast.length?Math.min(95,sPot(cast[0])+1.5):90;
+ let o={...d,fo:d.fo&&d.fo.n?{...d.fo,p:Math.min(ALB.forma,+d.fo.p||0)}:null,kt:alphaKit(d.kt)};
+ const nar=[...new Set(d.x)].filter(k=>/[a-z]/.test(k)).slice(0,2),fe=[...d.x].find(k=>/[1-5]/.test(k));o.x=nar.join("")+(fe||"");
+ return alphaHx(o)>teto+.3?alphaShift(o,teto):o}
+/* lugar na obra: quem ele vence e para quem perde vale mais que o número solto da IA */
+const NIVEL={figurante:[35,56],treinado:[56,68],elite:[68,79],topo:[79,87],apice:[86,91]};
+function alphaPlace(d,j){const cast=obraCast(d.w),get=v=>(Array.isArray(v)?v:[]).map(n=>cast.find(c=>normN(c.n)===normN(n))).filter(c=>c&&normN(c.n)!==normN(d.n)).map(sPot);
+ const v=alphaHx(d),ac=get(j.acima_de),ab=get(j.abaixo_de);let lo,hi;
+ if(ac.length&&ab.length){lo=Math.max(...ac);hi=Math.min(...ab);if(lo>hi)lo=hi=(lo+hi)/2;else if(hi-lo>1){lo+=.4;hi-=.4}}
+ else if(ac.length){lo=Math.max(...ac)+.4;hi=lo+3}
+ else if(ab.length){hi=Math.min(...ab)-.4;lo=hi-8}
+ else{const n=NIVEL[normN(j.nivel||"")];if(!n)return d;[lo,hi]=n}
+ /* número fora do lugar: vai para perto do meio da faixa, porque a IA erra quase sempre para cima */
+ return v<lo-.2||v>hi+.2?alphaShift(d,lo+(hi-lo)*(v>hi?.55:.45)):d}
+/* calibragem automática: o elenco oficial tem a tabela BAL; o alpha luta contra 10 oficiais do mesmo nível
+   e ganha a própria correção, na primeira vez que entra numa luta */
+const ALBAL={};
+function alphaBal(c){if(ALBAL[c.id]!=null)return ALBAL[c.id];let b=ALBAL[c.id]=0;const h=sPot(c);
+ const ops=ROSTER.map(x=>P[x[0]]).filter(Boolean).sort((x,y)=>Math.abs(sPot(x)-h)-Math.abs(sPot(y)-h)).slice(0,10);
+ for(let v=0;v<4;v++){let w=0,e=0,n=0;ops.forEach(o=>{for(let i=0;i<12;i++){const r=i%2?simulate(o,c):simulate(c,o);w+=r.win<0?.5:(r.win===0)===(i%2===0)?1:0;e+=1/(1+Math.exp(-.62*(h-sPot(o))));n++}});
+  const lg=p=>Math.log(p/(1-p)),lim=p=>Math.max(.04,Math.min(.96,p));b+=(lg(lim(e/n))-lg(lim(w/n)))/.62*(v?.6:.9);b=ALBAL[c.id]=Math.max(-12,Math.min(12,b))}
+ return ALBAL[c.id]=r1(b)}
 /* alpha: técnicas da ficha da IA viram técnicas próprias do personagem */
 function alphaTechs(d,cid){const names=[];const add=x=>{if(!x||!x.n)return;const n=String(x.n).slice(0,40);if(badName(n))return;
   if(!TBYN[n]){const t={n,k:["f","k","d","c","t","u"].includes(x.k)?x.k:"f",p:cl(x.p,5,100),c:cl(x.c,0,100),a:0,tg:String(x.tg||"corpo").toLowerCase().split(/[\s,]+/).filter(Boolean).slice(0,4),fx:FXL.includes(x.fx)?x.fx:"",o:[cid],src:String(d.w||"Alpha").slice(0,40),alpha:1};TECHS.push(t);TBYN[n]=t}
   names.push(n)};
  (Array.isArray(d.kt)?d.kt:[]).slice(0,12).forEach(add);if(d.fo&&d.fo.n)add({n:d.fo.n,k:"t",p:d.fo.p,c:Math.round(cl(d.fo.p,10,100)*.8),tg:"cosmo",fx:""});if(names.length<5)names.push(...["Golpe Rápido","Investida","Postura Defensiva"].filter(n=>TBYN[n]&&!names.includes(n)));return names}
+/* fichas alpha revistas à mão: valem no lugar da linha original do banco (pelo id) até o dono publicar uma revisão nova */
+const ALREV={4:{t:[80,91,71,70,81,84],a:[75,90,65,69,81,92],h:76,l:["Regeneração","Moldagem"],x:"s1",fo:{n:"Byakugō no Jutsu",p:50},
+ kt:[{n:"Soco Shannarō",k:"f",p:65,c:8,tg:"corpo terra",fx:""},{n:"Ōkashō",k:"f",p:85,c:30,tg:"corpo terra",fx:"stun"},{n:"Chute Celestial da Dor",k:"f",p:70,c:15,tg:"corpo terra",fx:""},{n:"Kunai com Papel-Bomba",k:"f",p:40,c:0,tg:"explosão metal",fx:""},{n:"Bisturi de Chakra",k:"k",p:50,c:15,tg:"lâmina cura",fx:"weaken"},{n:"Ácido da Katsuyu",k:"k",p:60,c:28,tg:"veneno animal",fx:"poison"},{n:"Palma Mística",k:"c",p:50,c:25,tg:"cura",fx:""}],
+ ia:"Revisada: a primeira ficha tinha só golpes de potência 80 ou mais e forma no máximo."}};
 let TALPHA=[];
-function tAlphaApply(){TALPHA.forEach(d=>(Array.isArray(d.alvos)?d.alvos:[d.alvo]).forEach(alvo=>{const c=P[alvo];if(!c)return;d={...d,alvo};d.tecs.forEach(t=>{const n=String(t.n||"").slice(0,40);if(!n||badName(n))return;let x=TBYN[n];
+function tAlphaApply(){TALPHA.forEach(d=>(Array.isArray(d.alvos)?d.alvos:[d.alvo]).forEach(alvo=>{const c=P[alvo];if(!c)return;d={...d,alvo};d.tecs.map(alphaTech).forEach(t=>{const n=String(t.n||"").slice(0,40);if(!n||badName(n))return;let x=TBYN[n];
  if(!x){x={n,k:["f","k","d","c","t","u"].includes(t.k)?t.k:"f",p:cl(t.p,5,100),c:cl(t.c,0,100),a:0,tg:String(t.tg||"corpo").toLowerCase().split(/[\s,]+/).filter(Boolean).slice(0,3),fx:FXL.includes(t.fx)?t.fx:"",o:[],src:"Alpha",alpha:1};TECHS.push(x);TBYN[n]=x}
  if(!x.o.includes(d.alvo))x.o.push(d.alvo);if(Array.isArray(c.k)&&c.k.length&&!c.k.includes(n))c.k.push(n)})}))}
 async function dbLoad(){if(!DBOK)return;try{const r=await fetch(DBCFG.url+"/rest/v1/personagens?select=id,data&order=id.desc&limit=1000",{headers:dbH()});if(!r.ok)return;
  const rows=await r.json(),seen=new Set();TALPHA=[];rows.forEach(x=>{const d=x&&x.data;if(!d||d.kind!=="tec"||!Array.isArray(d.tecs))return;const root=+d.root>0?+d.root:x.id;if(seen.has("t"+root))return;seen.add("t"+root);if(!d.oculto)TALPHA.push({...d,rowId:x.id,root})});
- COMM=rows.map(x=>{const d=x&&x.data;if(!okChar(d)||badName(d.n))return null;const root=d.alpha&&+d.root>0?+d.root:x.id;if(seen.has(root))return null;seen.add(root);if(d.oculto)return null;
-  const cid="db_"+root,k=d.alpha?alphaTechs(d,cid):d.k;const c=clean({...d,k,id:cid});c.mine=0;c.db=1;if(d.alpha){c.alpha=1;c.rowId=x.id;c.ia=String(d.ia||"").slice(0,280);c.src=d}return c}).filter(Boolean);
+ COMM=rows.map(x=>{let d=x&&x.data;if(!okChar(d)||badName(d.n))return null;if(d.alpha&&!+d.root&&ALREV[x.id])d={...d,...ALREV[x.id]};const root=d.alpha&&+d.root>0?+d.root:x.id;if(seen.has(root))return null;seen.add(root);if(d.oculto)return null;
+  const cid="db_"+root,f=d.alpha?alphaFit({...d,w:obraKey(d.w)||d.w,r:RF[obraKey(d.w)]||d.r}):d,k=d.alpha?alphaTechs(f,cid):d.k;const c=clean({...f,k,id:cid});delete ALBAL[cid];c.mine=0;c.db=1;if(d.alpha){c.alpha=1;c.rowId=x.id;c.ia=String(d.ia||"").slice(0,280);c.src=f}return c}).filter(Boolean);
  COMM.forEach(c=>{P[c.id]=c;HX.delete(c)});PKN=null;PKW=null;tAlphaApply();refreshCustom();if(typeof listRoster==="function")listRoster()}catch(e){}}
 /* publica uma ficha alpha (nova ou revisada) no banco do site */
 function alphaData(al,prev){const c=al.c;return {n:c.n,w:al.obra||"Original",c:prev&&prev.c||"#c58bff",t:c.t,a:c.a,h:c.h,r:al.r||2,l:c.l,x:c.x,race:"",el:"",rar:"C",ep:"",k:[],alpha:1,kt:c.k.map(t=>({n:t.n,k:t.k,p:t.p,c:t.c,tg:t.tg,fx:t.fx})),fo:c.fo||null,root:prev&&prev.root||0,ia:al.ia||""}}
@@ -3880,30 +3926,36 @@ function sugForm(q){const t=sgTipo;
  <div id="osalpha"></div><span class="cap" id="osst">Tudo o que a IA cria entra como alpha e é revisado depois.</span></form>`}
 const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
 function alphaClean(tipo,j,nome,obra){if(!j||typeof j!=="object")return null;const s=(v,n)=>String(v==null?"":v).slice(0,n);
- const tech=x=>x&&typeof x==="object"?{n:s(x.nome,40),k:["f","k","d","c","t"].includes(x.tipo)?x.tipo:"f",p:cl(x.potencia,5,100),c:cl(x.custo,0,100),tg:s(x.temas,40),fx:FXL.includes(x.efeito)?x.efeito:""}:null;
+ const tech=x=>x&&typeof x==="object"?{n:s(x.nome,40),k:["f","k","d","c","t","u"].includes(x.tipo)?x.tipo:"f",p:cl(x.potencia,5,100),c:cl(x.custo,0,100),tg:s(x.temas,40),fx:FXL.includes(x.efeito)?x.efeito:""}:null;
  /* a IA às vezes responde em escala 0-1 ou 0-10: converte para 0-100 */
  const esc100=v=>{const n=(Array.isArray(v)?v:[]).map(Number);if(n.length!==6||n.some(isNaN))return null;const m=Math.max(...n);const k=m<=1?100:m<=10?10:1;return n.map(x=>cl(x*k,1,100))};
+ const ob=obraKey(tipo==="franquia"?j.obra||nome:j.obra||obra)||obraKey(obra),r=RF[ob]||Math.max(.5,Math.min(5,Math.round((+j.refino||2)*2)/2));
  const ch=x=>{if(!x||typeof x!=="object")return null;const t=esc100(x.tellus),a=esc100(x.aether);if(!t||!a)return null;const hy=+x.hyper;x={...x,hyper:hy>0&&hy<=1?hy*100:hy>1&&hy<=10&&Math.max(...a)>10?hy*10:hy};
-  return {n:s(x.nome||nome,28),t,a,h:cl(x.hyper,1,100),l:(Array.isArray(x.leis)?x.leis:[]).filter(l=>LAWD[l]).slice(0,2),x:(Array.isArray(x.condicoes)?x.condicoes:[]).map(n=>Object.keys(NARN).find(k=>NARN[k]===n)).filter(Boolean).join("")+(FEATN[x.feito]||""),fo:x.forma&&x.forma.nome?{n:s(x.forma.nome,40),p:cl(x.forma.potencia,10,100)}:null,k:(Array.isArray(x.tecnicas)?x.tecnicas:[]).map(tech).filter(Boolean).slice(0,12)}};
+  const o={n:s(x.nome||nome,28),t,a,h:cl(x.hyper,1,100),l:(Array.isArray(x.leis)?x.leis:[]).filter(l=>LAWD[l]).slice(0,2),x:(Array.isArray(x.condicoes)?x.condicoes:[]).map(n=>Object.keys(NARN).find(k=>NARN[k]===n)).filter(Boolean).join("")+(FEATN[x.feito]||""),fo:x.forma&&x.forma.nome?{n:s(x.forma.nome,40),p:cl(x.forma.potencia,10,100)}:null,k:(Array.isArray(x.tecnicas)?x.tecnicas:[]).map(tech).filter(Boolean).slice(0,12)};
+  const f=alphaFit(alphaPlace(alphaFit({...o,w:ob,r,kt:o.k}),x));return {...o,t:f.t,a:f.a,h:f.h,x:f.x,fo:f.fo,k:f.kt}};
  if(tipo==="tecnica"){const L=(Array.isArray(j.tecnicas)?j.tecnicas:[j]).map(tech).filter(x=>x&&x.n).slice(0,8);const quem=(Array.isArray(j.quem)?j.quem:[]).map(n=>findChar(String(n))).filter(Boolean).slice(0,6);return L.length?{tipo,obra:s(obra,40),tecs:L,quem}:null}
- const r=Math.max(.5,Math.min(5,Math.round((+j.refino||2)*2)/2));
- if(tipo==="franquia")return {tipo,obra:s(j.obra||nome,40),r,por:s(j.justificativa,280),chars:(Array.isArray(j.personagens)?j.personagens:[]).map(ch).filter(Boolean).slice(0,8)};
- const c=ch(j);return c?{tipo,obra:s(j.obra||obra,40),r,c}:null}
+ if(tipo==="franquia")return {tipo,obra:s(ob||j.obra||nome,40),r,por:s(j.justificativa,280),chars:(Array.isArray(j.personagens)?j.personagens:[]).map(ch).filter(Boolean).slice(0,8)};
+ const c=ch(j);return c?{tipo,obra:s(ob||j.obra||obra,40),r,c}:null}
 /* fichas de referência: até 4 da mesma obra (se já houver) e 4 âncoras de outras obras */
 function alphaRefs(obra){const no=normN(obra||"");const off=ROSTER.map(x=>P[x[0]]).filter(Boolean);
  const same=no.length>2?off.filter(c=>normN(c.w).includes(no)||no.includes(normN(c.w))).sort((a,b)=>sPot(b)-sPot(a)):[];
  const pick=same.length>4?[same[0],same[Math.floor(same.length/3)],same[Math.floor(same.length*2/3)],same[same.length-1]]:same;
  return [...pick,...["goku","naruto","batman","mario","levi"].map(id=>P[id]).filter(c=>c&&!pick.includes(c))].slice(0,8)}
-function alphaPrompt(tipo,nome,obra,nota){const base=`Você monta fichas para o Hexis, um site que coloca personagens de obras diferentes na mesma régua de 0 a 100. Tellus = corpo sem energia: [Durabilidade, Força, Velocidade, Instinto, Fôlego, Capacidade]. Aether = energia: [Aura, Impacto, Ímpeto, Ressonância, Fluxo, Domínio]. Hyper = energia bruta 0-100. Refino da obra (0.5 a 5) = quão refinada é a energia daquela obra (One Piece 1.5, Naruto 3, Dragon Ball 4, Bleach 5). Os valores são relativos ao topo de cada obra (o mais forte da obra fica perto de 85-95). Leis possíveis (no máximo 2): ${LAWS.join(", ")}. Condições possíveis: ${Object.values(NARN).join(", ")}. Feito (maior escala mostrada na obra): nenhum, cidade, continente, planeta, estelar ou dimensional. Técnica: {"nome","tipo":"f" golpe físico|"k" técnica de energia|"d" defesa|"c" cura ou suporte|"t" transformação,"potencia":5-100,"custo":0-100,"temas":"palavras como fogo corpo lâmina","efeito":um de ${FXL.filter(Boolean).join(", ")} ou ""}. Use só fatos da obra, sem exagero.
+function alphaPrompt(tipo,nome,obra,nota){const cast=tipo==="tecnica"?[]:obraCast(tipo==="franquia"?nome:obra);const base=`Você monta fichas para o Hexis, um site que coloca personagens de obras diferentes na mesma régua de 0 a 100. Tellus = corpo sem energia: [Durabilidade, Força, Velocidade, Instinto, Fôlego, Capacidade]. Aether = energia: [Aura, Impacto, Ímpeto, Ressonância, Fluxo, Domínio]. Hyper = energia bruta 0-100. Refino da obra (0.5 a 5) = quão refinada é a energia daquela obra (One Piece 1.5, Naruto 3, Dragon Ball 4, Bleach 5). Os valores são relativos ao topo de cada obra (o mais forte da obra fica perto de 85-95). Leis possíveis (no máximo 2): ${LAWS.join(", ")}. Condições possíveis: ${Object.values(NARN).join(", ")}. Feito (maior escala mostrada na obra): nenhum, cidade, continente, planeta, estelar ou dimensional. Técnica: {"nome","tipo":"f" golpe físico|"k" técnica de energia|"d" defesa|"c" cura ou suporte|"t" transformação,"potencia":5-100,"custo":0-100,"temas":"palavras como fogo corpo lâmina","efeito":um de ${FXL.filter(Boolean).join(", ")} ou ""}. Use só fatos da obra, sem exagero.
 Régua do Hexis (siga junto com o seu próprio julgamento da obra):
 - Todos os números são de 0 a 100, na mesma régua para todas as obras. Nunca use escala de 0 a 1 nem de 0 a 10.
 - Faixas: pessoa comum 10-30 · treinado 40-60 · elite da obra 60-75 · topo da obra 80-95. Protagonista de ação costuma ficar entre 65 e 90.
 - Aether é qualquer poder além do corpo: ki, chakra, magia, poderes, tecnologia de combate e também as habilidades de sistema de obras de jogo (as Sword Skills de Sword Art Online, por exemplo). Mesmo quem quase não usa energia fica entre 10 e 40, nunca perto de 0.
 - Feito: escolha só a maior escala que aparece na obra; na dúvida, a menor. Protagonista só para o protagonista de verdade; Vilão Final só para o chefe final.
+- Lugar na obra (o mais importante): decida primeiro quem ele vence e para quem ele perde. "nivel": figurante, treinado, elite, topo ou apice. Fama não é força: coadjuvante forte é elite, não topo.${cast.length?`
+  Elenco desta obra no site, com o Hexis de cada um: ${cast.slice(0,24).map(c=>`${c.n} ${fmt(sPot(c))}`).join(", ")}. Preencha "acima_de" (nomes desta lista que ele vence numa luta séria) e "abaixo_de" (nomes desta lista que vencem ele), com os mais próximos do nível dele. Exemplo de raciocínio: se ele perde para o segundo da lista e vence o quinto, fica entre os dois.`:""}
+- Cada personagem tem pontos fracos: as 6 pontas de cada lado não podem ser todas parecidas. Diferença de 15 ou mais entre a melhor e a pior.
+- Técnicas: de 6 a 9, misturando golpes simples e fortes, com pelo menos uma defesa, cura ou suporte se a obra mostrar. A média da potência dos golpes fica perto de 57. Golpe comum 35-55, bom 60-75, assinatura 80-85, e no máximo um golpe final de 90. Quanto mais forte, mais caro: energia 60 custa 25, 75 custa 45, 90 custa 70; golpe físico 60 custa 5, 85 custa 30.
+- Forma: potência 40 a 60 para formas comuns, 80 só para a forma suprema da obra. Sem transformação de verdade na obra, use null.
 - Compare com as fichas que já estão no site:
 ${alphaRefs(obra).map(c=>`${c.n} (${c.w}): tellus ${JSON.stringify(c.t)}, aether ${JSON.stringify(c.a)}, hyper ${c.h}, leis ${JSON.stringify(c.l)}, Hexis ${fmt(sPot(c))}`).join("\n")}
 Responda só JSON.`;
- const ficha=`{"nome","obra","tellus":[6 números],"aether":[6 números],"hyper":n,"leis":[...],"condicoes":[...],"feito":"...","forma":{"nome","potencia"} ou null,"tecnicas":[até 10 técnicas]}`;
+ const ficha=`{"nome","obra","tellus":[6 números],"aether":[6 números],"hyper":n,"leis":[...],"condicoes":[...],"feito":"...","nivel":"...","acima_de":[nomes],"abaixo_de":[nomes],"forma":{"nome","potencia"} ou null,"tecnicas":[6 a 9 técnicas]}`;
  if(tipo==="tecnica"&&!sgAlvo)return base+`\nCrie a técnica "${obra}". ${nota}
 Diga também quem do site usaria essa técnica, escolhendo só entre estes nomes: ${allIds().map(id=>P[id].n).join(", ")}.
 Tipos: f = golpe físico, k = energia/ataque à distância, d = defesa, c = cura, t = transformação, u = suporte. Potência 5-100, custo 0-100. Efeito: um de ${FXL.filter(Boolean).join(", ")} ou "".
@@ -3913,7 +3965,7 @@ Tipos: f = golpe físico, k = energia/ataque à distância, d = defesa, c = cura
 Formato: {"tecnicas":[{"nome","tipo","potencia","custo","temas","efeito"}]}`}
  if(tipo==="franquia")return base+`\nA obra é "${nome}" (${obra||"obra"}). Escolha os ${sgQt} personagens mais importantes e fortes dela e monte a ficha de cada um. ${nota}\nFormato: {"obra","refino","justificativa","personagens":[${sgQt} fichas no formato ${ficha}]}`;
  return base+`\nCrie a ficha de "${nome}" da obra "${obra}". ${nota}\nFormato: ${ficha.replace('"obra",','"obra","refino",')}`}
-function alphaView(al){if(!al)return "";const cv=(c,r)=>{const o={id:"alpha",w:al.obra,c:"#c58bff",t:c.t,a:c.a,h:c.h,r:r||2,l:c.l,x:c.x,k:[]};return `<div class="alc"><b>${esc(c.n)}</b><span class="cap">Tellus ${fmt(sTel(o))} · Aether ${fmt(sAet(o))} · Hexis base ${fmt(sBase(o))}${c.fo?` · forma ${esc(c.fo.n)}`:""}</span><span class="cap">${[...c.l,...[...c.x].map(k=>NAR[k]?NAR[k].k:"")].filter(Boolean).map(esc).join(" · ")||"sem Leis nem condições"}</span>${c.k.length?`<span class="cap">Técnicas: ${c.k.map(t=>esc(t.n)).join(", ")}</span>`:""}</div>`};
+function alphaView(al){if(!al)return "";const cv=(c,r)=>{const o={id:"alpha",w:al.obra,c:"#c58bff",t:c.t,a:c.a,h:c.h,r:r||2,l:c.l,x:c.x,k:[]};return `<div class="alc"><b>${esc(c.n)}</b><span class="cap">Tellus ${fmt(sTel(o))} · Aether ${fmt(sAet(o))} · Hexis ${fmt(r1(alphaHx({...o,fo:c.fo})))}${c.fo?` · forma ${esc(c.fo.n)}`:""}</span><span class="cap">${[...c.l,...[...c.x].map(k=>NAR[k]?NAR[k].k:"")].filter(Boolean).map(esc).join(" · ")||"sem Leis nem condições"}</span>${c.k.length?`<span class="cap">Técnicas: ${c.k.map(t=>esc(t.n)).join(", ")}</span>`:""}</div>`};
  return `<div class="alpha"><span class="alb">Alpha · rascunho da IA, ainda será revisado</span>${al.tipo==="tecnica"&&al.tecs?al.tecs.map(t=>`<div class="alc"><b>${esc(t.n)}</b><span class="cap">${TKN[t.k]||t.k} · potência ${t.p} · custo ${t.c}% · ${esc(t.tg)}${t.fx?" · "+esc(t.fx):""}</span></div>`).join(""):al.tipo==="franquia"?`<p class="cap">${esc(al.obra)} · Refino ${fmt(al.r)}${al.por?" · "+esc(al.por):""}</p>${al.chars.map(c=>cv(c,al.r)).join("")}`:cv(al.c,al.r)}</div>`}
 const sgbox=document.getElementById("sgbox"),sgnav=document.getElementById("sgnav");let sgAlvo="",sgQt=5;
 const TKN={f:"Golpe",k:"Energia",d:"Defesa",c:"Cura",t:"Transformação",u:"Suporte"};
@@ -4231,7 +4283,7 @@ setInterval(()=>{if(document.querySelector('.page.on[data-page="relampago"]'))rl
 addEventListener("hashchange",()=>{if(location.hash==="#relampago")rlLoad()});
 if(DBOK){ecoHead();ecoPerf();rlHideLoad();if(location.hash==="#relampago")rlLoad()}
 
-window.HX_DEBUG={P,simulate,sPot,sBase,conds,mkF,sTel,sAet,ROSTER};
+window.HX_DEBUG={alphaFit,alphaHx,alphaBal,alphaClean,alphaPrompt,P,simulate,sPot,sBase,conds,mkF,sTel,sAet,ROSTER};
 }
 </script>
 </body>
